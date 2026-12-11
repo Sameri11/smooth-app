@@ -1,0 +1,3713 @@
+{
+  "apk_valid": false,
+  "app_commit": "4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7",
+  "app_ref": "4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7",
+  "comparisons": [
+    {
+      "bazel_critical_path_components_median_seconds": {},
+      "bazel_critical_path_median_seconds": null,
+      "bazel_rows_from": "cold",
+      "full_job_median_seconds": {},
+      "n": 0,
+      "rows_seconds": {
+        "bazel": [
+          null,
+          null,
+          null
+        ],
+        "stock": [
+          481.91041,
+          511.63649,
+          545.827075
+        ]
+      },
+      "scenario": "cold",
+      "stock_rows_from": "cold",
+      "validated_apk_median_seconds": {},
+      "verdict": "invalid"
+    },
+    {
+      "bazel_critical_path_components_median_seconds": {},
+      "bazel_critical_path_median_seconds": null,
+      "bazel_rows_from": "warm",
+      "full_job_median_seconds": {},
+      "n": 0,
+      "rows_seconds": {
+        "bazel": [
+          null,
+          null,
+          null
+        ],
+        "stock": [
+          348.615324,
+          386.3778,
+          441.085469
+        ]
+      },
+      "scenario": "warm",
+      "stock_rows_from": "warm",
+      "validated_apk_median_seconds": {},
+      "verdict": "invalid"
+    },
+    {
+      "bazel_critical_path_components_median_seconds": {},
+      "bazel_critical_path_median_seconds": null,
+      "bazel_rows_from": "lib",
+      "full_job_median_seconds": {},
+      "n": 0,
+      "rows_seconds": {
+        "bazel": [
+          null,
+          null,
+          null
+        ],
+        "stock": [
+          348.615324,
+          386.3778,
+          441.085469
+        ]
+      },
+      "scenario": "edit",
+      "stock_rows_from": "warm",
+      "validated_apk_median_seconds": {},
+      "verdict": "invalid"
+    }
+  ],
+  "cost": {
+    "bazel": {
+      "2_core_proxy_usd": 0.0,
+      "4_core_proxy_usd": 0.0,
+      "jobs": 0,
+      "public_compute_usd": 0,
+      "rounded_job_minutes": 0
+    },
+    "stock": {
+      "2_core_proxy_usd": 0.306,
+      "4_core_proxy_usd": 0.612,
+      "jobs": 6,
+      "public_compute_usd": 0,
+      "rounded_job_minutes": 51
+    }
+  },
+  "host_tests": {
+    "comparisons": [
+      {
+        "command_median_seconds": 95.467,
+        "engine": "stock",
+        "full_job_median_seconds": 239.0,
+        "n": 3,
+        "rows_seconds": [
+          234.8336980342865,
+          194.24456143379211,
+          235.81450080871582
+        ],
+        "scenario": "clean",
+        "validated_result_median_seconds": 234.8336980342865
+      },
+      {
+        "command_median_seconds": 273.589,
+        "engine": "bazel",
+        "full_job_median_seconds": 399.0,
+        "n": 3,
+        "rows_seconds": [
+          356.6865885257721,
+          229.06230425834656,
+          411.0060601234436
+        ],
+        "scenario": "cold",
+        "validated_result_median_seconds": 356.6865885257721
+      },
+      {
+        "command_median_seconds": 89.628,
+        "engine": "bazel",
+        "full_job_median_seconds": 173.0,
+        "n": 3,
+        "rows_seconds": [
+          202.07370257377625,
+          170.18461084365845,
+          162.35440683364868
+        ],
+        "scenario": "warm",
+        "validated_result_median_seconds": 170.18461084365845
+      },
+      {
+        "command_median_seconds": 104.542,
+        "engine": "bazel",
+        "full_job_median_seconds": 193.0,
+        "n": 3,
+        "rows_seconds": [
+          217.69480657577515,
+          186.9881191253662,
+          158.29438281059265
+        ],
+        "scenario": "test",
+        "validated_result_median_seconds": 186.9881191253662
+      },
+      {
+        "command_median_seconds": 121.596,
+        "engine": "bazel",
+        "full_job_median_seconds": 214.0,
+        "n": 3,
+        "rows_seconds": [
+          207.9918975830078,
+          206.40993666648865,
+          250.26574683189392
+        ],
+        "scenario": "lib",
+        "validated_result_median_seconds": 207.9918975830078
+      },
+      {
+        "bazel_median_seconds": 170.18461084365845,
+        "bazel_rows_from": "warm",
+        "comparison": "warm",
+        "n": 3,
+        "stock_median_seconds": 234.8336980342865,
+        "stock_rows_from": "clean",
+        "verdict": "no significant difference"
+      },
+      {
+        "bazel_median_seconds": 186.9881191253662,
+        "bazel_rows_from": "test",
+        "comparison": "test",
+        "n": 3,
+        "stock_median_seconds": 234.8336980342865,
+        "stock_rows_from": "clean",
+        "verdict": "no significant difference"
+      },
+      {
+        "bazel_median_seconds": 207.9918975830078,
+        "bazel_rows_from": "lib",
+        "comparison": "lib",
+        "n": 3,
+        "stock_median_seconds": 234.8336980342865,
+        "stock_rows_from": "clean",
+        "verdict": "no significant difference"
+      }
+    ],
+    "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+    "issues": [],
+    "repeats": 3,
+    "rows": [
+      {
+        "conclusion": "success",
+        "job_id": 150157806069,
+        "job_ids": [
+          150157806069
+        ],
+        "name": "Test dependency seed",
+        "prepare_stock": {
+          "engine": "stock",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "prepare-stock",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": null,
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "not-applicable",
+            "sha256": null
+          },
+          "repetition": 1,
+          "rules": {
+            "sha": null
+          },
+          "scenario": "clean",
+          "schema": 1,
+          "seed": {
+            "package_config_sha256": "e729fe98790e2b25eccab1eef894da9f7b7f9773615015341e5646efd7021300",
+            "pub_cache_entries": 42858,
+            "pub_cache_path": "/home/runner/work/_temp/cache-state/pub",
+            "sdk_revision": "e8113bf45620cbeb8aff64947ee4c93e16adb4cf"
+          }
+        },
+        "provider_seconds": 116.0,
+        "seed": {
+          "identity": {
+            "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+            "head_sha": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "sdk_version": "3.47.3"
+          },
+          "pack_wall_seconds": 6.935614,
+          "payload": {
+            "bytes": 1921850931,
+            "file": "seed.tar.zst",
+            "sha256": "dbc5ab0dbbfa3eead3874b423e91c54e566b4610717e14b18907b6eb82c09d77"
+          },
+          "schema": 1
+        },
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150159137741,
+        "job_ids": [
+          150159137741
+        ],
+        "name": "Test timing / stock / clean / 1",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": null,
+            "seed_kind": "stock-dependency",
+            "seed_sha256": "dbc5ab0dbbfa3eead3874b423e91c54e566b4610717e14b18907b6eb82c09d77",
+            "test_result_hits": 0,
+            "test_result_misses": 0
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 2,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 2,
+            "results": [
+              {
+                "case": "removeCharacterAt tests Position 0",
+                "name": "corrupted-assertion",
+                "rejected": true
+              },
+              {
+                "case": "removeEmptySpaces tests String with spaces at the beginning",
+                "name": "identity-remove-spaces",
+                "rejected": true
+              }
+            ],
+            "status": "pass"
+          },
+          "driver": {
+            "kernel_executions": 0,
+            "name": "flutter",
+            "worker_spawns": 0,
+            "worker_strategy": null
+          },
+          "engine": "stock",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": null,
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "not-applicable",
+            "sha256": null
+          },
+          "repetition": 1,
+          "rules": {
+            "sha": null
+          },
+          "scenario": "clean",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 94.362,
+            "stock_pub_seconds": 10.331,
+            "unit": "seconds",
+            "validated_result_seconds": 94.362
+          },
+          "validated_at_epoch": 1797009812.833698
+        },
+        "provider_seconds": 246.0,
+        "restore": {
+          "identity": {
+            "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+            "head_sha": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "sdk_version": "3.47.3"
+          },
+          "payload": {
+            "bytes": 1921850931,
+            "file": "seed.tar.zst",
+            "sha256": "dbc5ab0dbbfa3eead3874b423e91c54e566b4610717e14b18907b6eb82c09d77"
+          },
+          "restore_wall_seconds": 10.339149
+        },
+        "status": "completed",
+        "validated_result_seconds": 234.8336980342865
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150159137645,
+        "job_ids": [
+          150159137645
+        ],
+        "name": "Test timing / stock / clean / 2",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": null,
+            "seed_kind": "stock-dependency",
+            "seed_sha256": "dbc5ab0dbbfa3eead3874b423e91c54e566b4610717e14b18907b6eb82c09d77",
+            "test_result_hits": 0,
+            "test_result_misses": 0
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 0,
+            "name": "flutter",
+            "worker_spawns": 0,
+            "worker_strategy": null
+          },
+          "engine": "stock",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": null,
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "not-applicable",
+            "sha256": null
+          },
+          "repetition": 2,
+          "rules": {
+            "sha": null
+          },
+          "scenario": "clean",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 116.148,
+            "stock_pub_seconds": 13.754,
+            "unit": "seconds",
+            "validated_result_seconds": 116.148
+          },
+          "validated_at_epoch": 1797009771.2445614
+        },
+        "provider_seconds": 198.0,
+        "restore": {
+          "identity": {
+            "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+            "head_sha": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "sdk_version": "3.47.3"
+          },
+          "payload": {
+            "bytes": 1921850931,
+            "file": "seed.tar.zst",
+            "sha256": "dbc5ab0dbbfa3eead3874b423e91c54e566b4610717e14b18907b6eb82c09d77"
+          },
+          "restore_wall_seconds": 19.092055
+        },
+        "status": "completed",
+        "validated_result_seconds": 194.24456143379211
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150159137759,
+        "job_ids": [
+          150159137759
+        ],
+        "name": "Test timing / stock / clean / 3",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": null,
+            "seed_kind": "stock-dependency",
+            "seed_sha256": "dbc5ab0dbbfa3eead3874b423e91c54e566b4610717e14b18907b6eb82c09d77",
+            "test_result_hits": 0,
+            "test_result_misses": 0
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 0,
+            "name": "flutter",
+            "worker_spawns": 0,
+            "worker_strategy": null
+          },
+          "engine": "stock",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": null,
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "not-applicable",
+            "sha256": null
+          },
+          "repetition": 3,
+          "rules": {
+            "sha": null
+          },
+          "scenario": "clean",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 95.467,
+            "stock_pub_seconds": 9.861,
+            "unit": "seconds",
+            "validated_result_seconds": 95.467
+          },
+          "validated_at_epoch": 1797009813.8145008
+        },
+        "provider_seconds": 239.0,
+        "restore": {
+          "identity": {
+            "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+            "head_sha": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "sdk_version": "3.47.3"
+          },
+          "payload": {
+            "bytes": 1921850931,
+            "file": "seed.tar.zst",
+            "sha256": "dbc5ab0dbbfa3eead3874b423e91c54e566b4610717e14b18907b6eb82c09d77"
+          },
+          "restore_wall_seconds": 10.442874
+        },
+        "status": "completed",
+        "validated_result_seconds": 235.81450080871582
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150157806291,
+        "job_ids": [
+          150157806291
+        ],
+        "name": "Test seed / bazel / cold / 1",
+        "proof": {
+          "cache": {
+            "mode": "seed",
+            "read_only": false,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 1,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/1",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "405f1ba7a6e50365e7abd765e27d5de9a8f8e0aa24573f4a5708405b366ccbfa",
+            "test_result_hits": 0,
+            "test_result_misses": 23
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 2,
+            "lock_mode": "error",
+            "lock_sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a",
+            "rejections": 2,
+            "results": [
+              {
+                "case": "removeCharacterAt tests Position 0",
+                "name": "corrupted-assertion",
+                "rejected": true
+              },
+              {
+                "case": "removeEmptySpaces tests String with spaces at the beginning",
+                "name": "identity-remove-spaces",
+                "rejected": true
+              }
+            ],
+            "status": "pass"
+          },
+          "driver": {
+            "kernel_executions": 23,
+            "name": "default",
+            "worker_spawns": 23,
+            "worker_strategy": "default"
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/1",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 1,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "cold",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 273.589,
+            "stock_pub_seconds": 26.564,
+            "unit": "seconds",
+            "validated_result_seconds": 273.589
+          },
+          "validated_at_epoch": 1797009814.6865885
+        },
+        "provider_seconds": 399.0,
+        "status": "completed",
+        "validated_result_seconds": 356.6865885257721
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150157806115,
+        "job_ids": [
+          150157806115
+        ],
+        "name": "Test seed / bazel / cold / 2",
+        "proof": {
+          "cache": {
+            "mode": "seed",
+            "read_only": false,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 2,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/2",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "8f642d5008c2dc5fad3677cd149fd7a7a21e381bf37b4cf269820cf5beb2f640",
+            "test_result_hits": 0,
+            "test_result_misses": 23
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 23,
+            "name": "default",
+            "worker_spawns": 23,
+            "worker_strategy": "default"
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/2",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 2,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "cold",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 141.939,
+            "stock_pub_seconds": 19.672,
+            "unit": "seconds",
+            "validated_result_seconds": 141.939
+          },
+          "validated_at_epoch": 1797009687.0623043
+        },
+        "provider_seconds": 235.0,
+        "status": "completed",
+        "validated_result_seconds": 229.06230425834656
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150157806022,
+        "job_ids": [
+          150157806022
+        ],
+        "name": "Test seed / bazel / cold / 3",
+        "proof": {
+          "cache": {
+            "mode": "seed",
+            "read_only": false,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 3,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/3",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "91c08f94fdb1bbf8def3900837ad693e207950d4e990dc0ccd5884d3aa2e0b91",
+            "test_result_hits": 0,
+            "test_result_misses": 23
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 23,
+            "name": "default",
+            "worker_spawns": 23,
+            "worker_strategy": "default"
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/3",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 3,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "cold",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 318.992,
+            "stock_pub_seconds": 31.085,
+            "unit": "seconds",
+            "validated_result_seconds": 318.992
+          },
+          "validated_at_epoch": 1797009869.0060601
+        },
+        "provider_seconds": 437.0,
+        "status": "completed",
+        "validated_result_seconds": 411.0060601234436
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150162710069,
+        "job_ids": [
+          150162710069
+        ],
+        "name": "Test timing / bazel / warm / 1",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 1,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/1",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "405f1ba7a6e50365e7abd765e27d5de9a8f8e0aa24573f4a5708405b366ccbfa",
+            "test_result_hits": 23,
+            "test_result_misses": 0
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 0,
+            "name": "default",
+            "worker_spawns": 0,
+            "worker_strategy": null
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/1",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 1,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "warm",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 114.38,
+            "stock_pub_seconds": 21.033,
+            "unit": "seconds",
+            "validated_result_seconds": 114.38
+          },
+          "validated_at_epoch": 1797010100.0737026
+        },
+        "provider_seconds": 208.0,
+        "status": "completed",
+        "validated_result_seconds": 202.07370257377625
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150162710251,
+        "job_ids": [
+          150162710251
+        ],
+        "name": "Test timing / bazel / warm / 2",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 2,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/2",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "8f642d5008c2dc5fad3677cd149fd7a7a21e381bf37b4cf269820cf5beb2f640",
+            "test_result_hits": 23,
+            "test_result_misses": 0
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 0,
+            "name": "default",
+            "worker_spawns": 0,
+            "worker_strategy": null
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/2",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 2,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "warm",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 89.628,
+            "stock_pub_seconds": 18.839,
+            "unit": "seconds",
+            "validated_result_seconds": 89.628
+          },
+          "validated_at_epoch": 1797010068.1846108
+        },
+        "provider_seconds": 173.0,
+        "status": "completed",
+        "validated_result_seconds": 170.18461084365845
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150162710269,
+        "job_ids": [
+          150162710269
+        ],
+        "name": "Test timing / bazel / warm / 3",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 3,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/3",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "91c08f94fdb1bbf8def3900837ad693e207950d4e990dc0ccd5884d3aa2e0b91",
+            "test_result_hits": 23,
+            "test_result_misses": 0
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 0,
+            "name": "default",
+            "worker_spawns": 0,
+            "worker_strategy": null
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/3",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 3,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "warm",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 80.925,
+            "stock_pub_seconds": 18.239,
+            "unit": "seconds",
+            "validated_result_seconds": 80.925
+          },
+          "validated_at_epoch": 1797010061.3544068
+        },
+        "provider_seconds": 166.0,
+        "status": "completed",
+        "validated_result_seconds": 162.35440683364868
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150162710304,
+        "job_ids": [
+          150162710304
+        ],
+        "name": "Test timing / bazel / test / 1",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 1,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/1",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "405f1ba7a6e50365e7abd765e27d5de9a8f8e0aa24573f4a5708405b366ccbfa",
+            "test_result_hits": 22,
+            "test_result_misses": 1
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "88a4e945e49827f95182431b1adcb329e4a9e176bfffa3a17a8839b94dc38195",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 16,
+            "name": "default",
+            "worker_spawns": 16,
+            "worker_strategy": "default"
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/1",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 1,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "test",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 130.426,
+            "stock_pub_seconds": 26.84,
+            "unit": "seconds",
+            "validated_result_seconds": 130.426
+          },
+          "validated_at_epoch": 1797010115.6948066
+        },
+        "provider_seconds": 248.0,
+        "status": "completed",
+        "validated_result_seconds": 217.69480657577515
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150162710139,
+        "job_ids": [
+          150162710139
+        ],
+        "name": "Test timing / bazel / test / 2",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 2,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/2",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "8f642d5008c2dc5fad3677cd149fd7a7a21e381bf37b4cf269820cf5beb2f640",
+            "test_result_hits": 22,
+            "test_result_misses": 1
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "88a4e945e49827f95182431b1adcb329e4a9e176bfffa3a17a8839b94dc38195",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 16,
+            "name": "default",
+            "worker_spawns": 16,
+            "worker_strategy": "default"
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/2",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 2,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "test",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 104.542,
+            "stock_pub_seconds": 21.248,
+            "unit": "seconds",
+            "validated_result_seconds": 104.542
+          },
+          "validated_at_epoch": 1797010084.9881191
+        },
+        "provider_seconds": 193.0,
+        "status": "completed",
+        "validated_result_seconds": 186.9881191253662
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150162710290,
+        "job_ids": [
+          150162710290
+        ],
+        "name": "Test timing / bazel / test / 3",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 3,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/3",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "91c08f94fdb1bbf8def3900837ad693e207950d4e990dc0ccd5884d3aa2e0b91",
+            "test_result_hits": 22,
+            "test_result_misses": 1
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "88a4e945e49827f95182431b1adcb329e4a9e176bfffa3a17a8839b94dc38195",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 16,
+            "name": "default",
+            "worker_spawns": 16,
+            "worker_strategy": "default"
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/3",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 3,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "test",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 87.221,
+            "stock_pub_seconds": 19.189,
+            "unit": "seconds",
+            "validated_result_seconds": 87.221
+          },
+          "validated_at_epoch": 1797010056.2943828
+        },
+        "provider_seconds": 171.0,
+        "status": "completed",
+        "validated_result_seconds": 158.29438281059265
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150162710289,
+        "job_ids": [
+          150162710289
+        ],
+        "name": "Test timing / bazel / lib / 1",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 1,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/1",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "405f1ba7a6e50365e7abd765e27d5de9a8f8e0aa24573f4a5708405b366ccbfa",
+            "test_result_hits": 7,
+            "test_result_misses": 16
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 16,
+            "name": "default",
+            "worker_spawns": 16,
+            "worker_strategy": "default"
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/1",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 1,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "lib",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 120.668,
+            "stock_pub_seconds": 19.967,
+            "unit": "seconds",
+            "validated_result_seconds": 120.668
+          },
+          "validated_at_epoch": 1797010105.9918976
+        },
+        "provider_seconds": 214.0,
+        "status": "completed",
+        "validated_result_seconds": 207.9918975830078
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150162710129,
+        "job_ids": [
+          150162710129
+        ],
+        "name": "Test timing / bazel / lib / 2",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 2,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/2",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "8f642d5008c2dc5fad3677cd149fd7a7a21e381bf37b4cf269820cf5beb2f640",
+            "test_result_hits": 7,
+            "test_result_misses": 16
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 16,
+            "name": "default",
+            "worker_spawns": 16,
+            "worker_strategy": "default"
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/2",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 2,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "lib",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 121.596,
+            "stock_pub_seconds": 19.467,
+            "unit": "seconds",
+            "validated_result_seconds": 121.596
+          },
+          "validated_at_epoch": 1797010104.4099367
+        },
+        "provider_seconds": 212.0,
+        "status": "completed",
+        "validated_result_seconds": 206.40993666648865
+      },
+      {
+        "conclusion": "success",
+        "job_id": 150162710266,
+        "job_ids": [
+          150162710266
+        ],
+        "name": "Test timing / bazel / lib / 3",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": {
+              "attempt": "1",
+              "repetition": 3,
+              "run_id": "48829595879",
+              "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/3",
+              "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+            },
+            "seed_kind": "bazel-test",
+            "seed_sha256": "91c08f94fdb1bbf8def3900837ad693e207950d4e990dc0ccd5884d3aa2e0b91",
+            "test_result_hits": 7,
+            "test_result_misses": 16
+          },
+          "cases": {
+            "expected": 246,
+            "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+            "observed": 246
+          },
+          "controls": {
+            "cases": 0,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 0,
+            "results": [],
+            "status": "not-run"
+          },
+          "driver": {
+            "kernel_executions": 16,
+            "name": "default",
+            "worker_spawns": 16,
+            "worker_strategy": "default"
+          },
+          "engine": "bazel",
+          "fixture": {
+            "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "48829595879",
+            "salt": "host-test/48829595879/1/417cab9705cd77b3c459cbcac17d491f758616ea/3",
+            "workflow_sha": "417cab9705cd77b3c459cbcac17d491f758616ea"
+          },
+          "lock": {
+            "mode": "update",
+            "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+          },
+          "repetition": 3,
+          "rules": {
+            "sha": "2cacb7a65b48bef985b439216d6b045d96d14fce"
+          },
+          "scenario": "lib",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 139.24,
+            "stock_pub_seconds": 34.208,
+            "unit": "seconds",
+            "validated_result_seconds": 139.24
+          },
+          "validated_at_epoch": 1797010148.2657468
+        },
+        "provider_seconds": 262.0,
+        "status": "completed",
+        "validated_result_seconds": 250.26574683189392
+      }
+    ],
+    "rules_commit": "2cacb7a65b48bef985b439216d6b045d96d14fce",
+    "seed_setup": {
+      "bazel_cold_repeat_1": {
+        "command_seconds": 273.589,
+        "full_job_seconds": 399.0,
+        "validated_result_seconds": 356.6865885257721
+      },
+      "stock_artifact_bytes": 1921850931,
+      "stock_artifact_sha256": "dbc5ab0dbbfa3eead3874b423e91c54e566b4610717e14b18907b6eb82c09d77",
+      "stock_full_job_seconds": 116.0,
+      "stock_pack_wall_seconds": 6.935614
+    },
+    "valid": true
+  },
+  "issues": [
+    "APK timing / bazel / cold / 0 (150160526768): Bazel timed build argv is missing required benchmark flags",
+    "APK timing / bazel / cold / 1 (150160526647): Bazel timed build argv is missing required benchmark flags",
+    "APK timing / bazel / cold / 2 (150160526694): Bazel timed build argv is missing required benchmark flags",
+    "APK timing / bazel / warm / 0 (150173060185): Bazel timed build argv is missing required benchmark flags",
+    "APK timing / bazel / warm / 1 (150173060308): Bazel timed build argv is missing required benchmark flags",
+    "APK timing / bazel / warm / 2 (150173060217): Bazel timed build argv is missing required benchmark flags",
+    "APK timing / bazel / lib / 0 (150173060182): Bazel timed build argv is missing required benchmark flags",
+    "APK timing / bazel / lib / 1 (150173060407): Bazel timed build argv is missing required benchmark flags",
+    "APK timing / bazel / lib / 2 (150173060392): Bazel timed build argv is missing required benchmark flags",
+    "bazel APK digests differ across cold/warm rows",
+    "Bazel Dart-edit APK digest gate failed"
+  ],
+  "repeats": 3,
+  "rows": [
+    {
+      "app_commit": "4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7",
+      "artifact": {
+        "badging": {
+          "compileSdk": "36",
+          "debuggable": true,
+          "minSdk": "24",
+          "native_code": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ],
+          "package": "org.openfoodfacts.scanner",
+          "targetSdk": "36",
+          "version_name": "0.0.0"
+        },
+        "byte_identity_gate": false,
+        "bytes": 162765622,
+        "kernel_marker_present": false,
+        "kernel_sha256": "4a973ab599a20e5794785598c922c5f270f97c48b08d084ff8ea51d508faa1b1",
+        "member_count": 977,
+        "native_inventory": [
+          {
+            "bytes": 4946720,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libbarhopper_v3.so",
+            "sha256": "ec09597e9eb3aee0eb55ae3366da0d4ba416f5aa35a1af0b3811f50ff46743a1"
+          },
+          {
+            "bytes": 96208,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdartjni.so",
+            "sha256": "839eaafe4e0c5aebd3669c903083140f4df2cb7df14d2531485239043540a0d7"
+          },
+          {
+            "bytes": 7112,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdatastore_shared_counter.so",
+            "sha256": "d3e48717c9aa147e0ab21063ba0e8e0211cabf8bf40b222640829519edbf58e1"
+          },
+          {
+            "bytes": 32528,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libimage_processing_util_jni.so",
+            "sha256": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2"
+          },
+          {
+            "bytes": 7436024,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/librive_native.so",
+            "sha256": "5c1b2cf86198727e0b3a928d3d8ef4e119540ef2042c73db00974a1e0841985b"
+          },
+          {
+            "bytes": 18728,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry-android.so",
+            "sha256": "d07ad5cd2ab0bce22da0d4f797e2962d93705929cad6635ffdd7cf0c2c5bea50"
+          },
+          {
+            "bytes": 780328,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry.so",
+            "sha256": "d044359c513508f3b04f3ff228a4e6f81c00dfb30484cd20f7c47bef44230ceb"
+          },
+          {
+            "bytes": 4896,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsurface_util_jni.so",
+            "sha256": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba"
+          },
+          {
+            "bytes": 3244440,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libbarhopper_v3.so",
+            "sha256": "b3c162c69e4906b816227ae116bfd8b9ff19cfdd58a3de0c9a9b110e030063e9"
+          },
+          {
+            "bytes": 56420,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdartjni.so",
+            "sha256": "07bfd17902991140cdf8f136bc70161ac62c47c5b963d52e2811f5509a4aef25"
+          },
+          {
+            "bytes": 4416,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+            "sha256": "716c5d8d2cac8ca0edf65da8f139c7886b726ac79d542a14edeb94994ba6d3dc"
+          },
+          {
+            "bytes": 24448,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+            "sha256": "05973c0cf8e8dd281c8ec505c41814b78b740461056925bb41120594d7c35dcd"
+          },
+          {
+            "bytes": 6524800,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/librive_native.so",
+            "sha256": "b47ffbc13e8f4b416236525ca6ee4176e5e3cfe11339943de76d6907fc14f50f"
+          },
+          {
+            "bytes": 13404,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry-android.so",
+            "sha256": "9babdbfa8857d245ff2647c1409cb5da20ca081f575762ba834fd765eb5ea8a4"
+          },
+          {
+            "bytes": 510592,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry.so",
+            "sha256": "72cc0ceaf3e5dd41d67f0e9dc2533e58d7c3ac08f2eab601b3c25ef3f63f0485"
+          },
+          {
+            "bytes": 3460,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsurface_util_jni.so",
+            "sha256": "78eb0b10e91b819be97cb7daa8c97fb757fa6d07cb80ccb7e92c113b45bda9be"
+          },
+          {
+            "bytes": 5909280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libbarhopper_v3.so",
+            "sha256": "6c5deea87d962af008fd48c3229db13ab68eef2e9feeccb2df5b33a920c0579a"
+          },
+          {
+            "bytes": 98352,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdartjni.so",
+            "sha256": "cc231cb01b2beeeb11b87d175693fa8ab6b20cca629eeec8b6041e1e66c3784d"
+          },
+          {
+            "bytes": 6224,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdatastore_shared_counter.so",
+            "sha256": "fb6c9208988c49ae94943bc3236fa763ba584722e044fa4ea9a12d2941027105"
+          },
+          {
+            "bytes": 40083280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libflutter.so",
+            "sha256": "802dd02ad5fb23a47124f1f560791bcd58b2c7164d12c9ad43ca84ac9fa0edbf"
+          },
+          {
+            "bytes": 49416,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libimage_processing_util_jni.so",
+            "sha256": "112703727717651e69e91f3ea2c3c2311737ee5809a909c9d342a811b6c7c069"
+          },
+          {
+            "bytes": 7833048,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/librive_native.so",
+            "sha256": "8ad222ac8ea20f9f46a216d66bac37d68b1607cde805439aa87b712a7e6b59e1"
+          },
+          {
+            "bytes": 18232,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry-android.so",
+            "sha256": "2ff0c9f3dc35276e8c88ccc92332e6584a8bea2de3938a1bdb65b8f3023d4100"
+          },
+          {
+            "bytes": 764872,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry.so",
+            "sha256": "51e22f8b7ed6a6bf906028e68643c2f266c135d66d25d4dc4387c62a38a135e1"
+          },
+          {
+            "bytes": 1703640,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsqlite3.so",
+            "sha256": "51738906518a591f118b18601135bcbcbfa28fbfdfa6a8aeacbff4d875163da0"
+          },
+          {
+            "bytes": 4912,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsurface_util_jni.so",
+            "sha256": "e5311942b4fce0f7f2505d41150cf9921e558a6368929cb73127450f74dd4fe4"
+          }
+        ],
+        "path": "/home/runner/work/_temp/apk-timing/trees/stock/packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk",
+        "sha256": "574c003eeb1ddb9bd74056264f80fad3fd15ecaa139cd423e1a0b314a742c47f",
+        "signing": {
+          "digests": [
+            "701c10bcb656ee497b0df006ef59bf819673cbacf4eb37c69ff62578bc9a5d89"
+          ],
+          "dns": [
+            "C=US, O=Android, CN=Android Debug"
+          ],
+          "schemes": {
+            "v1": false,
+            "v2": true,
+            "v3": false,
+            "v4": false
+          },
+          "signers": 1,
+          "verifies": true
+        }
+      },
+      "bazel_critical_path": null,
+      "bazel_profile": null,
+      "cache": {
+        "operations": [
+          {
+            "ancestor_identity": "417cab9705cd77b3c459cbcac17d491f758616ea:48829595879:1:stock:cold",
+            "archive_bytes": 5115315057,
+            "cap_bytes": 8589934592,
+            "combined_bytes": 5115316936,
+            "command": "pack",
+            "components": [
+              {
+                "archive_bytes": 5115315057,
+                "archive_sha256": "4defcbdbbe3bb7fd49304d65cc3a204b9198d0428adfa6ae1b8df148248c045f",
+                "base": "tree",
+                "entries": 199682,
+                "file": "stock-cold.tar.zst",
+                "name": "stock-cold",
+                "raw_bytes": 10448172388,
+                "roots": [
+                  {
+                    "base": "runner-temp",
+                    "entries": 22784,
+                    "name": "sdk",
+                    "path": "flutter",
+                    "present": true,
+                    "raw_bytes": 2588947297,
+                    "required": true,
+                    "top_level_directories": []
+                  },
+                  {
+                    "base": "runner-temp",
+                    "entries": 40829,
+                    "name": "pub",
+                    "path": "cache-state/pub",
+                    "present": true,
+                    "raw_bytes": 532543803,
+                    "required": true,
+                    "top_level_directories": []
+                  },
+                  {
+                    "base": "apk-timing",
+                    "entries": 136068,
+                    "name": "gradle-dependency-cache",
+                    "path": "home/.gradle",
+                    "present": true,
+                    "raw_bytes": 7326678670,
+                    "required": false,
+                    "top_level_directories": [
+                      "caches",
+                      "wrapper"
+                    ]
+                  },
+                  {
+                    "base": "apk-timing",
+                    "entries": 1,
+                    "name": "debug-keystore",
+                    "path": "home/.android/debug.keystore",
+                    "present": true,
+                    "raw_bytes": 2618,
+                    "required": false,
+                    "top_level_directories": []
+                  }
+                ]
+              }
+            ],
+            "duration_seconds": 94.946771,
+            "ended_epoch": 1797010285.1645625,
+            "ended_monotonic_ns": 624101829963,
+            "engine": "stock",
+            "error": null,
+            "head": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "headroom_bytes": 67108864,
+            "key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+            "manifest_bytes": 1879,
+            "manifest_sha256": "ef9898b9c374dc4b5594f8d3a54c0ed4b535a135e69d4f0c740dbf52c33d4e88",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "scenario": "cold",
+            "started_epoch": 1797010190.2177925,
+            "started_monotonic_ns": 529155059206,
+            "status": "ok"
+          }
+        ],
+        "schema": 1
+      },
+      "conclusion": "success",
+      "engine": "stock",
+      "job_id": 150160526619,
+      "job_ids": [
+        150160526619
+      ],
+      "lock_diff": null,
+      "name": "APK timing / stock / cold / 0",
+      "provider_seconds": 630.0,
+      "remote_cache": null,
+      "repeat": 0,
+      "repository_cache_before": null,
+      "rules_commit": "2cacb7a65b48bef985b439216d6b045d96d14fce",
+      "runner": {
+        "cpu_count": 4,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "disk_free_bytes_at_prepare": 102417637376,
+        "disk_total_bytes": 154894188544,
+        "machine": "x86_64",
+        "memory_bytes": 16464269312,
+        "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "run_image_os": "ubuntu24",
+        "run_image_version": "20261129.29.1",
+        "system": "Linux"
+      },
+      "scenario": "cold",
+      "status": "completed",
+      "timed_build_argv": [
+        "/home/runner/work/_temp/flutter/bin/flutter",
+        "build",
+        "apk",
+        "--debug",
+        "--target-platform",
+        "android-x64",
+        "--target",
+        "lib/entrypoints/android/main_google_play.dart",
+        "--no-pub"
+      ],
+      "validated_apk_seconds": 481.91041,
+      "workflow_clock": {
+        "cache_upload_end_epoch": 1797010323.9002926,
+        "job_start_epoch": 1797009707.9124637,
+        "published_cache": {
+          "created_at": "2026-12-11T17:32:00.880602Z",
+          "id": 11981263827,
+          "key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+          "last_accessed_at": "2026-12-11T17:32:00.880602Z",
+          "ref": "refs/heads/prototype/bench-jobs-default",
+          "size_in_bytes": 5104306498,
+          "version": "debe8ba97745275041f22a4dd7fcefd9084026f56d87dff2e4d0ebe1df34ff82"
+        }
+      }
+    },
+    {
+      "app_commit": "4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7",
+      "artifact": {
+        "badging": {
+          "compileSdk": "36",
+          "debuggable": true,
+          "minSdk": "24",
+          "native_code": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ],
+          "package": "org.openfoodfacts.scanner",
+          "targetSdk": "36",
+          "version_name": "0.0.0"
+        },
+        "byte_identity_gate": false,
+        "bytes": 162765622,
+        "kernel_marker_present": false,
+        "kernel_sha256": "4a973ab599a20e5794785598c922c5f270f97c48b08d084ff8ea51d508faa1b1",
+        "member_count": 977,
+        "native_inventory": [
+          {
+            "bytes": 4946720,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libbarhopper_v3.so",
+            "sha256": "ec09597e9eb3aee0eb55ae3366da0d4ba416f5aa35a1af0b3811f50ff46743a1"
+          },
+          {
+            "bytes": 96208,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdartjni.so",
+            "sha256": "839eaafe4e0c5aebd3669c903083140f4df2cb7df14d2531485239043540a0d7"
+          },
+          {
+            "bytes": 7112,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdatastore_shared_counter.so",
+            "sha256": "d3e48717c9aa147e0ab21063ba0e8e0211cabf8bf40b222640829519edbf58e1"
+          },
+          {
+            "bytes": 32528,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libimage_processing_util_jni.so",
+            "sha256": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2"
+          },
+          {
+            "bytes": 7436024,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/librive_native.so",
+            "sha256": "5c1b2cf86198727e0b3a928d3d8ef4e119540ef2042c73db00974a1e0841985b"
+          },
+          {
+            "bytes": 18728,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry-android.so",
+            "sha256": "d07ad5cd2ab0bce22da0d4f797e2962d93705929cad6635ffdd7cf0c2c5bea50"
+          },
+          {
+            "bytes": 780328,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry.so",
+            "sha256": "d044359c513508f3b04f3ff228a4e6f81c00dfb30484cd20f7c47bef44230ceb"
+          },
+          {
+            "bytes": 4896,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsurface_util_jni.so",
+            "sha256": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba"
+          },
+          {
+            "bytes": 3244440,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libbarhopper_v3.so",
+            "sha256": "b3c162c69e4906b816227ae116bfd8b9ff19cfdd58a3de0c9a9b110e030063e9"
+          },
+          {
+            "bytes": 56420,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdartjni.so",
+            "sha256": "07bfd17902991140cdf8f136bc70161ac62c47c5b963d52e2811f5509a4aef25"
+          },
+          {
+            "bytes": 4416,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+            "sha256": "716c5d8d2cac8ca0edf65da8f139c7886b726ac79d542a14edeb94994ba6d3dc"
+          },
+          {
+            "bytes": 24448,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+            "sha256": "05973c0cf8e8dd281c8ec505c41814b78b740461056925bb41120594d7c35dcd"
+          },
+          {
+            "bytes": 6524800,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/librive_native.so",
+            "sha256": "b47ffbc13e8f4b416236525ca6ee4176e5e3cfe11339943de76d6907fc14f50f"
+          },
+          {
+            "bytes": 13404,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry-android.so",
+            "sha256": "9babdbfa8857d245ff2647c1409cb5da20ca081f575762ba834fd765eb5ea8a4"
+          },
+          {
+            "bytes": 510592,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry.so",
+            "sha256": "72cc0ceaf3e5dd41d67f0e9dc2533e58d7c3ac08f2eab601b3c25ef3f63f0485"
+          },
+          {
+            "bytes": 3460,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsurface_util_jni.so",
+            "sha256": "78eb0b10e91b819be97cb7daa8c97fb757fa6d07cb80ccb7e92c113b45bda9be"
+          },
+          {
+            "bytes": 5909280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libbarhopper_v3.so",
+            "sha256": "6c5deea87d962af008fd48c3229db13ab68eef2e9feeccb2df5b33a920c0579a"
+          },
+          {
+            "bytes": 98352,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdartjni.so",
+            "sha256": "cc231cb01b2beeeb11b87d175693fa8ab6b20cca629eeec8b6041e1e66c3784d"
+          },
+          {
+            "bytes": 6224,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdatastore_shared_counter.so",
+            "sha256": "fb6c9208988c49ae94943bc3236fa763ba584722e044fa4ea9a12d2941027105"
+          },
+          {
+            "bytes": 40083280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libflutter.so",
+            "sha256": "802dd02ad5fb23a47124f1f560791bcd58b2c7164d12c9ad43ca84ac9fa0edbf"
+          },
+          {
+            "bytes": 49416,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libimage_processing_util_jni.so",
+            "sha256": "112703727717651e69e91f3ea2c3c2311737ee5809a909c9d342a811b6c7c069"
+          },
+          {
+            "bytes": 7833048,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/librive_native.so",
+            "sha256": "8ad222ac8ea20f9f46a216d66bac37d68b1607cde805439aa87b712a7e6b59e1"
+          },
+          {
+            "bytes": 18232,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry-android.so",
+            "sha256": "2ff0c9f3dc35276e8c88ccc92332e6584a8bea2de3938a1bdb65b8f3023d4100"
+          },
+          {
+            "bytes": 764872,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry.so",
+            "sha256": "51e22f8b7ed6a6bf906028e68643c2f266c135d66d25d4dc4387c62a38a135e1"
+          },
+          {
+            "bytes": 1703640,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsqlite3.so",
+            "sha256": "51738906518a591f118b18601135bcbcbfa28fbfdfa6a8aeacbff4d875163da0"
+          },
+          {
+            "bytes": 4912,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsurface_util_jni.so",
+            "sha256": "e5311942b4fce0f7f2505d41150cf9921e558a6368929cb73127450f74dd4fe4"
+          }
+        ],
+        "path": "/home/runner/work/_temp/apk-timing/trees/stock/packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk",
+        "sha256": "a884039fbd980cdb244efb93be382b39c75301c01e1df525e9be6cd0b2858cea",
+        "signing": {
+          "digests": [
+            "bf67828fdcd961fe35577a4cc2aa9353e7e366f9808967e7f5b9f8a3a9435f87"
+          ],
+          "dns": [
+            "C=US, O=Android, CN=Android Debug"
+          ],
+          "schemes": {
+            "v1": false,
+            "v2": true,
+            "v3": false,
+            "v4": false
+          },
+          "signers": 1,
+          "verifies": true
+        }
+      },
+      "bazel_critical_path": null,
+      "bazel_profile": null,
+      "cache": {
+        "operations": [
+          {
+            "command": "pack",
+            "components": [],
+            "duration_seconds": 0.000103,
+            "ended_epoch": 1797010219.230878,
+            "ended_monotonic_ns": 818587049398,
+            "engine": "stock",
+            "error": null,
+            "head": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "reason": "only cold repeat 0 publishes the engine seed",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "scenario": "cold",
+            "started_epoch": 1797010219.2307746,
+            "started_monotonic_ns": 818586946043,
+            "status": "skipped"
+          }
+        ],
+        "schema": 1
+      },
+      "conclusion": "success",
+      "engine": "stock",
+      "job_id": 150160526669,
+      "job_ids": [
+        150160526669
+      ],
+      "lock_diff": null,
+      "name": "APK timing / stock / cold / 1",
+      "provider_seconds": 522.0,
+      "remote_cache": null,
+      "repeat": 1,
+      "repository_cache_before": null,
+      "rules_commit": "2cacb7a65b48bef985b439216d6b045d96d14fce",
+      "runner": {
+        "cpu_count": 4,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "disk_free_bytes_at_prepare": 102417637376,
+        "disk_total_bytes": 154894188544,
+        "machine": "x86_64",
+        "memory_bytes": 16464273408,
+        "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "run_image_os": "ubuntu24",
+        "run_image_version": "20261129.29.1",
+        "system": "Linux"
+      },
+      "scenario": "cold",
+      "status": "completed",
+      "timed_build_argv": [
+        "/home/runner/work/_temp/flutter/bin/flutter",
+        "build",
+        "apk",
+        "--debug",
+        "--target-platform",
+        "android-x64",
+        "--target",
+        "lib/entrypoints/android/main_google_play.dart",
+        "--no-pub"
+      ],
+      "validated_apk_seconds": 511.63649,
+      "workflow_clock": {
+        "job_start_epoch": 1797009707.1652682
+      }
+    },
+    {
+      "app_commit": "4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7",
+      "artifact": {
+        "badging": {
+          "compileSdk": "36",
+          "debuggable": true,
+          "minSdk": "24",
+          "native_code": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ],
+          "package": "org.openfoodfacts.scanner",
+          "targetSdk": "36",
+          "version_name": "0.0.0"
+        },
+        "byte_identity_gate": false,
+        "bytes": 162765622,
+        "kernel_marker_present": false,
+        "kernel_sha256": "4a973ab599a20e5794785598c922c5f270f97c48b08d084ff8ea51d508faa1b1",
+        "member_count": 977,
+        "native_inventory": [
+          {
+            "bytes": 4946720,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libbarhopper_v3.so",
+            "sha256": "ec09597e9eb3aee0eb55ae3366da0d4ba416f5aa35a1af0b3811f50ff46743a1"
+          },
+          {
+            "bytes": 96208,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdartjni.so",
+            "sha256": "839eaafe4e0c5aebd3669c903083140f4df2cb7df14d2531485239043540a0d7"
+          },
+          {
+            "bytes": 7112,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdatastore_shared_counter.so",
+            "sha256": "d3e48717c9aa147e0ab21063ba0e8e0211cabf8bf40b222640829519edbf58e1"
+          },
+          {
+            "bytes": 32528,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libimage_processing_util_jni.so",
+            "sha256": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2"
+          },
+          {
+            "bytes": 7436024,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/librive_native.so",
+            "sha256": "5c1b2cf86198727e0b3a928d3d8ef4e119540ef2042c73db00974a1e0841985b"
+          },
+          {
+            "bytes": 18728,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry-android.so",
+            "sha256": "d07ad5cd2ab0bce22da0d4f797e2962d93705929cad6635ffdd7cf0c2c5bea50"
+          },
+          {
+            "bytes": 780328,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry.so",
+            "sha256": "d044359c513508f3b04f3ff228a4e6f81c00dfb30484cd20f7c47bef44230ceb"
+          },
+          {
+            "bytes": 4896,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsurface_util_jni.so",
+            "sha256": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba"
+          },
+          {
+            "bytes": 3244440,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libbarhopper_v3.so",
+            "sha256": "b3c162c69e4906b816227ae116bfd8b9ff19cfdd58a3de0c9a9b110e030063e9"
+          },
+          {
+            "bytes": 56420,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdartjni.so",
+            "sha256": "07bfd17902991140cdf8f136bc70161ac62c47c5b963d52e2811f5509a4aef25"
+          },
+          {
+            "bytes": 4416,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+            "sha256": "716c5d8d2cac8ca0edf65da8f139c7886b726ac79d542a14edeb94994ba6d3dc"
+          },
+          {
+            "bytes": 24448,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+            "sha256": "05973c0cf8e8dd281c8ec505c41814b78b740461056925bb41120594d7c35dcd"
+          },
+          {
+            "bytes": 6524800,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/librive_native.so",
+            "sha256": "b47ffbc13e8f4b416236525ca6ee4176e5e3cfe11339943de76d6907fc14f50f"
+          },
+          {
+            "bytes": 13404,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry-android.so",
+            "sha256": "9babdbfa8857d245ff2647c1409cb5da20ca081f575762ba834fd765eb5ea8a4"
+          },
+          {
+            "bytes": 510592,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry.so",
+            "sha256": "72cc0ceaf3e5dd41d67f0e9dc2533e58d7c3ac08f2eab601b3c25ef3f63f0485"
+          },
+          {
+            "bytes": 3460,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsurface_util_jni.so",
+            "sha256": "78eb0b10e91b819be97cb7daa8c97fb757fa6d07cb80ccb7e92c113b45bda9be"
+          },
+          {
+            "bytes": 5909280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libbarhopper_v3.so",
+            "sha256": "6c5deea87d962af008fd48c3229db13ab68eef2e9feeccb2df5b33a920c0579a"
+          },
+          {
+            "bytes": 98352,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdartjni.so",
+            "sha256": "cc231cb01b2beeeb11b87d175693fa8ab6b20cca629eeec8b6041e1e66c3784d"
+          },
+          {
+            "bytes": 6224,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdatastore_shared_counter.so",
+            "sha256": "fb6c9208988c49ae94943bc3236fa763ba584722e044fa4ea9a12d2941027105"
+          },
+          {
+            "bytes": 40083280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libflutter.so",
+            "sha256": "802dd02ad5fb23a47124f1f560791bcd58b2c7164d12c9ad43ca84ac9fa0edbf"
+          },
+          {
+            "bytes": 49416,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libimage_processing_util_jni.so",
+            "sha256": "112703727717651e69e91f3ea2c3c2311737ee5809a909c9d342a811b6c7c069"
+          },
+          {
+            "bytes": 7833048,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/librive_native.so",
+            "sha256": "8ad222ac8ea20f9f46a216d66bac37d68b1607cde805439aa87b712a7e6b59e1"
+          },
+          {
+            "bytes": 18232,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry-android.so",
+            "sha256": "2ff0c9f3dc35276e8c88ccc92332e6584a8bea2de3938a1bdb65b8f3023d4100"
+          },
+          {
+            "bytes": 764872,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry.so",
+            "sha256": "51e22f8b7ed6a6bf906028e68643c2f266c135d66d25d4dc4387c62a38a135e1"
+          },
+          {
+            "bytes": 1703640,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsqlite3.so",
+            "sha256": "51738906518a591f118b18601135bcbcbfa28fbfdfa6a8aeacbff4d875163da0"
+          },
+          {
+            "bytes": 4912,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsurface_util_jni.so",
+            "sha256": "e5311942b4fce0f7f2505d41150cf9921e558a6368929cb73127450f74dd4fe4"
+          }
+        ],
+        "path": "/home/runner/work/_temp/apk-timing/trees/stock/packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk",
+        "sha256": "9c4a125a009c96fb1bc7488921c295f0ccbca73dc1e3271dc31e95cbd73424c1",
+        "signing": {
+          "digests": [
+            "14e9879ac4c08bd87c3609a466e1d36641ae6ce7120a94b202efeb15a646fcb1"
+          ],
+          "dns": [
+            "C=US, O=Android, CN=Android Debug"
+          ],
+          "schemes": {
+            "v1": false,
+            "v2": true,
+            "v3": false,
+            "v4": false
+          },
+          "signers": 1,
+          "verifies": true
+        }
+      },
+      "bazel_critical_path": null,
+      "bazel_profile": null,
+      "cache": {
+        "operations": [
+          {
+            "command": "pack",
+            "components": [],
+            "duration_seconds": 9.1e-05,
+            "ended_epoch": 1797010252.5735025,
+            "ended_monotonic_ns": 567900260584,
+            "engine": "stock",
+            "error": null,
+            "head": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "reason": "only cold repeat 0 publishes the engine seed",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "scenario": "cold",
+            "started_epoch": 1797010252.5734107,
+            "started_monotonic_ns": 567900169306,
+            "status": "skipped"
+          }
+        ],
+        "schema": 1
+      },
+      "conclusion": "success",
+      "engine": "stock",
+      "job_id": 150160526665,
+      "job_ids": [
+        150160526665
+      ],
+      "lock_diff": null,
+      "name": "APK timing / stock / cold / 2",
+      "provider_seconds": 572.0,
+      "remote_cache": null,
+      "repeat": 2,
+      "repository_cache_before": null,
+      "rules_commit": "2cacb7a65b48bef985b439216d6b045d96d14fce",
+      "runner": {
+        "cpu_count": 4,
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "disk_free_bytes_at_prepare": 98977964032,
+        "disk_total_bytes": 154894188544,
+        "machine": "x86_64",
+        "memory_bytes": 16760324096,
+        "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "run_image_os": "ubuntu24",
+        "run_image_version": "20261129.29.1",
+        "system": "Linux"
+      },
+      "scenario": "cold",
+      "status": "completed",
+      "timed_build_argv": [
+        "/home/runner/work/_temp/flutter/bin/flutter",
+        "build",
+        "apk",
+        "--debug",
+        "--target-platform",
+        "android-x64",
+        "--target",
+        "lib/entrypoints/android/main_google_play.dart",
+        "--no-pub"
+      ],
+      "validated_apk_seconds": 545.827075,
+      "workflow_clock": {
+        "job_start_epoch": 1797009705.7607493
+      }
+    },
+    {
+      "app_commit": "4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7",
+      "artifact": {
+        "badging": {
+          "compileSdk": "36",
+          "debuggable": true,
+          "minSdk": "24",
+          "native_code": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ],
+          "package": "org.openfoodfacts.scanner",
+          "targetSdk": "36",
+          "version_name": "0.0.0"
+        },
+        "byte_identity_gate": false,
+        "bytes": 162765622,
+        "kernel_marker_present": false,
+        "kernel_sha256": "4a973ab599a20e5794785598c922c5f270f97c48b08d084ff8ea51d508faa1b1",
+        "member_count": 977,
+        "native_inventory": [
+          {
+            "bytes": 4946720,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libbarhopper_v3.so",
+            "sha256": "ec09597e9eb3aee0eb55ae3366da0d4ba416f5aa35a1af0b3811f50ff46743a1"
+          },
+          {
+            "bytes": 96208,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdartjni.so",
+            "sha256": "839eaafe4e0c5aebd3669c903083140f4df2cb7df14d2531485239043540a0d7"
+          },
+          {
+            "bytes": 7112,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdatastore_shared_counter.so",
+            "sha256": "d3e48717c9aa147e0ab21063ba0e8e0211cabf8bf40b222640829519edbf58e1"
+          },
+          {
+            "bytes": 32528,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libimage_processing_util_jni.so",
+            "sha256": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2"
+          },
+          {
+            "bytes": 7436024,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/librive_native.so",
+            "sha256": "5c1b2cf86198727e0b3a928d3d8ef4e119540ef2042c73db00974a1e0841985b"
+          },
+          {
+            "bytes": 18728,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry-android.so",
+            "sha256": "d07ad5cd2ab0bce22da0d4f797e2962d93705929cad6635ffdd7cf0c2c5bea50"
+          },
+          {
+            "bytes": 780328,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry.so",
+            "sha256": "d044359c513508f3b04f3ff228a4e6f81c00dfb30484cd20f7c47bef44230ceb"
+          },
+          {
+            "bytes": 4896,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsurface_util_jni.so",
+            "sha256": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba"
+          },
+          {
+            "bytes": 3244440,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libbarhopper_v3.so",
+            "sha256": "b3c162c69e4906b816227ae116bfd8b9ff19cfdd58a3de0c9a9b110e030063e9"
+          },
+          {
+            "bytes": 56420,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdartjni.so",
+            "sha256": "07bfd17902991140cdf8f136bc70161ac62c47c5b963d52e2811f5509a4aef25"
+          },
+          {
+            "bytes": 4416,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+            "sha256": "716c5d8d2cac8ca0edf65da8f139c7886b726ac79d542a14edeb94994ba6d3dc"
+          },
+          {
+            "bytes": 24448,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+            "sha256": "05973c0cf8e8dd281c8ec505c41814b78b740461056925bb41120594d7c35dcd"
+          },
+          {
+            "bytes": 6524800,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/librive_native.so",
+            "sha256": "b47ffbc13e8f4b416236525ca6ee4176e5e3cfe11339943de76d6907fc14f50f"
+          },
+          {
+            "bytes": 13404,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry-android.so",
+            "sha256": "9babdbfa8857d245ff2647c1409cb5da20ca081f575762ba834fd765eb5ea8a4"
+          },
+          {
+            "bytes": 510592,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry.so",
+            "sha256": "72cc0ceaf3e5dd41d67f0e9dc2533e58d7c3ac08f2eab601b3c25ef3f63f0485"
+          },
+          {
+            "bytes": 3460,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsurface_util_jni.so",
+            "sha256": "78eb0b10e91b819be97cb7daa8c97fb757fa6d07cb80ccb7e92c113b45bda9be"
+          },
+          {
+            "bytes": 5909280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libbarhopper_v3.so",
+            "sha256": "6c5deea87d962af008fd48c3229db13ab68eef2e9feeccb2df5b33a920c0579a"
+          },
+          {
+            "bytes": 98352,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdartjni.so",
+            "sha256": "cc231cb01b2beeeb11b87d175693fa8ab6b20cca629eeec8b6041e1e66c3784d"
+          },
+          {
+            "bytes": 6224,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdatastore_shared_counter.so",
+            "sha256": "fb6c9208988c49ae94943bc3236fa763ba584722e044fa4ea9a12d2941027105"
+          },
+          {
+            "bytes": 40083280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libflutter.so",
+            "sha256": "802dd02ad5fb23a47124f1f560791bcd58b2c7164d12c9ad43ca84ac9fa0edbf"
+          },
+          {
+            "bytes": 49416,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libimage_processing_util_jni.so",
+            "sha256": "112703727717651e69e91f3ea2c3c2311737ee5809a909c9d342a811b6c7c069"
+          },
+          {
+            "bytes": 7833048,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/librive_native.so",
+            "sha256": "8ad222ac8ea20f9f46a216d66bac37d68b1607cde805439aa87b712a7e6b59e1"
+          },
+          {
+            "bytes": 18232,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry-android.so",
+            "sha256": "2ff0c9f3dc35276e8c88ccc92332e6584a8bea2de3938a1bdb65b8f3023d4100"
+          },
+          {
+            "bytes": 764872,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry.so",
+            "sha256": "51e22f8b7ed6a6bf906028e68643c2f266c135d66d25d4dc4387c62a38a135e1"
+          },
+          {
+            "bytes": 1703640,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsqlite3.so",
+            "sha256": "51738906518a591f118b18601135bcbcbfa28fbfdfa6a8aeacbff4d875163da0"
+          },
+          {
+            "bytes": 4912,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsurface_util_jni.so",
+            "sha256": "e5311942b4fce0f7f2505d41150cf9921e558a6368929cb73127450f74dd4fe4"
+          }
+        ],
+        "path": "/home/runner/work/_temp/apk-timing/trees/stock/packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk",
+        "sha256": "574c003eeb1ddb9bd74056264f80fad3fd15ecaa139cd423e1a0b314a742c47f",
+        "signing": {
+          "digests": [
+            "701c10bcb656ee497b0df006ef59bf819673cbacf4eb37c69ff62578bc9a5d89"
+          ],
+          "dns": [
+            "C=US, O=Android, CN=Android Debug"
+          ],
+          "schemes": {
+            "v1": false,
+            "v2": true,
+            "v3": false,
+            "v4": false
+          },
+          "signers": 1,
+          "verifies": true
+        }
+      },
+      "bazel_critical_path": null,
+      "bazel_profile": null,
+      "cache": {
+        "operations": [
+          {
+            "ancestor_identity": "417cab9705cd77b3c459cbcac17d491f758616ea:48829595879:1:stock:cold",
+            "archive_bytes": 5115315057,
+            "cap_bytes": 8589934592,
+            "combined_bytes": 5115316936,
+            "command": "restore",
+            "components": [
+              {
+                "archive_bytes": 5115315057,
+                "archive_sha256": "4defcbdbbe3bb7fd49304d65cc3a204b9198d0428adfa6ae1b8df148248c045f",
+                "entries": 199682,
+                "file": "stock-cold.tar.zst",
+                "raw_bytes": 10448172388,
+                "roots": [
+                  {
+                    "base": "runner-temp",
+                    "entries": 22784,
+                    "name": "sdk",
+                    "path": "flutter",
+                    "present": true,
+                    "raw_bytes": 2588947297,
+                    "required": true,
+                    "top_level_directories": []
+                  },
+                  {
+                    "base": "runner-temp",
+                    "entries": 40829,
+                    "name": "pub",
+                    "path": "cache-state/pub",
+                    "present": true,
+                    "raw_bytes": 532543803,
+                    "required": true,
+                    "top_level_directories": []
+                  },
+                  {
+                    "base": "apk-timing",
+                    "entries": 136068,
+                    "name": "gradle-dependency-cache",
+                    "path": "home/.gradle",
+                    "present": true,
+                    "raw_bytes": 7326678670,
+                    "required": false,
+                    "top_level_directories": [
+                      "caches",
+                      "wrapper"
+                    ]
+                  },
+                  {
+                    "base": "apk-timing",
+                    "entries": 1,
+                    "name": "debug-keystore",
+                    "path": "home/.android/debug.keystore",
+                    "present": true,
+                    "raw_bytes": 2618,
+                    "required": false,
+                    "top_level_directories": []
+                  }
+                ]
+              }
+            ],
+            "duration_seconds": 78.579605,
+            "ended_epoch": 1797010492.3340585,
+            "ended_monotonic_ns": 327241243922,
+            "engine": "stock",
+            "error": null,
+            "head": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "headroom_bytes": 67108864,
+            "key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+            "manifest_bytes": 1879,
+            "manifest_sha256": "ef9898b9c374dc4b5594f8d3a54c0ed4b535a135e69d4f0c740dbf52c33d4e88",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "scenario": "warm",
+            "started_epoch": 1797010413.7544563,
+            "started_monotonic_ns": 248661639413,
+            "status": "ok"
+          },
+          {
+            "command": "pack",
+            "components": [],
+            "duration_seconds": 9.4e-05,
+            "ended_epoch": 1797010688.6010768,
+            "ended_monotonic_ns": 523508259473,
+            "engine": "stock",
+            "error": null,
+            "head": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "reason": "only cold repeat 0 publishes the engine seed",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "scenario": "warm",
+            "started_epoch": 1797010688.600982,
+            "started_monotonic_ns": 523508165257,
+            "status": "skipped"
+          }
+        ],
+        "schema": 1
+      },
+      "conclusion": "success",
+      "engine": "stock",
+      "job_id": 150167566928,
+      "job_ids": [
+        150167566928
+      ],
+      "lock_diff": null,
+      "name": "APK timing / stock / warm / 0",
+      "provider_seconds": 359.0,
+      "remote_cache": null,
+      "repeat": 0,
+      "repository_cache_before": null,
+      "rules_commit": "2cacb7a65b48bef985b439216d6b045d96d14fce",
+      "runner": {
+        "cpu_count": 4,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "disk_free_bytes_at_prepare": 102417567744,
+        "disk_total_bytes": 154894188544,
+        "machine": "x86_64",
+        "memory_bytes": 16464277504,
+        "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "run_image_os": "ubuntu24",
+        "run_image_version": "20261129.29.1",
+        "system": "Linux"
+      },
+      "scenario": "warm",
+      "status": "completed",
+      "timed_build_argv": [
+        "/home/runner/work/_temp/flutter/bin/flutter",
+        "build",
+        "apk",
+        "--debug",
+        "--target-platform",
+        "android-x64",
+        "--target",
+        "lib/entrypoints/android/main_google_play.dart",
+        "--no-pub"
+      ],
+      "validated_apk_seconds": 348.615324,
+      "workflow_clock": {
+        "cache_download_end_epoch": 1797010413.716181,
+        "cache_download_start_epoch": 1797010372.954756,
+        "cache_expected_key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+        "cache_hit": true,
+        "cache_matched_key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+        "job_start_epoch": 1797010339.6922772
+      }
+    },
+    {
+      "app_commit": "4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7",
+      "artifact": {
+        "badging": {
+          "compileSdk": "36",
+          "debuggable": true,
+          "minSdk": "24",
+          "native_code": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ],
+          "package": "org.openfoodfacts.scanner",
+          "targetSdk": "36",
+          "version_name": "0.0.0"
+        },
+        "byte_identity_gate": false,
+        "bytes": 162765622,
+        "kernel_marker_present": false,
+        "kernel_sha256": "4a973ab599a20e5794785598c922c5f270f97c48b08d084ff8ea51d508faa1b1",
+        "member_count": 977,
+        "native_inventory": [
+          {
+            "bytes": 4946720,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libbarhopper_v3.so",
+            "sha256": "ec09597e9eb3aee0eb55ae3366da0d4ba416f5aa35a1af0b3811f50ff46743a1"
+          },
+          {
+            "bytes": 96208,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdartjni.so",
+            "sha256": "839eaafe4e0c5aebd3669c903083140f4df2cb7df14d2531485239043540a0d7"
+          },
+          {
+            "bytes": 7112,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdatastore_shared_counter.so",
+            "sha256": "d3e48717c9aa147e0ab21063ba0e8e0211cabf8bf40b222640829519edbf58e1"
+          },
+          {
+            "bytes": 32528,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libimage_processing_util_jni.so",
+            "sha256": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2"
+          },
+          {
+            "bytes": 7436024,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/librive_native.so",
+            "sha256": "5c1b2cf86198727e0b3a928d3d8ef4e119540ef2042c73db00974a1e0841985b"
+          },
+          {
+            "bytes": 18728,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry-android.so",
+            "sha256": "d07ad5cd2ab0bce22da0d4f797e2962d93705929cad6635ffdd7cf0c2c5bea50"
+          },
+          {
+            "bytes": 780328,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry.so",
+            "sha256": "d044359c513508f3b04f3ff228a4e6f81c00dfb30484cd20f7c47bef44230ceb"
+          },
+          {
+            "bytes": 4896,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsurface_util_jni.so",
+            "sha256": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba"
+          },
+          {
+            "bytes": 3244440,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libbarhopper_v3.so",
+            "sha256": "b3c162c69e4906b816227ae116bfd8b9ff19cfdd58a3de0c9a9b110e030063e9"
+          },
+          {
+            "bytes": 56420,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdartjni.so",
+            "sha256": "07bfd17902991140cdf8f136bc70161ac62c47c5b963d52e2811f5509a4aef25"
+          },
+          {
+            "bytes": 4416,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+            "sha256": "716c5d8d2cac8ca0edf65da8f139c7886b726ac79d542a14edeb94994ba6d3dc"
+          },
+          {
+            "bytes": 24448,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+            "sha256": "05973c0cf8e8dd281c8ec505c41814b78b740461056925bb41120594d7c35dcd"
+          },
+          {
+            "bytes": 6524800,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/librive_native.so",
+            "sha256": "b47ffbc13e8f4b416236525ca6ee4176e5e3cfe11339943de76d6907fc14f50f"
+          },
+          {
+            "bytes": 13404,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry-android.so",
+            "sha256": "9babdbfa8857d245ff2647c1409cb5da20ca081f575762ba834fd765eb5ea8a4"
+          },
+          {
+            "bytes": 510592,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry.so",
+            "sha256": "72cc0ceaf3e5dd41d67f0e9dc2533e58d7c3ac08f2eab601b3c25ef3f63f0485"
+          },
+          {
+            "bytes": 3460,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsurface_util_jni.so",
+            "sha256": "78eb0b10e91b819be97cb7daa8c97fb757fa6d07cb80ccb7e92c113b45bda9be"
+          },
+          {
+            "bytes": 5909280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libbarhopper_v3.so",
+            "sha256": "6c5deea87d962af008fd48c3229db13ab68eef2e9feeccb2df5b33a920c0579a"
+          },
+          {
+            "bytes": 98352,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdartjni.so",
+            "sha256": "cc231cb01b2beeeb11b87d175693fa8ab6b20cca629eeec8b6041e1e66c3784d"
+          },
+          {
+            "bytes": 6224,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdatastore_shared_counter.so",
+            "sha256": "fb6c9208988c49ae94943bc3236fa763ba584722e044fa4ea9a12d2941027105"
+          },
+          {
+            "bytes": 40083280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libflutter.so",
+            "sha256": "802dd02ad5fb23a47124f1f560791bcd58b2c7164d12c9ad43ca84ac9fa0edbf"
+          },
+          {
+            "bytes": 49416,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libimage_processing_util_jni.so",
+            "sha256": "112703727717651e69e91f3ea2c3c2311737ee5809a909c9d342a811b6c7c069"
+          },
+          {
+            "bytes": 7833048,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/librive_native.so",
+            "sha256": "8ad222ac8ea20f9f46a216d66bac37d68b1607cde805439aa87b712a7e6b59e1"
+          },
+          {
+            "bytes": 18232,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry-android.so",
+            "sha256": "2ff0c9f3dc35276e8c88ccc92332e6584a8bea2de3938a1bdb65b8f3023d4100"
+          },
+          {
+            "bytes": 764872,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry.so",
+            "sha256": "51e22f8b7ed6a6bf906028e68643c2f266c135d66d25d4dc4387c62a38a135e1"
+          },
+          {
+            "bytes": 1703640,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsqlite3.so",
+            "sha256": "51738906518a591f118b18601135bcbcbfa28fbfdfa6a8aeacbff4d875163da0"
+          },
+          {
+            "bytes": 4912,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsurface_util_jni.so",
+            "sha256": "e5311942b4fce0f7f2505d41150cf9921e558a6368929cb73127450f74dd4fe4"
+          }
+        ],
+        "path": "/home/runner/work/_temp/apk-timing/trees/stock/packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk",
+        "sha256": "574c003eeb1ddb9bd74056264f80fad3fd15ecaa139cd423e1a0b314a742c47f",
+        "signing": {
+          "digests": [
+            "701c10bcb656ee497b0df006ef59bf819673cbacf4eb37c69ff62578bc9a5d89"
+          ],
+          "dns": [
+            "C=US, O=Android, CN=Android Debug"
+          ],
+          "schemes": {
+            "v1": false,
+            "v2": true,
+            "v3": false,
+            "v4": false
+          },
+          "signers": 1,
+          "verifies": true
+        }
+      },
+      "bazel_critical_path": null,
+      "bazel_profile": null,
+      "cache": {
+        "operations": [
+          {
+            "ancestor_identity": "417cab9705cd77b3c459cbcac17d491f758616ea:48829595879:1:stock:cold",
+            "archive_bytes": 5115315057,
+            "cap_bytes": 8589934592,
+            "combined_bytes": 5115316936,
+            "command": "restore",
+            "components": [
+              {
+                "archive_bytes": 5115315057,
+                "archive_sha256": "4defcbdbbe3bb7fd49304d65cc3a204b9198d0428adfa6ae1b8df148248c045f",
+                "entries": 199682,
+                "file": "stock-cold.tar.zst",
+                "raw_bytes": 10448172388,
+                "roots": [
+                  {
+                    "base": "runner-temp",
+                    "entries": 22784,
+                    "name": "sdk",
+                    "path": "flutter",
+                    "present": true,
+                    "raw_bytes": 2588947297,
+                    "required": true,
+                    "top_level_directories": []
+                  },
+                  {
+                    "base": "runner-temp",
+                    "entries": 40829,
+                    "name": "pub",
+                    "path": "cache-state/pub",
+                    "present": true,
+                    "raw_bytes": 532543803,
+                    "required": true,
+                    "top_level_directories": []
+                  },
+                  {
+                    "base": "apk-timing",
+                    "entries": 136068,
+                    "name": "gradle-dependency-cache",
+                    "path": "home/.gradle",
+                    "present": true,
+                    "raw_bytes": 7326678670,
+                    "required": false,
+                    "top_level_directories": [
+                      "caches",
+                      "wrapper"
+                    ]
+                  },
+                  {
+                    "base": "apk-timing",
+                    "entries": 1,
+                    "name": "debug-keystore",
+                    "path": "home/.android/debug.keystore",
+                    "present": true,
+                    "raw_bytes": 2618,
+                    "required": false,
+                    "top_level_directories": []
+                  }
+                ]
+              }
+            ],
+            "duration_seconds": 105.320329,
+            "ended_epoch": 1797010515.593863,
+            "ended_monotonic_ns": 218208025611,
+            "engine": "stock",
+            "error": null,
+            "head": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "headroom_bytes": 67108864,
+            "key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+            "manifest_bytes": 1879,
+            "manifest_sha256": "ef9898b9c374dc4b5594f8d3a54c0ed4b535a135e69d4f0c740dbf52c33d4e88",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "scenario": "warm",
+            "started_epoch": 1797010410.273535,
+            "started_monotonic_ns": 112887697104,
+            "status": "ok"
+          },
+          {
+            "command": "pack",
+            "components": [],
+            "duration_seconds": 9.4e-05,
+            "ended_epoch": 1797010724.5870805,
+            "ended_monotonic_ns": 427201241911,
+            "engine": "stock",
+            "error": null,
+            "head": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "reason": "only cold repeat 0 publishes the engine seed",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "scenario": "warm",
+            "started_epoch": 1797010724.5869865,
+            "started_monotonic_ns": 427201148332,
+            "status": "skipped"
+          }
+        ],
+        "schema": 1
+      },
+      "conclusion": "success",
+      "engine": "stock",
+      "job_id": 150167566921,
+      "job_ids": [
+        150167566921
+      ],
+      "lock_diff": null,
+      "name": "APK timing / stock / warm / 1",
+      "provider_seconds": 409.0,
+      "remote_cache": null,
+      "repeat": 1,
+      "repository_cache_before": null,
+      "rules_commit": "2cacb7a65b48bef985b439216d6b045d96d14fce",
+      "runner": {
+        "cpu_count": 4,
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "disk_free_bytes_at_prepare": 98978127872,
+        "disk_total_bytes": 154894188544,
+        "machine": "x86_64",
+        "memory_bytes": 16760324096,
+        "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "run_image_os": "ubuntu24",
+        "run_image_version": "20261129.29.1",
+        "system": "Linux"
+      },
+      "scenario": "warm",
+      "status": "completed",
+      "timed_build_argv": [
+        "/home/runner/work/_temp/flutter/bin/flutter",
+        "build",
+        "apk",
+        "--debug",
+        "--target-platform",
+        "android-x64",
+        "--target",
+        "lib/entrypoints/android/main_google_play.dart",
+        "--no-pub"
+      ],
+      "validated_apk_seconds": 386.3778,
+      "workflow_clock": {
+        "cache_download_end_epoch": 1797010409.9382546,
+        "cache_download_start_epoch": 1797010364.8636575,
+        "cache_expected_key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+        "cache_hit": true,
+        "cache_matched_key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+        "job_start_epoch": 1797010337.5437427
+      }
+    },
+    {
+      "app_commit": "4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7",
+      "artifact": {
+        "badging": {
+          "compileSdk": "36",
+          "debuggable": true,
+          "minSdk": "24",
+          "native_code": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ],
+          "package": "org.openfoodfacts.scanner",
+          "targetSdk": "36",
+          "version_name": "0.0.0"
+        },
+        "byte_identity_gate": false,
+        "bytes": 162765622,
+        "kernel_marker_present": false,
+        "kernel_sha256": "4a973ab599a20e5794785598c922c5f270f97c48b08d084ff8ea51d508faa1b1",
+        "member_count": 977,
+        "native_inventory": [
+          {
+            "bytes": 4946720,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libbarhopper_v3.so",
+            "sha256": "ec09597e9eb3aee0eb55ae3366da0d4ba416f5aa35a1af0b3811f50ff46743a1"
+          },
+          {
+            "bytes": 96208,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdartjni.so",
+            "sha256": "839eaafe4e0c5aebd3669c903083140f4df2cb7df14d2531485239043540a0d7"
+          },
+          {
+            "bytes": 7112,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libdatastore_shared_counter.so",
+            "sha256": "d3e48717c9aa147e0ab21063ba0e8e0211cabf8bf40b222640829519edbf58e1"
+          },
+          {
+            "bytes": 32528,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libimage_processing_util_jni.so",
+            "sha256": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2"
+          },
+          {
+            "bytes": 7436024,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/librive_native.so",
+            "sha256": "5c1b2cf86198727e0b3a928d3d8ef4e119540ef2042c73db00974a1e0841985b"
+          },
+          {
+            "bytes": 18728,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry-android.so",
+            "sha256": "d07ad5cd2ab0bce22da0d4f797e2962d93705929cad6635ffdd7cf0c2c5bea50"
+          },
+          {
+            "bytes": 780328,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsentry.so",
+            "sha256": "d044359c513508f3b04f3ff228a4e6f81c00dfb30484cd20f7c47bef44230ceb"
+          },
+          {
+            "bytes": 4896,
+            "elf_class": 2,
+            "elf_machine": 183,
+            "name": "lib/arm64-v8a/libsurface_util_jni.so",
+            "sha256": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba"
+          },
+          {
+            "bytes": 3244440,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libbarhopper_v3.so",
+            "sha256": "b3c162c69e4906b816227ae116bfd8b9ff19cfdd58a3de0c9a9b110e030063e9"
+          },
+          {
+            "bytes": 56420,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdartjni.so",
+            "sha256": "07bfd17902991140cdf8f136bc70161ac62c47c5b963d52e2811f5509a4aef25"
+          },
+          {
+            "bytes": 4416,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+            "sha256": "716c5d8d2cac8ca0edf65da8f139c7886b726ac79d542a14edeb94994ba6d3dc"
+          },
+          {
+            "bytes": 24448,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+            "sha256": "05973c0cf8e8dd281c8ec505c41814b78b740461056925bb41120594d7c35dcd"
+          },
+          {
+            "bytes": 6524800,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/librive_native.so",
+            "sha256": "b47ffbc13e8f4b416236525ca6ee4176e5e3cfe11339943de76d6907fc14f50f"
+          },
+          {
+            "bytes": 13404,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry-android.so",
+            "sha256": "9babdbfa8857d245ff2647c1409cb5da20ca081f575762ba834fd765eb5ea8a4"
+          },
+          {
+            "bytes": 510592,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsentry.so",
+            "sha256": "72cc0ceaf3e5dd41d67f0e9dc2533e58d7c3ac08f2eab601b3c25ef3f63f0485"
+          },
+          {
+            "bytes": 3460,
+            "elf_class": 1,
+            "elf_machine": 40,
+            "name": "lib/armeabi-v7a/libsurface_util_jni.so",
+            "sha256": "78eb0b10e91b819be97cb7daa8c97fb757fa6d07cb80ccb7e92c113b45bda9be"
+          },
+          {
+            "bytes": 5909280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libbarhopper_v3.so",
+            "sha256": "6c5deea87d962af008fd48c3229db13ab68eef2e9feeccb2df5b33a920c0579a"
+          },
+          {
+            "bytes": 98352,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdartjni.so",
+            "sha256": "cc231cb01b2beeeb11b87d175693fa8ab6b20cca629eeec8b6041e1e66c3784d"
+          },
+          {
+            "bytes": 6224,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libdatastore_shared_counter.so",
+            "sha256": "fb6c9208988c49ae94943bc3236fa763ba584722e044fa4ea9a12d2941027105"
+          },
+          {
+            "bytes": 40083280,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libflutter.so",
+            "sha256": "802dd02ad5fb23a47124f1f560791bcd58b2c7164d12c9ad43ca84ac9fa0edbf"
+          },
+          {
+            "bytes": 49416,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libimage_processing_util_jni.so",
+            "sha256": "112703727717651e69e91f3ea2c3c2311737ee5809a909c9d342a811b6c7c069"
+          },
+          {
+            "bytes": 7833048,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/librive_native.so",
+            "sha256": "8ad222ac8ea20f9f46a216d66bac37d68b1607cde805439aa87b712a7e6b59e1"
+          },
+          {
+            "bytes": 18232,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry-android.so",
+            "sha256": "2ff0c9f3dc35276e8c88ccc92332e6584a8bea2de3938a1bdb65b8f3023d4100"
+          },
+          {
+            "bytes": 764872,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsentry.so",
+            "sha256": "51e22f8b7ed6a6bf906028e68643c2f266c135d66d25d4dc4387c62a38a135e1"
+          },
+          {
+            "bytes": 1703640,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsqlite3.so",
+            "sha256": "51738906518a591f118b18601135bcbcbfa28fbfdfa6a8aeacbff4d875163da0"
+          },
+          {
+            "bytes": 4912,
+            "elf_class": 2,
+            "elf_machine": 62,
+            "name": "lib/x86_64/libsurface_util_jni.so",
+            "sha256": "e5311942b4fce0f7f2505d41150cf9921e558a6368929cb73127450f74dd4fe4"
+          }
+        ],
+        "path": "/home/runner/work/_temp/apk-timing/trees/stock/packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk",
+        "sha256": "574c003eeb1ddb9bd74056264f80fad3fd15ecaa139cd423e1a0b314a742c47f",
+        "signing": {
+          "digests": [
+            "701c10bcb656ee497b0df006ef59bf819673cbacf4eb37c69ff62578bc9a5d89"
+          ],
+          "dns": [
+            "C=US, O=Android, CN=Android Debug"
+          ],
+          "schemes": {
+            "v1": false,
+            "v2": true,
+            "v3": false,
+            "v4": false
+          },
+          "signers": 1,
+          "verifies": true
+        }
+      },
+      "bazel_critical_path": null,
+      "bazel_profile": null,
+      "cache": {
+        "operations": [
+          {
+            "ancestor_identity": "417cab9705cd77b3c459cbcac17d491f758616ea:48829595879:1:stock:cold",
+            "archive_bytes": 5115315057,
+            "cap_bytes": 8589934592,
+            "combined_bytes": 5115316936,
+            "command": "restore",
+            "components": [
+              {
+                "archive_bytes": 5115315057,
+                "archive_sha256": "4defcbdbbe3bb7fd49304d65cc3a204b9198d0428adfa6ae1b8df148248c045f",
+                "entries": 199682,
+                "file": "stock-cold.tar.zst",
+                "raw_bytes": 10448172388,
+                "roots": [
+                  {
+                    "base": "runner-temp",
+                    "entries": 22784,
+                    "name": "sdk",
+                    "path": "flutter",
+                    "present": true,
+                    "raw_bytes": 2588947297,
+                    "required": true,
+                    "top_level_directories": []
+                  },
+                  {
+                    "base": "runner-temp",
+                    "entries": 40829,
+                    "name": "pub",
+                    "path": "cache-state/pub",
+                    "present": true,
+                    "raw_bytes": 532543803,
+                    "required": true,
+                    "top_level_directories": []
+                  },
+                  {
+                    "base": "apk-timing",
+                    "entries": 136068,
+                    "name": "gradle-dependency-cache",
+                    "path": "home/.gradle",
+                    "present": true,
+                    "raw_bytes": 7326678670,
+                    "required": false,
+                    "top_level_directories": [
+                      "caches",
+                      "wrapper"
+                    ]
+                  },
+                  {
+                    "base": "apk-timing",
+                    "entries": 1,
+                    "name": "debug-keystore",
+                    "path": "home/.android/debug.keystore",
+                    "present": true,
+                    "raw_bytes": 2618,
+                    "required": false,
+                    "top_level_directories": []
+                  }
+                ]
+              }
+            ],
+            "duration_seconds": 103.796378,
+            "ended_epoch": 1797010565.0077631,
+            "ended_monotonic_ns": 245566105827,
+            "engine": "stock",
+            "error": null,
+            "head": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "headroom_bytes": 67108864,
+            "key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+            "manifest_bytes": 1879,
+            "manifest_sha256": "ef9898b9c374dc4b5594f8d3a54c0ed4b535a135e69d4f0c740dbf52c33d4e88",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "scenario": "warm",
+            "started_epoch": 1797010461.2113862,
+            "started_monotonic_ns": 141769727832,
+            "status": "ok"
+          },
+          {
+            "command": "pack",
+            "components": [],
+            "duration_seconds": 8.1e-05,
+            "ended_epoch": 1797010780.4520545,
+            "ended_monotonic_ns": 461010395871,
+            "engine": "stock",
+            "error": null,
+            "head": "417cab9705cd77b3c459cbcac17d491f758616ea",
+            "reason": "only cold repeat 0 publishes the engine seed",
+            "run_attempt": "1",
+            "run_id": "48829595879",
+            "scenario": "warm",
+            "started_epoch": 1797010780.4519734,
+            "started_monotonic_ns": 461010314939,
+            "status": "skipped"
+          }
+        ],
+        "schema": 1
+      },
+      "conclusion": "success",
+      "engine": "stock",
+      "job_id": 150167566766,
+      "job_ids": [
+        150167566766
+      ],
+      "lock_diff": null,
+      "name": "APK timing / stock / warm / 2",
+      "provider_seconds": 468.0,
+      "remote_cache": null,
+      "repeat": 2,
+      "repository_cache_before": null,
+      "rules_commit": "2cacb7a65b48bef985b439216d6b045d96d14fce",
+      "runner": {
+        "cpu_count": 4,
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "disk_free_bytes_at_prepare": 98978082816,
+        "disk_total_bytes": 154894188544,
+        "machine": "x86_64",
+        "memory_bytes": 16760324096,
+        "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "run_image_os": "ubuntu24",
+        "run_image_version": "20261129.29.1",
+        "system": "Linux"
+      },
+      "scenario": "warm",
+      "status": "completed",
+      "timed_build_argv": [
+        "/home/runner/work/_temp/flutter/bin/flutter",
+        "build",
+        "apk",
+        "--debug",
+        "--target-platform",
+        "android-x64",
+        "--target",
+        "lib/entrypoints/android/main_google_play.dart",
+        "--no-pub"
+      ],
+      "validated_apk_seconds": 441.085469,
+      "workflow_clock": {
+        "cache_download_end_epoch": 1797010461.1069703,
+        "cache_download_start_epoch": 1797010371.1586866,
+        "cache_expected_key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+        "cache_hit": true,
+        "cache_matched_key": "apk-current-48829595879-1-417cab9705cd77b3c459cbcac17d491f758616ea-stock-cold",
+        "job_start_epoch": 1797010338.5653245
+      }
+    },
+    {
+      "conclusion": "success",
+      "evidence_error": "Bazel timed build argv is missing required benchmark flags",
+      "job_id": 150160526768,
+      "job_ids": [
+        150160526768
+      ],
+      "name": "APK timing / bazel / cold / 0",
+      "provider_seconds": 1127.0,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "evidence_error": "Bazel timed build argv is missing required benchmark flags",
+      "job_id": 150160526647,
+      "job_ids": [
+        150160526647
+      ],
+      "name": "APK timing / bazel / cold / 1",
+      "provider_seconds": 1050.0,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "evidence_error": "Bazel timed build argv is missing required benchmark flags",
+      "job_id": 150160526694,
+      "job_ids": [
+        150160526694
+      ],
+      "name": "APK timing / bazel / cold / 2",
+      "provider_seconds": 1225.0,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "evidence_error": "Bazel timed build argv is missing required benchmark flags",
+      "job_id": 150173060185,
+      "job_ids": [
+        150173060185
+      ],
+      "name": "APK timing / bazel / warm / 0",
+      "provider_seconds": 330.0,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "evidence_error": "Bazel timed build argv is missing required benchmark flags",
+      "job_id": 150173060308,
+      "job_ids": [
+        150173060308
+      ],
+      "name": "APK timing / bazel / warm / 1",
+      "provider_seconds": 396.0,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "evidence_error": "Bazel timed build argv is missing required benchmark flags",
+      "job_id": 150173060217,
+      "job_ids": [
+        150173060217
+      ],
+      "name": "APK timing / bazel / warm / 2",
+      "provider_seconds": 337.0,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "evidence_error": "Bazel timed build argv is missing required benchmark flags",
+      "job_id": 150173060182,
+      "job_ids": [
+        150173060182
+      ],
+      "name": "APK timing / bazel / lib / 0",
+      "provider_seconds": 483.0,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "evidence_error": "Bazel timed build argv is missing required benchmark flags",
+      "job_id": 150173060407,
+      "job_ids": [
+        150173060407
+      ],
+      "name": "APK timing / bazel / lib / 1",
+      "provider_seconds": 515.0,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "evidence_error": "Bazel timed build argv is missing required benchmark flags",
+      "job_id": 150173060392,
+      "job_ids": [
+        150173060392
+      ],
+      "name": "APK timing / bazel / lib / 2",
+      "provider_seconds": 475.0,
+      "status": "completed"
+    }
+  ],
+  "rules_commit": "2cacb7a65b48bef985b439216d6b045d96d14fce",
+  "run_attempt": 1,
+  "run_id": "48829595879",
+  "runner_class": "ubuntu-24.04 standard public runner",
+  "runner_observations": [
+    {
+      "job": "APK timing / stock / cold / 0",
+      "memory_bytes": 16464269312,
+      "vcpus": 4
+    },
+    {
+      "job": "APK timing / stock / cold / 1",
+      "memory_bytes": 16464273408,
+      "vcpus": 4
+    },
+    {
+      "job": "APK timing / stock / cold / 2",
+      "memory_bytes": 16760324096,
+      "vcpus": 4
+    },
+    {
+      "job": "APK timing / stock / warm / 0",
+      "memory_bytes": 16464277504,
+      "vcpus": 4
+    },
+    {
+      "job": "APK timing / stock / warm / 1",
+      "memory_bytes": 16760324096,
+      "vcpus": 4
+    },
+    {
+      "job": "APK timing / stock / warm / 2",
+      "memory_bytes": 16760324096,
+      "vcpus": 4
+    },
+    {
+      "job": "APK timing / bazel / cold / 0",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / cold / 1",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / cold / 2",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / warm / 0",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / warm / 1",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / warm / 2",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / lib / 0",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / lib / 1",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / lib / 2",
+      "memory_bytes": null,
+      "vcpus": null
+    }
+  ],
+  "seed_cache_proofs": [
+    {
+      "combined_bytes": 5115316936,
+      "engine": "stock",
+      "gradle_top_level_directories": [
+        "caches",
+        "wrapper"
+      ]
+    },
+    {
+      "combined_bytes": null,
+      "engine": "bazel",
+      "gradle_top_level_directories": []
+    }
+  ],
+  "suite": "both",
+  "valid": false,
+  "workflow_commit": "417cab9705cd77b3c459cbcac17d491f758616ea"
+}
