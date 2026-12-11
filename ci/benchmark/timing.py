@@ -298,6 +298,8 @@ def tracked_tree(engine):
         module_path.write_text(module[:start] + overlay + "\n\n" + module[end:])
         shutil.copy2(SCRIPTS / "ci/benchmark/bazel-overlay.MODULE.bazel.lock",
                      tree / "MODULE.bazel.lock")
+        shutil.copy2(SCRIPTS / "ci/benchmark/rules_android_deterministic.patch",
+                     tree / "rules_android_deterministic.patch")
     return tree
 
 def verify_tool_identity(engine, tree, state, env):

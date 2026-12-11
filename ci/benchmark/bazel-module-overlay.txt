@@ -34,3 +34,9 @@ foreign_cc_tools.make(mode = "noop")
 foreign_cc_tools.m4(mode = "noop")
 foreign_cc_tools.pkgconfig(mode = "noop")
 use_repo(maven, "flutter_maven")
+single_version_override(
+    module_name = "rules_android",
+    version = "0.7.3",
+    patches = ["//:rules_android_deterministic.patch"],
+    patch_strip = 1,
+)
