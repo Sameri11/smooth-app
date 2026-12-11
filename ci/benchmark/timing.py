@@ -582,6 +582,7 @@ def bazel_argv(root, command_name, env, *, bep=None, remote=True, extra=(),
              "--java_runtime_version=remotejdk_17", "--desugar_java8_libs", "--color=no", "--curses=no",
              "--jobs=128", "--experimental_record_metrics_for_all_mnemonics",
              "--@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc",
+             "--define=rules_android_r8_deterministic=1",
              *extra]
     if remote:
         policy = _ACTIVE_STATE["remote_cache"]
