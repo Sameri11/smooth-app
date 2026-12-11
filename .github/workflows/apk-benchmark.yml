@@ -346,7 +346,7 @@ jobs:
     if: github.repository == 'Sameri11/smooth-app'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    env: { ENGINE: bazel, SCENARIO: cold, APK_REPEAT: '0', APK_BAZEL_JOBS: '128' }
+    env: { ENGINE: bazel, SCENARIO: cold, APK_REPEAT: '0' }
     outputs: { apk_proof: '${{ steps.build.outputs.apk_proof }}' }
     steps: *workload
 
@@ -372,7 +372,7 @@ jobs:
       fail-fast: false
       matrix:
         repeat: ${{ fromJSON((inputs.repeats || '3') == '1' && '[]' || (inputs.repeats || '3') == '2' && '[1]' || (inputs.repeats || '3') == '3' && '[1,2]' || (inputs.repeats || '3') == '4' && '[1,2,3]' || '[1,2,3,4]') }}
-    env: { ENGINE: bazel, SCENARIO: cold, APK_REPEAT: '${{ matrix.repeat }}', APK_BAZEL_JOBS: '128' }
+    env: { ENGINE: bazel, SCENARIO: cold, APK_REPEAT: '${{ matrix.repeat }}' }
     steps: *workload
 
   stock-readers:
@@ -399,7 +399,7 @@ jobs:
       matrix:
         scenario: [warm, lib]
         repeat: ${{ fromJSON((inputs.repeats || '3') == '1' && '[0]' || (inputs.repeats || '3') == '2' && '[0,1]' || (inputs.repeats || '3') == '3' && '[0,1,2]' || (inputs.repeats || '3') == '4' && '[0,1,2,3]' || '[0,1,2,3,4]') }}
-    env: { ENGINE: bazel, SCENARIO: '${{ matrix.scenario }}', APK_REPEAT: '${{ matrix.repeat }}', APK_BAZEL_JOBS: '128', APK_SEED_PROOF: '${{ needs.cold-bazel-0.outputs.apk_proof }}' }
+    env: { ENGINE: bazel, SCENARIO: '${{ matrix.scenario }}', APK_REPEAT: '${{ matrix.repeat }}', APK_SEED_PROOF: '${{ needs.cold-bazel-0.outputs.apk_proof }}' }
     steps: *workload
 
   host-dependency-seed:

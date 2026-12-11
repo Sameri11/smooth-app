@@ -418,10 +418,7 @@ def requested_download_outputs(engine, scenario):
 def requested_bazel_jobs(engine, scenario):
     if engine != "bazel":
         return None
-    jobs = os.environ.get("APK_BAZEL_JOBS")
-    if jobs != "128":
-        raise RuntimeError("Bazel rows require APK_BAZEL_JOBS=128")
-    return jobs
+    return "default (host CPU count)"
 
 
 def proof_identity(identity):
@@ -578,7 +575,7 @@ def bazel_argv(root, command_name, env, *, bep=None, remote=True, extra=(),
              "-c", "fastbuild", "--merge_android_manifest_permissions", "--tool_java_language_version=17",
              "--tool_java_runtime_version=remotejdk_17", "--java_language_version=17",
              "--java_runtime_version=remotejdk_17", "--desugar_java8_libs", "--color=no", "--curses=no",
-             "--jobs=128", "--experimental_record_metrics_for_all_mnemonics",
+             "--experimental_record_metrics_for_all_mnemonics",
              "--@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc",
              *extra]
     if remote:
