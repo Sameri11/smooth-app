@@ -34,3 +34,7 @@ foreign_cc_tools.make(mode = "noop")
 foreign_cc_tools.m4(mode = "noop")
 foreign_cc_tools.pkgconfig(mode = "noop")
 use_repo(maven, "flutter_maven")
+single_version_override(
+    module_name = "rules_swift",
+    version = "4.4.0",
+)
