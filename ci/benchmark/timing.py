@@ -791,9 +791,6 @@ def collect_profile(path):
                               for name, row in actions.items()}}
     except (OSError, gzip.BadGzipFile, json.JSONDecodeError, UnicodeDecodeError):
         return {"status": "invalid", "cache_hit_distinction": "unavailable"}
-    finally:
-        if os.environ.get("ATTRIBUTION_LOCAL_ONLY") != "1":
-            path.unlink(missing_ok=True)
 
 
 def final_critical_path(build_log):

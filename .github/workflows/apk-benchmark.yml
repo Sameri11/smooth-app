@@ -9,12 +9,18 @@ on:
         default: forward
         type: choice
         options: [forward, reverse]
+      experiment:
+        description: Factor or cache comparison
+        required: true
+        default: factors
+        type: choice
+        options: [factors, cache]
 
 permissions:
   contents: read
 
 concurrency:
-  group: smooth-cold-attribution-${{ inputs.order }}
+  group: smooth-cold-attribution-${{ inputs.experiment }}-${{ inputs.order }}
   cancel-in-progress: false
 
 jobs:
@@ -82,6 +88,10 @@ jobs:
         shell: bash
         env:
           FACTOR_ORDER: ${{ inputs.order }}
+          EXPERIMENT: ${{ inputs.experiment }}
+          BAZEL_CACHE_HOST: ${{ secrets.BAZEL_CACHE_HOST }}
+          BAZEL_CACHE_PROJECT_ID: ${{ secrets.BAZEL_CACHE_PROJECT_ID }}
+          BAZEL_CACHE_TOKEN_RW: ${{ secrets.BAZEL_CACHE_TOKEN_RW }}
         run: bash benchmark/ci/benchmark/paired-cold.sh
       - name: Upload traces and evidence
         if: always()

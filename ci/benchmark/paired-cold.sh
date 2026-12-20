@@ -6,7 +6,13 @@ results="$base/results"
 mkdir -p "$results"
 export APK_BAZEL_JOBS=128 APK_REPEAT=0 ATTRIBUTION_LOCAL_ONLY=1
 export CI=true FLUTTER_SUPPRESS_ANALYTICS=true
-if [[ "$FACTOR_ORDER" == reverse ]]; then
+if [[ "$EXPERIMENT" == cache ]]; then
+  if [[ "$FACTOR_ORDER" == reverse ]]; then
+    factors=(G3 F3)
+  else
+    factors=(F3 G3)
+  fi
+elif [[ "$FACTOR_ORDER" == reverse ]]; then
   factors=(F3 F2 F1 F0)
 else
   factors=(F0 F1 F2 F3)
@@ -18,8 +24,13 @@ for factor in "${factors[@]}"; do
     F0) app=old-app; rules=old-rules; version=3.47.3; api=36; min=24; compile=36 ;;
     F1) app=old-app; rules=new-rules; version=3.47.3; api=36; min=24; compile=36 ;;
     F2) app=old-app; rules=new-rules; version=3.47.3; api=37.0; min=24; compile=37 ;;
-    F3) app=new-app; rules=new-rules; version=3.50.0; api=37.0; min=26; compile=37 ;;
+    F3|G3) app=new-app; rules=new-rules; version=3.50.0; api=37.0; min=26; compile=37 ;;
   esac
+  if [[ "$factor" == G3 ]]; then
+    export ATTRIBUTION_LOCAL_ONLY=0
+  else
+    export ATTRIBUTION_LOCAL_ONLY=1
+  fi
   export RUNNER_TEMP="$base/$factor" APK_APP_ROOT="$GITHUB_WORKSPACE/$app"
   export FLUTTER_ROOT="$base/sdks/$version/flutter" ATTRIBUTION_ANDROID_SDK="$api"
   export ATTRIBUTION_MIN_SDK="$min" ATTRIBUTION_COMPILE_SDK="$compile"
@@ -29,7 +40,7 @@ for factor in "${factors[@]}"; do
   ln -sfn "$GITHUB_WORKSPACE/$rules" "$APK_APP_ROOT/.ci-rules"
   export GITHUB_OUTPUT="$RUNNER_TEMP/lock-output"
   : > "$GITHUB_OUTPUT"
-  echo "factor=$factor app=$(git -C "$APK_APP_ROOT" rev-parse HEAD) rules=$RULES_SHA flutter=$version sdk=$api" | tee "$results/$factor/identity.txt"
+  echo "factor=$factor app=$(git -C "$APK_APP_ROOT" rev-parse HEAD) rules=$RULES_SHA flutter=$version sdk=$api local_only=$ATTRIBUTION_LOCAL_ONLY" | tee "$results/$factor/identity.txt"
   df -h "$RUNNER_TEMP" | tee "$results/$factor/disk-before.txt"
   start=$(date +%s)
   if python3 "$GITHUB_WORKSPACE/benchmark/ci/benchmark/timing.py" prepare-lock > "$results/$factor/prepare-lock.log" 2>&1; then
