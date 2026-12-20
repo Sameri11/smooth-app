@@ -9,6 +9,8 @@ exports_files(["pubspec.lock"])
 flutter_core(
     name = "app",
     dart_plugin_registrant = "lib/dart_plugin_registrant.dart",
+    experimental_standalone_assets = True,
+    hook_outputs = {"android": "@flutter_plugins//:hook_outputs"},
     # smooth_app's lib/main.dart deliberately refuses to run on Android. Use
     # the Google Play entrypoint, matching the app_store/google_play dependency.
     entrypoint = "lib/entrypoints/android/main_google_play.dart",

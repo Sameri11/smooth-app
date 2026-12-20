@@ -280,6 +280,10 @@ plugins.package(
     name = "objective_c",
     bzl_file = "//bazel/flutter:objective_c.bzl",
 )
+plugins.package(
+    name = "dart_ping",
+    bzl_file = "//bazel/flutter:dart_ping.bzl",
+)
 
 # --- packages the generator gets wrong ---------------------------------------
 # Temporary: each recipe carries a `# GAP:` note saying what would retire it.
