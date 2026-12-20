@@ -59,6 +59,18 @@ Run [`50683052096`](https://github.com/Sameri11/smooth-app/actions/runs/50683052
 
 The Bazel APK SHA-256 is `2c3089afd51937c6c50f0f7f6a7febf68c607f0f0fc5e1f7f266870afbdc1313` for cold and warm, and `b09b605696844f8323d9aaf3a530fb1f71cf10ac7519117daca0756963029e5c` for the Dart edit. Stock used 6 jobs and 50 rounded minutes, Bazel 9 jobs and 87; the 4-core cost proxies were $0.60 and $1.044. Seeds were 4.92 GB (stock) and 1.92 GB (Bazel). Stock warm matched cold/0, and independent cold jobs had equal unsigned identity and different debug signers.
 
+### Standalone assets comparison
+
+Same-day Bazel-only runs on rules `fb511dc`, three repeats each, both valid: [tar](https://github.com/Sameri11/smooth-app/actions/runs/50686185469) (`5ede33f`) and [standalone](https://github.com/Sameri11/smooth-app/actions/runs/50686189160) (`5e35dbf`).
+
+| Scenario | Tar median (range) | Standalone median (range) | Interpretation |
+|---|---|---|---|
+| Cold | 891.4 s [824.1, 946.0] | 1158.1 s [1149.3, 1161.7] | Confounded by runner CPU |
+| Warm | 260.0 s [223.9, 262.6] | 272.8 s [254.5, 276.9] | No clear difference |
+| Dart edit | 285.2 s [228.0, 308.0] | 212.2 s [209.4, 222.6] | Numerically faster for standalone; confounded by runner CPU |
+
+The cold and reader rows ran in separate jobs on different public runners. In particular, the standalone cold sample used different CPU models from the tar sample. The edit samples also had different CPU mixes, so the range-based result does not establish a causal improvement from the asset layout.
+
 ## Historical baseline (previous app)
 
 The following run used a different app revision and Flutter version and is not directly comparable to the current baseline.
