@@ -20,7 +20,10 @@ RULES_SHA = os.environ.get("RULES_SHA", "")
 APP_REF = os.environ.get("APP_REF", "")
 REPEATS = int(os.environ.get("REPEATS", "0"))
 TOKEN = os.environ["GH_TOKEN"]
-ENGINES = ("stock", "bazel")
+ENGINE_SELECTION = os.environ.get("BENCHMARK_ENGINES", "both")
+if ENGINE_SELECTION not in ("both", "bazel"):
+    raise ValueError("BENCHMARK_ENGINES must be both or bazel")
+ENGINES = ("stock", "bazel") if ENGINE_SELECTION == "both" else ("bazel",)
 SCENARIOS = {"stock": ("cold", "warm"), "bazel": ("cold", "warm", "lib")}
 APK_TARGET = "//packages/smooth_app/android/app:smooth_app"
 
@@ -163,6 +166,7 @@ def main():
             else:
                 required = ("build", "--disk_cache=", "--lockfile_mode=error", "--jobs=128",
                             "--remote_download_outputs=toplevel", "--android_platforms=@rules_android//:x86_64",
+                            "--@androidsdk//:api_level=37.0",
                             "-c", "fastbuild", "--merge_android_manifest_permissions",
                             "--experimental_record_metrics_for_all_mnemonics",
                             "--@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc", APK_TARGET)
@@ -272,7 +276,9 @@ def main():
         med_apk = {e: median([x["validated_apk_seconds"] for x in group[e]]) for e in ENGINES} if complete else {}
         med_job = {e: median([x["provider_seconds"] for x in group[e]]) for e in ENGINES} if complete else {}
         verdict = "invalid" if not complete else "not enough repeats"
-        if complete and REPEATS >= 3:
+        if complete and ENGINE_SELECTION == "bazel":
+            verdict = "not compared"
+        elif complete and REPEATS >= 3:
             stock = [x["validated_apk_seconds"] for x in group["stock"]]
             bazel = [x["validated_apk_seconds"] for x in group["bazel"]]
             verdict = ("stock faster" if med_apk["stock"] + 10 <= med_apk["bazel"] and max(stock) < min(bazel) else
@@ -294,7 +300,7 @@ def main():
                             "bazel_critical_path_components_median_seconds": {
                                 name: median(values) for name, values in component_values.items()},
                             "verdict": verdict})
-    valid = not errors and len(rows) == 5 * REPEATS
+    valid = not errors and len(rows) == sum(len(SCENARIOS[e]) for e in ENGINES) * REPEATS
     costs = {}
     for engine in ENGINES:
         durations = [r["provider_seconds"] for r in rows if r.get("engine") == engine and finite(r.get("provider_seconds"))]
@@ -314,7 +320,7 @@ def main():
                          (lock_rows[0].get("lock_sha256"), lock_rows[0].get("diff_stat"))
                          for x in lock_rows):
         errors.append("lock refresh proof differs across rows")
-    valid = not errors and len(rows) == 5 * REPEATS
+    valid = not errors and len(rows) == sum(len(SCENARIOS[e]) for e in ENGINES) * REPEATS
     if not valid:
         for comparison in comparisons:
             comparison["verdict"] = "invalid"
@@ -336,7 +342,7 @@ def main():
     result = {"run_id": RUN, "run_attempt": ATTEMPT, "workflow_commit": WORKFLOW_SHA,
               "rules_commit": RULES_SHA, "app_ref": APP_REF,
               "app_commit": app_commits[0] if len(app_commits) == 1 else None,
-              "repeats": REPEATS, "valid": valid, "issues": errors,
+              "repeats": REPEATS, "engines": list(ENGINES), "valid": valid, "issues": errors,
               "runner_class": "ubuntu-24.04 standard public runner",
               "runner_observations": [{"job": r["name"], "vcpus": (r.get("runner") or {}).get("cpu_count"),
                                        "memory_bytes": (r.get("runner") or {}).get("memory_bytes")}

@@ -9,6 +9,12 @@ on:
         default: both
         type: choice
         options: [apk, test, both]
+      engines:
+        description: APK engines to run
+        required: true
+        default: both
+        type: choice
+        options: [both, bazel]
       rules_ref:
         description: rules_flutter branch, tag, or commit
         required: true
@@ -17,7 +23,7 @@ on:
       app_ref:
         description: smooth-app commit to benchmark
         required: true
-        default: 4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7
+        default: 5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed
         type: string
       repeats:
         description: Repeats per engine and scenario (1–5)
@@ -84,7 +90,7 @@ jobs:
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ inputs.app_ref || '4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7' }}
+          ref: ${{ inputs.app_ref || '5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed' }}
           path: app
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -122,12 +128,18 @@ jobs:
           extension="$FLUTTER_ROOT/packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt"
           ndk="$(python3 -c 'import pathlib,re,sys; print(re.search(r"val ndkVersion: String = \"([^\"]+)\"", pathlib.Path(sys.argv[1]).read_text()).group(1))' "$extension")"
           api="$(python3 -c 'import pathlib,re,sys; print(re.search(r"val compileSdkVersion: Int = (\d+)", pathlib.Path(sys.argv[1]).read_text()).group(1))' "$extension")"
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$api" "build-tools;$api.0.0" "ndk;$ndk"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$api" "platforms;android-37.0" "build-tools;$api.0.0" "ndk;$ndk"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
       - name: Probe and export the shared module lock
         id: probe
         shell: bash
         run: python3 benchmark-source/ci/benchmark/timing.py prepare-lock
+      - name: Preserve prepared module lock
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: prepared-module-lock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/apk-timing/prepared.MODULE.bazel.lock
+          if-no-files-found: error
       - name: Upload Bazel logs
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
@@ -139,7 +151,7 @@ jobs:
   cold-stock-0:
     name: APK timing / stock / cold / 0
     needs: prepare-lock
-    if: github.repository == 'Sameri11/smooth-app'
+    if: github.repository == 'Sameri11/smooth-app' && (inputs.engines || 'both') == 'both'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env: { ENGINE: stock, SCENARIO: cold, APK_REPEAT: '0' }
@@ -172,7 +184,7 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/swift /opt/ghc /opt/hostedtoolcache/CodeQL
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ inputs.app_ref || '4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7' }}
+          ref: ${{ inputs.app_ref || '5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed' }}
           path: app
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -256,7 +268,7 @@ jobs:
           extension="$FLUTTER_ROOT/packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt"
           ndk="$(python3 -c 'import pathlib,re,sys; print(re.search(r"val ndkVersion: String = \"([^\"]+)\"", pathlib.Path(sys.argv[1]).read_text()).group(1))' "$extension")"
           api="$(python3 -c 'import pathlib,re,sys; print(re.search(r"val compileSdkVersion: Int = (\d+)", pathlib.Path(sys.argv[1]).read_text()).group(1))' "$extension")"
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$api" "build-tools;$api.0.0" "ndk;$ndk"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$api" "platforms;android-37.0" "build-tools;$api.0.0" "ndk;$ndk"
           { echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk"; echo "APK_TREE_BUILD_TOOLS=$ANDROID_HOME/build-tools/$api.0.0"; echo "APK_TREE_PLATFORM=$ANDROID_HOME/platforms/android-$api"; } >> "$GITHUB_ENV"
           echo "$FLUTTER_ROOT/bin" >> "$GITHUB_PATH"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
@@ -353,7 +365,7 @@ jobs:
   cold-stock-extra:
     name: APK timing / stock / cold / ${{ matrix.repeat }}
     needs: prepare-lock
-    if: github.repository == 'Sameri11/smooth-app' && (inputs.repeats || '3') != '1'
+    if: github.repository == 'Sameri11/smooth-app' && (inputs.engines || 'both') == 'both' && (inputs.repeats || '3') != '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -509,6 +521,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RULES_SHA: ${{ needs.resolve-rules.outputs.rules_sha }}
           BENCHMARK_SUITE: ${{ inputs.suite || 'both' }}
-          APP_REF: "${{ inputs.app_ref || '4c5f148932fc0389633cbb0f7d76b78c8eb7f6d7' }}"
+          BENCHMARK_ENGINES: ${{ inputs.engines || 'both' }}
+          APP_REF: "${{ inputs.app_ref || '5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed' }}"
           REPEATS: "${{ inputs.repeats || '3' }}"
         run: python3 ci/benchmark/report.py

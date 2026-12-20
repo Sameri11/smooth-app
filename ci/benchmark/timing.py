@@ -44,8 +44,8 @@ MARKER = b"_removeSpacesPattern"
 ENTRYPOINT = "lib/entrypoints/android/main_google_play.dart"
 APK_REL = "packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk"
 APK_TARGET = "//packages/smooth_app/android/app:smooth_app"
-APK_BADGING_EXPECTED = {"package": "org.openfoodfacts.scanner", "minSdk": "24",
-                        "targetSdk": "36", "compileSdk": "36"}
+APK_BADGING_EXPECTED = {"package": "org.openfoodfacts.scanner", "minSdk": "26",
+                        "targetSdk": "36", "compileSdk": "37"}
 SCENARIOS = ("cold", "warm", "lib")
 ENGINES = ("stock", "bazel")
 X86_64_MACHINE = 62
@@ -574,7 +574,7 @@ def bazel_argv(root, command_name, env, *, bep=None, remote=True, extra=(),
     args += ["--repository_cache=" + str(repository_cache),
              "--repo_env=FLUTTER_ROOT=" + str(SDK), "--repo_env=ANDROID_HOME=" + env["ANDROID_HOME"],
              "--repo_env=ANDROID_NDK_HOME=" + env["ANDROID_NDK_HOME"],
-             "--android_platforms=@rules_android//:x86_64", "--@rules_flutter_core//flutter:mode=debug",
+             "--android_platforms=@rules_android//:x86_64", "--@androidsdk//:api_level=37.0", "--@rules_flutter_core//flutter:mode=debug",
              "-c", "fastbuild", "--merge_android_manifest_permissions", "--tool_java_language_version=17",
              "--tool_java_runtime_version=remotejdk_17", "--java_language_version=17",
              "--java_runtime_version=remotejdk_17", "--desugar_java8_libs", "--color=no", "--curses=no",
@@ -1156,6 +1156,7 @@ def cmd_prepare_lock(_args):
         if shutdown.returncode:
             raise RuntimeError("Bazel module-lock server shutdown failed: " + shutdown.stdout[-2000:])
     lock_bytes = (tree / "MODULE.bazel.lock").read_bytes()
+    (ROOT / "prepared.MODULE.bazel.lock").write_bytes(lock_bytes)
     baseline_lines = baseline.read_text().splitlines()
     current_lines = lock_bytes.decode().splitlines()
     matcher = difflib.SequenceMatcher(a=baseline_lines, b=current_lines)
