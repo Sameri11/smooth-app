@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: smooth-cold-attribution
+  group: smooth-cold-attribution-${{ inputs.order }}
   cancel-in-progress: false
 
 jobs:
