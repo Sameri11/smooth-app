@@ -104,7 +104,6 @@ android_sdk = use_extension(
     "android_sdk_repository_extension",
 )
 android_sdk.configure(
-    api_level = 37,
     build_tools_version = "36.0.0",
 )
 use_repo(android_sdk, "androidsdk")
