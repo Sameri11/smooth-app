@@ -57,6 +57,7 @@ def sqlite3_recipe(name, info):
 
     flutter_native_contribution(
         name = name + "_flutter_native",
+        package_version = "3.9.1",
         libraries = {abi: _LIBRARIES[abi] for abi in info.abis},
         # Declared so the filename is checked rather than assumed. The VM
         # resolves this id through the bundle's NativeAssetsManifest.json, which

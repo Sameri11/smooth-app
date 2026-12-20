@@ -9,7 +9,10 @@ package(default_visibility = ["//visibility:public"])
 
 exports_files([
     "custom_tabs.bzl",
+    "CustomTabsLauncher.kt",
+    "flutter_zxing.bzl",
     "jni.bzl",
+    "objective_c.bzl",
     "rive_native.bzl",
     "sqlite3.bzl",
     "smooth_app_fixes.bzl",

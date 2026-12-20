@@ -6,19 +6,25 @@
 
 import 'dart:io'; // flutter_ignore: dart_io_import.
 
+import 'package:android_file_picker/android_file_picker.dart' as android_file_picker_android;
 import 'package:camera_android_camerax/camera_android_camerax.dart' as camera_android_camerax_android;
 import 'package:camera_avfoundation/camera_avfoundation.dart' as camera_avfoundation_ios;
 import 'package:connectivity_plus/connectivity_plus.dart' as connectivity_plus_linux;
 import 'package:device_info_plus/device_info_plus.dart' as device_info_plus_linux;
 import 'package:device_info_plus/device_info_plus.dart' as device_info_plus_windows;
-import 'package:file_picker/file_picker.dart' as file_picker_linux;
-import 'package:file_picker/file_picker.dart' as file_picker_macos;
-import 'package:file_picker/file_picker.dart' as file_picker_windows;
+import 'package:file_picker_darwin/file_picker_darwin.dart' as file_picker_darwin_ios;
+import 'package:file_picker_darwin/file_picker_darwin.dart' as file_picker_darwin_macos;
+import 'package:file_picker_linux/file_picker_linux.dart' as file_picker_linux_linux;
 import 'package:file_selector_linux/file_selector_linux.dart' as file_selector_linux_linux;
 import 'package:file_selector_macos/file_selector_macos.dart' as file_selector_macos_macos;
 import 'package:file_selector_windows/file_selector_windows.dart' as file_selector_windows_windows;
 import 'package:flutter_custom_tabs_android/flutter_custom_tabs_android.dart' as flutter_custom_tabs_android_android;
 import 'package:flutter_custom_tabs_ios/flutter_custom_tabs_ios.dart' as flutter_custom_tabs_ios_ios;
+import 'package:flutter_email_sender_linux/flutter_email_sender_linux.dart' as flutter_email_sender_linux_linux;
+import 'package:flutter_email_sender_method_channel/src/method_channel_flutter_email_sender.dart' as flutter_email_sender_method_channel_android;
+import 'package:flutter_email_sender_method_channel/src/method_channel_flutter_email_sender.dart' as flutter_email_sender_method_channel_ios;
+import 'package:flutter_email_sender_method_channel/src/method_channel_flutter_email_sender.dart' as flutter_email_sender_method_channel_macos;
+import 'package:flutter_email_sender_windows/flutter_email_sender_windows.dart' as flutter_email_sender_windows_windows;
 import 'package:flutter_image_compress_common/flutter_image_compress_common.dart' as flutter_image_compress_common_android;
 import 'package:flutter_image_compress_common/flutter_image_compress_common.dart' as flutter_image_compress_common_ios;
 import 'package:flutter_image_compress_macos/flutter_image_compress_macos.dart' as flutter_image_compress_macos_macos;
@@ -53,11 +59,22 @@ import 'package:url_launcher_windows/url_launcher_windows.dart' as url_launcher_
 import 'package:webview_flutter_android/webview_flutter_android.dart' as webview_flutter_android_android;
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart' as webview_flutter_wkwebview_ios;
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart' as webview_flutter_wkwebview_macos;
+import 'package:windows_file_picker/windows_file_picker.dart' as windows_file_picker_windows;
 
 @pragma('vm:entry-point')
 class _PluginRegistrant {
   @pragma('vm:entry-point')
   static void register() {
+    if (Platform.isAndroid) {
+      try {
+        android_file_picker_android.FilePickerAndroid.registerWith();
+      } catch (err) {
+        print(
+          '`android_file_picker_android` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+    }
     if (Platform.isAndroid) {
       try {
         camera_android_camerax_android.AndroidCameraCameraX.registerWith();
@@ -108,32 +125,32 @@ class _PluginRegistrant {
         );
       }
     }
-    if (Platform.isLinux) {
+    if (Platform.isIOS) {
       try {
-        file_picker_linux.FilePickerLinux.registerWith();
+        file_picker_darwin_ios.FilePickerDarwin.registerWith();
       } catch (err) {
         print(
-          '`file_picker_linux` threw an error: $err. '
+          '`file_picker_darwin_ios` threw an error: $err. '
           'The app may not function as expected until you remove this plugin from pubspec.yaml'
         );
       }
     }
     if (Platform.isMacOS) {
       try {
-        file_picker_macos.FilePickerMacOS.registerWith();
+        file_picker_darwin_macos.FilePickerDarwin.registerWith();
       } catch (err) {
         print(
-          '`file_picker_macos` threw an error: $err. '
+          '`file_picker_darwin_macos` threw an error: $err. '
           'The app may not function as expected until you remove this plugin from pubspec.yaml'
         );
       }
     }
-    if (Platform.isWindows) {
+    if (Platform.isLinux) {
       try {
-        file_picker_windows.FilePickerWindows.registerWith();
+        file_picker_linux_linux.FilePickerLinux.registerWith();
       } catch (err) {
         print(
-          '`file_picker_windows` threw an error: $err. '
+          '`file_picker_linux_linux` threw an error: $err. '
           'The app may not function as expected until you remove this plugin from pubspec.yaml'
         );
       }
@@ -184,6 +201,56 @@ class _PluginRegistrant {
       } catch (err) {
         print(
           '`flutter_custom_tabs_ios_ios` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+    }
+    if (Platform.isLinux) {
+      try {
+        flutter_email_sender_linux_linux.FlutterEmailSenderLinux.registerWith();
+      } catch (err) {
+        print(
+          '`flutter_email_sender_linux_linux` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+    }
+    if (Platform.isAndroid) {
+      try {
+        flutter_email_sender_method_channel_android.MethodChannelFlutterEmailSender.registerWith();
+      } catch (err) {
+        print(
+          '`flutter_email_sender_method_channel_android` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+    }
+    if (Platform.isIOS) {
+      try {
+        flutter_email_sender_method_channel_ios.MethodChannelFlutterEmailSender.registerWith();
+      } catch (err) {
+        print(
+          '`flutter_email_sender_method_channel_ios` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+    }
+    if (Platform.isMacOS) {
+      try {
+        flutter_email_sender_method_channel_macos.MethodChannelFlutterEmailSender.registerWith();
+      } catch (err) {
+        print(
+          '`flutter_email_sender_method_channel_macos` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+    }
+    if (Platform.isWindows) {
+      try {
+        flutter_email_sender_windows_windows.FlutterEmailSenderWindows.registerWith();
+      } catch (err) {
+        print(
+          '`flutter_email_sender_windows_windows` threw an error: $err. '
           'The app may not function as expected until you remove this plugin from pubspec.yaml'
         );
       }
@@ -524,6 +591,16 @@ class _PluginRegistrant {
       } catch (err) {
         print(
           '`webview_flutter_wkwebview_macos` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+    }
+    if (Platform.isWindows) {
+      try {
+        windows_file_picker_windows.FilePickerWindows.registerWith();
+      } catch (err) {
+        print(
+          '`windows_file_picker_windows` threw an error: $err. '
           'The app may not function as expected until you remove this plugin from pubspec.yaml'
         );
       }
