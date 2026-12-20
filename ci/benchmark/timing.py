@@ -44,8 +44,10 @@ MARKER = b"_removeSpacesPattern"
 ENTRYPOINT = "lib/entrypoints/android/main_google_play.dart"
 APK_REL = "packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk"
 APK_TARGET = "//packages/smooth_app/android/app:smooth_app"
-APK_BADGING_EXPECTED = {"package": "org.openfoodfacts.scanner", "minSdk": "26",
-                        "targetSdk": "36", "compileSdk": "37"}
+APK_BADGING_EXPECTED = {"package": "org.openfoodfacts.scanner",
+                        "minSdk": os.environ.get("ATTRIBUTION_MIN_SDK", "26"),
+                        "targetSdk": "36",
+                        "compileSdk": os.environ.get("ATTRIBUTION_COMPILE_SDK", "37")}
 SCENARIOS = ("cold", "warm", "lib")
 ENGINES = ("stock", "bazel")
 X86_64_MACHINE = 62
@@ -563,6 +565,7 @@ def bazel_argv(root, command_name, env, *, bep=None, remote=True, extra=(),
     args = [str(Path(os.environ.get("RUNNER_TEMP", tempfile.gettempdir())) / "bazel"),
             "--nosystem_rc", "--nohome_rc", "--noworkspace_rc",
             "--output_base=" + str(output_base)]
+    remote = remote and os.environ.get("ATTRIBUTION_LOCAL_ONLY") != "1"
     rc, scrub = run_remote_config(_ACTIVE_STATE) if remote else (None, None)
     if remote:
         args.append("--bazelrc=" + str(rc))
@@ -570,11 +573,13 @@ def bazel_argv(root, command_name, env, *, bep=None, remote=True, extra=(),
     args.append("--disk_cache=")
     args.append("--downloader_config=" + str(SCRIPTS / "ci/benchmark/maven-downloader.cfg"))
     if not remote:
-        args.append("--remote_cache=")
+        args += ["--remote_cache=", "--noremote_accept_cached"]
     args += ["--repository_cache=" + str(repository_cache),
              "--repo_env=FLUTTER_ROOT=" + str(SDK), "--repo_env=ANDROID_HOME=" + env["ANDROID_HOME"],
              "--repo_env=ANDROID_NDK_HOME=" + env["ANDROID_NDK_HOME"],
-             "--android_platforms=@rules_android//:x86_64", "--@androidsdk//:api_level=37.0", "--@rules_flutter_core//flutter:mode=debug",
+             "--android_platforms=@rules_android//:x86_64",
+             "--@androidsdk//:api_level=" + os.environ.get("ATTRIBUTION_ANDROID_SDK", "37.0"),
+             "--@rules_flutter_core//flutter:mode=debug",
              "-c", "fastbuild", "--merge_android_manifest_permissions", "--tool_java_language_version=17",
              "--tool_java_runtime_version=remotejdk_17", "--java_language_version=17",
              "--java_runtime_version=remotejdk_17", "--desugar_java8_libs", "--color=no", "--curses=no",
@@ -787,7 +792,8 @@ def collect_profile(path):
     except (OSError, gzip.BadGzipFile, json.JSONDecodeError, UnicodeDecodeError):
         return {"status": "invalid", "cache_hit_distinction": "unavailable"}
     finally:
-        path.unlink(missing_ok=True)
+        if os.environ.get("ATTRIBUTION_LOCAL_ONLY") != "1":
+            path.unlink(missing_ok=True)
 
 
 def final_critical_path(build_log):
@@ -931,7 +937,10 @@ def cmd_run(args):
                 build_log = command(
                     state, "bazel-build-apk",
                     bazel_argv(tree, "build", env, bep=bep,
-                               extra=("--profile=" + str(profile_path), "--worker_quit_after_build")),
+                               extra=("--profile=" + str(profile_path), "--generate_json_trace_profile",
+                                      "--experimental_profile_include_target_label",
+                                      "--execution_log_compact_file=" + str(ROOT / "logs" / "bazel-execution.log"),
+                                      "--worker_quit_after_build")),
                     tree, env, timeout=3300, sample_resources=True,
                 )
             state["repository_cache_after"] = repository_cache_inventory(repo_cache)
