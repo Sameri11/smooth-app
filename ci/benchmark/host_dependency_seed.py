@@ -14,7 +14,7 @@ import tarfile
 import tempfile
 import time
 
-FIXTURE_SHA = "0e1484478b62b527d26a83a52d6898504443dbb6"
+FIXTURE_SHA = "ffc6bf479932f2adbfd63dbf1c3bdb2ef53d1ec1"
 SCHEMA = 1
 
 

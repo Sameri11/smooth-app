@@ -37,7 +37,7 @@ concurrency:
 env:
   CI: 'true'
   FLUTTER_SUPPRESS_ANALYTICS: 'true'
-  HOST_FIXTURE_SHA: 0e1484478b62b527d26a83a52d6898504443dbb6
+  HOST_FIXTURE_SHA: ffc6bf479932f2adbfd63dbf1c3bdb2ef53d1ec1
 
 jobs:
   resolve-rules:

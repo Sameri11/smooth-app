@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+  "fixture_sha": "ffc6bf479932f2adbfd63dbf1c3bdb2ef53d1ec1",
   "flutter": {
-    "version": "3.47.3",
-    "revision": "e8113bf45620cbeb8aff64947ee4c93e16adb4cf",
-    "archive_sha256": "988665565cad9091db1baa54bf6d3868bb40e29719592f3c3a164deefd4208e1"
+    "version": "3.50.0",
+    "revision": "ab2912035e160d9cad6306df307576da6128ebdb",
+    "archive_sha256": "6ea2d806fd57269ae783e6788e2a81fc26eaad782f1e0d0ff38623bb765ff9f5"
   },
   "bazelisk": {
     "version": "1.29.0",
     "archive_sha256": "5a408715e932c0250d28bd84555f12edbf70117de42f9181691c736eacc4a992"
   },
   "case_inventory": {
-    "count": 246,
-    "sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
-    "renamed_sha256": "88a4e945e49827f95182431b1adcb329e4a9e176bfffa3a17a8839b94dc38195"
+    "count": 668,
+    "sha256": "bb593b084874f3c01acdb58fbd0ee231ed304e7653621606bdce78641b5a89d0",
+    "renamed_sha256": "2015ef024bb669597c88615be107921a6b281da69400ff8b7c76558e427940d9"
   },
   "packages": [
     "packages/app_store/apple_app_store",

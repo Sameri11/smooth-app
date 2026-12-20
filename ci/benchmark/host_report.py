@@ -357,11 +357,11 @@ def validate_run(name, proof, validation_state):
     if engine == "stock":
         if hits or misses:
             raise ValueError("stock run cannot attest Bazel BEP results")
-    elif hits + misses != 23:
-        raise ValueError("BEP test-result hits and misses do not cover 23 targets")
+    elif hits + misses != 80:
+        raise ValueError("BEP test-result hits and misses do not cover 80 targets")
     elif scenario == "cold" and hits != 0:
         raise ValueError("cold seed unexpectedly has cached test results")
-    elif scenario == "warm" and (hits, misses) != (23, 0):
+    elif scenario == "warm" and (hits, misses) != (80, 0):
         raise ValueError("warm run did not reuse all test-result targets")
     if engine == "bazel":
         if misses:
@@ -373,7 +373,7 @@ def validate_run(name, proof, validation_state):
             raise ValueError("Bazel hit-only run reports worker execution")
     cases = proof.get("cases", {})
     expected_inventory = RENAMED_CASE_SHA if scenario == "test" else CASE_INVENTORY_SHA
-    if (cases.get("expected"), cases.get("observed")) != (246, 246) or cases.get("inventory_sha256") != expected_inventory:
+    if (cases.get("expected"), cases.get("observed")) != (668, 668) or cases.get("inventory_sha256") != expected_inventory:
         raise ValueError("test case inventory/count/digest mismatch")
     timings = proof.get("timings", {})
     if not finite(timings.get("command_seconds")) or timings.get("command_seconds") < 0:
