@@ -7,7 +7,7 @@ def flutter_custom_tabs_android_recipe(name, info):
     """Build plugin sources with the stock debug Kotlin module name."""
     kt_android_library(
         name = name,
-        srcs = info.android_srcs,
+        srcs = [s for s in info.android_srcs if not s.endswith("/CustomTabsLauncher.kt")] + [Label("//bazel/flutter:CustomTabsLauncher.kt")],
         manifest = info.android_manifest,
         custom_package = info.namespace,
         exports_manifest = 1,
