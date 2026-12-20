@@ -16,7 +16,7 @@ local_path_override(
 )
 
 flutter = use_extension("@rules_flutter_core//flutter:extensions.bzl", "flutter")
-flutter.sdk(version = "3.47.3")
+flutter.sdk(version = "3.50.0")
 
 pub = use_extension("@rules_flutter_core//flutter:extensions.bzl", "pub")
 pub.lock(
@@ -104,7 +104,7 @@ android_sdk = use_extension(
     "android_sdk_repository_extension",
 )
 android_sdk.configure(
-    api_level = 36,
+    api_level = 37,
     build_tools_version = "36.0.0",
 )
 use_repo(android_sdk, "androidsdk")
@@ -122,7 +122,7 @@ plugins = use_extension("@rules_flutter_android//flutter:extensions.bzl", "flutt
 plugins.project(
     # Native plugin build coverage. The APK's ABI is chosen per build with
     # --android_platforms, not by this list.
-    abis = ["x86_64"],
+    abis = ["arm64-v8a", "x86_64"],
     # coursier, the default, and therefore no lock file.
     #
     # The gradle resolver looked mandatory: AndroidX poms demand lifecycle-runtime
@@ -155,8 +155,8 @@ plugins.project(
         "androidx.lifecycle:lifecycle-runtime-android:2.8.7",
         "androidx.lifecycle:lifecycle-viewmodel-android:2.8.7",
         "androidx.navigationevent:navigationevent-android:1.0.2",
-        "androidx.datastore:datastore-android:1.1.7",
-        "androidx.datastore:datastore-core-android:1.1.7",
+        "androidx.datastore:datastore-android:1.2.1",
+        "androidx.datastore:datastore-core-android:1.2.1",
         # The three artifacts AndroidX demands at two incompatible strict
         # versions at once. Declared so "pinned" settles them; needed only
         # because coursier is POM-based.
@@ -172,7 +172,7 @@ plugins.project(
         "androidx.activity:activity-ktx:1.12.4",
         "androidx.collection:collection-ktx:1.4.2",
         "androidx.core:core-ktx:1.18.0",
-        "androidx.datastore:datastore-preferences-core-android:1.1.7",
+        "androidx.datastore:datastore-preferences-core-android:1.2.1",
         "androidx.emoji2:emoji2-views-helper:1.3.0",
         "androidx.fragment:fragment-ktx:1.7.1",
         "androidx.lifecycle:lifecycle-common:2.8.7",
@@ -192,7 +192,7 @@ plugins.project(
         "androidx.tracing:tracing-android:1.3.0",
         "androidx.tracing:tracing-ktx:1.3.0",
         "commons-io:commons-io:2.20.0",
-        "io.sentry:sentry-spotlight:8.49.0",
+        "io.sentry:sentry-spotlight:8.66.0",
         # Matches the compiler above. The plugin scraper skips kotlin-stdlib,
         # so the runtime pin is declared here.
         "org.jetbrains.kotlin:kotlin-stdlib:2.2.20",
@@ -211,6 +211,10 @@ plugins.package(
     bzl_file = "//bazel/flutter:jni.bzl",
 )
 plugins.package(
+    name = "flutter_zxing",
+    bzl_file = "//bazel/flutter:flutter_zxing.bzl",
+)
+plugins.package(
     name = "flutter_custom_tabs_android",
     bzl_file = "//bazel/flutter:custom_tabs.bzl",
 )
@@ -221,24 +225,24 @@ http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 # sqlite3's build hook downloads these from a GitHub release at the locked
-# package version (3.3.3, pubspec.lock). The sha256 of each is published in
-# that package's lib/src/hook/asset_hashes.dart under releaseTag sqlite3-3.3.3.
+# package version (3.9.1, pubspec.lock). The sha256 of each is published in
+# that package's lib/src/hook/asset_hashes.dart under releaseTag sqlite3-3.9.1.
 http_file(
     name = "libsqlite3_android_arm64",
     # The bundle's NativeAssetsManifest.json names the library by this exact
     # filename, and the VM dlopens it by that name.
     downloaded_file_path = "libsqlite3.so",
-    sha256 = "9c4b75c2f7798d9aa6306811b3b412d1a0e54bd41f2304780daa4748b27a971e",
+    sha256 = "e684ef8646ffd48b95bae58bf29c55ffd85acebac2a7118ffde9fd02df37d629",
     urls = ["https://github.com/simolus3/sqlite3.dart/releases/download/" +
-            "sqlite3-3.3.3/libsqlite3.arm64.android.so"],
+            "sqlite3-3.9.1/libsqlite3.arm64.android.so"],
 )
 
 http_file(
     name = "libsqlite3_android_x86_64",
     downloaded_file_path = "libsqlite3.so",
-    sha256 = "52c7183d99b1d85df5d09d9cf11613213f92121756df2562e7319fbe6b2a00b3",
+    sha256 = "ff28e78c5b790b3eafc15ceface32c3f5626ef80f622a726c60b0b802825699a",
     urls = ["https://github.com/simolus3/sqlite3.dart/releases/download/" +
-            "sqlite3-3.3.3/libsqlite3.x64.android.so"],
+            "sqlite3-3.9.1/libsqlite3.x64.android.so"],
 )
 
 # rive_native's Gradle module downloads this in an Exec task. URL built the way
@@ -258,9 +262,9 @@ filegroup(
     visibility = ["//visibility:public"],
 )
 """,
-    sha256 = "765a4e5e7e244eb849c76af105d5dc9a33fa02401cd37e6f24720d8c8941498b",
+    integrity = "sha512-+pdMiqNl+zwudGAZdcC+7tYhGWYXNDJ6lQsGxvY7233Dd9XvSAP+zSCFySzzvXUKix0nI2uzfFoWymyxIi/mGA==",
     urls = ["https://rive-flutter-artifacts.rive.app/rive_native_versions/" +
-            "0.1.10%2B2/rive_native_artifacts_android.zip"],
+            "0.1.11%2B3/rive_native_artifacts_android.zip"],
 )
 
 # `macro` is not named in any of these: it defaults to `<name>_recipe`, which is
@@ -272,6 +276,10 @@ plugins.package(
 plugins.package(
     name = "sqlite3",
     bzl_file = "//bazel/flutter:sqlite3.bzl",
+)
+plugins.package(
+    name = "objective_c",
+    bzl_file = "//bazel/flutter:objective_c.bzl",
 )
 
 # --- packages the generator gets wrong ---------------------------------------
@@ -304,7 +312,7 @@ plugins.package(
 # against it. Neither half works alone.
 plugins.package(
     name = "shared_preferences_android",
-    artifacts = ["androidx.datastore:datastore-preferences-android:1.1.7"],
+    artifacts = ["androidx.datastore:datastore-preferences-android:1.2.1"],
     bzl_file = "//bazel/flutter:smooth_app_fixes.bzl",
 )
 

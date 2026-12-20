@@ -35,6 +35,9 @@ def rive_native_recipe(name, info):
         info: Resolved plugin sources, dependencies and requested ABIs.
     """
 
+    if info.version != "0.1.11":
+        fail("rive_native recipe requires package version 0.1.11, got {}".format(info.version))
+
     # Identical in kind to what the generator emits for any Kotlin plugin, and
     # deliberately so -- the label a consumer names is @flutter_plugins//rive_native
     # either way. kt_android_library rather than android_library because the
