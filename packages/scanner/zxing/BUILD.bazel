@@ -1,4 +1,4 @@
-load("@rules_flutter_core//flutter:defs.bzl", "flutter_package", "flutter_pubspec", "flutter_test_suite")
+load("@rules_flutter_core//flutter:defs.bzl", "flutter_package", "flutter_pubspec", "flutter_standalone_assets", "flutter_test_suite")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -11,8 +11,24 @@ filegroup(
     srcs = glob(["lib/**/*.dart"]),
 )
 
+flutter_standalone_assets(
+    name = "test_assets",
+    package_config = "@pub_zxing//:project_package_config.json",
+    path_deps = ["//packages/scanner/shared:srcs", "//packages/scanner/shared:pubspec.yaml"],
+    pub_srcs = ["@pub_zxing//:all"],
+    pubspec = ":pubspec",
+    shader_args = ["--sksl", "--runtime-stage-vulkan"],
+    shader_targets = [
+        "@rules_flutter_core//flutter:ink_sparkle_frag",
+        "@rules_flutter_core//flutter:stretch_effect_frag",
+    ],
+    target_os = "tester",
+    test_bundle = True,
+)
+
 flutter_package(
     name = "package",
+    assets = ":test_assets",
     path_deps = ["//packages/scanner/shared:srcs"],
     pub = "@pub_zxing",
     pubspec = ":pubspec",

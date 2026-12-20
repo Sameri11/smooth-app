@@ -1,5 +1,5 @@
 load("@rules_flutter_android//flutter:defs.bzl", "FLUTTER_ANDROID")
-load("@rules_flutter_core//flutter:defs.bzl", "flutter_core", "flutter_test_suite")
+load("@rules_flutter_core//flutter:defs.bzl", "flutter_core", "flutter_test", "flutter_test_suite")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -28,7 +28,17 @@ flutter_core(
     pub = "@pub_smooth_app",
 )
 
+flutter_test(
+    name = "test/knowledge_panel/knowledge_panel_analytics_test",
+    data = ["lib/knowledge_panel/knowledge_panels/knowledge_panel_page.dart"],
+    package = ":app_test_package",
+    src = "test/knowledge_panel/knowledge_panel_analytics_test.dart",
+    srcs = glob(["test/**/*.dart"]),
+)
+
 flutter_test_suite(
     name = "tests",
     package = ":app_test_package",
+    srcs = glob(["test/**/*_test.dart"], exclude = ["test/knowledge_panel/knowledge_panel_analytics_test.dart"]),
+    tests = [":test/knowledge_panel/knowledge_panel_analytics_test"],
 )
