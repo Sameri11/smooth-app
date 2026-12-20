@@ -1,0 +1,456 @@
+{
+  "apk_valid": false,
+  "app_commit": null,
+  "app_ref": "6f3fb304a535f3b2f427d791031993503dae2f5b",
+  "comparisons": [
+    {
+      "bazel_critical_path_components_median_seconds": {},
+      "bazel_critical_path_median_seconds": null,
+      "bazel_rows_from": "cold",
+      "full_job_median_seconds": {},
+      "n": 0,
+      "rows_seconds": {
+        "bazel": [
+          null
+        ],
+        "stock": [
+          null
+        ]
+      },
+      "scenario": "cold",
+      "stock_rows_from": "cold",
+      "validated_apk_median_seconds": {},
+      "verdict": "invalid"
+    },
+    {
+      "bazel_critical_path_components_median_seconds": {},
+      "bazel_critical_path_median_seconds": null,
+      "bazel_rows_from": "warm",
+      "full_job_median_seconds": {},
+      "n": 0,
+      "rows_seconds": {
+        "bazel": [
+          null
+        ],
+        "stock": [
+          null
+        ]
+      },
+      "scenario": "warm",
+      "stock_rows_from": "warm",
+      "validated_apk_median_seconds": {},
+      "verdict": "invalid"
+    },
+    {
+      "bazel_critical_path_components_median_seconds": {},
+      "bazel_critical_path_median_seconds": null,
+      "bazel_rows_from": "lib",
+      "full_job_median_seconds": {},
+      "n": 0,
+      "rows_seconds": {
+        "bazel": [
+          null
+        ],
+        "stock": [
+          null
+        ]
+      },
+      "scenario": "edit",
+      "stock_rows_from": "warm",
+      "validated_apk_median_seconds": {},
+      "verdict": "invalid"
+    }
+  ],
+  "cost": {
+    "bazel": {
+      "2_core_proxy_usd": 0.0,
+      "4_core_proxy_usd": 0.0,
+      "jobs": 0,
+      "public_compute_usd": 0,
+      "rounded_job_minutes": 0
+    },
+    "stock": {
+      "2_core_proxy_usd": 0.0,
+      "4_core_proxy_usd": 0.0,
+      "jobs": 0,
+      "public_compute_usd": 0,
+      "rounded_job_minutes": 0
+    }
+  },
+  "host_tests": {
+    "comparisons": [
+      {
+        "command_median_seconds": 163.803,
+        "engine": "stock",
+        "full_job_median_seconds": 224.0,
+        "n": 1,
+        "rows_seconds": [
+          214.2562747001648
+        ],
+        "scenario": "clean",
+        "validated_result_median_seconds": 214.2562747001648
+      },
+      {
+        "command_median_seconds": null,
+        "engine": "bazel",
+        "full_job_median_seconds": null,
+        "n": 0,
+        "rows_seconds": [],
+        "scenario": "cold",
+        "validated_result_median_seconds": null
+      },
+      {
+        "command_median_seconds": null,
+        "engine": "bazel",
+        "full_job_median_seconds": null,
+        "n": 0,
+        "rows_seconds": [],
+        "scenario": "warm",
+        "validated_result_median_seconds": null
+      },
+      {
+        "command_median_seconds": null,
+        "engine": "bazel",
+        "full_job_median_seconds": null,
+        "n": 0,
+        "rows_seconds": [],
+        "scenario": "test",
+        "validated_result_median_seconds": null
+      },
+      {
+        "command_median_seconds": null,
+        "engine": "bazel",
+        "full_job_median_seconds": null,
+        "n": 0,
+        "rows_seconds": [],
+        "scenario": "lib",
+        "validated_result_median_seconds": null
+      },
+      {
+        "bazel_median_seconds": null,
+        "bazel_rows_from": "warm",
+        "comparison": "warm",
+        "n": 0,
+        "stock_median_seconds": 214.2562747001648,
+        "stock_rows_from": "clean",
+        "verdict": "invalid"
+      },
+      {
+        "bazel_median_seconds": null,
+        "bazel_rows_from": "test",
+        "comparison": "test",
+        "n": 0,
+        "stock_median_seconds": 214.2562747001648,
+        "stock_rows_from": "clean",
+        "verdict": "invalid"
+      },
+      {
+        "bazel_median_seconds": null,
+        "bazel_rows_from": "lib",
+        "comparison": "lib",
+        "n": 0,
+        "stock_median_seconds": 214.2562747001648,
+        "stock_rows_from": "clean",
+        "verdict": "invalid"
+      }
+    ],
+    "fixture_sha": "ffc6bf479932f2adbfd63dbf1c3bdb2ef53d1ec1",
+    "issues": [
+      "host test job matrix differs from expected matrix",
+      "Test seed / bazel / cold / 1 (156105331069): job did not succeed",
+      "Test timing / bazel / warm / 1: missing or duplicate job",
+      "Test timing / bazel / test / 1: missing or duplicate job",
+      "Test timing / bazel / lib / 1: missing or duplicate job",
+      "host timing row count is incomplete"
+    ],
+    "repeats": 1,
+    "rows": [
+      {
+        "conclusion": "success",
+        "job_id": 156105331168,
+        "job_ids": [
+          156105331168
+        ],
+        "name": "Test dependency seed",
+        "prepare_stock": {
+          "engine": "stock",
+          "fixture": {
+            "sha": "ffc6bf479932f2adbfd63dbf1c3bdb2ef53d1ec1"
+          },
+          "kind": "prepare-stock",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "50591186434",
+            "salt": null,
+            "workflow_sha": "50519a8f77bb6d4b51202b7082e7122a1b9dace6"
+          },
+          "lock": {
+            "mode": "not-applicable",
+            "sha256": null
+          },
+          "repetition": 1,
+          "rules": {
+            "sha": null
+          },
+          "scenario": "clean",
+          "schema": 1,
+          "seed": {
+            "package_config_sha256": "0f1ee916f50e98fbfb05bd1c82e546073761a4e1d3f0688569ddb2ff882def58",
+            "pub_cache_entries": 46423,
+            "pub_cache_path": "/home/runner/work/_temp/cache-state/pub",
+            "sdk_revision": "ab2912035e160d9cad6306df307576da6128ebdb"
+          }
+        },
+        "provider_seconds": 124.0,
+        "seed": {
+          "identity": {
+            "fixture_sha": "ffc6bf479932f2adbfd63dbf1c3bdb2ef53d1ec1",
+            "head_sha": "50519a8f77bb6d4b51202b7082e7122a1b9dace6",
+            "run_attempt": "1",
+            "run_id": "50591186434",
+            "sdk_version": "3.50.0"
+          },
+          "pack_wall_seconds": 6.697069,
+          "payload": {
+            "bytes": 1872210583,
+            "file": "seed.tar.zst",
+            "sha256": "6084bce3a83d367d318dc6f111674f502b72de62c5c856bacbcff0ea06870f1e"
+          },
+          "schema": 1
+        },
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "job_id": 156105888892,
+        "job_ids": [
+          156105888892
+        ],
+        "name": "Test timing / stock / clean / 1",
+        "proof": {
+          "cache": {
+            "mode": "read",
+            "read_only": true,
+            "seed_identity": null,
+            "seed_kind": "stock-dependency",
+            "seed_sha256": "6084bce3a83d367d318dc6f111674f502b72de62c5c856bacbcff0ea06870f1e",
+            "test_result_hits": 0,
+            "test_result_misses": 0
+          },
+          "cases": {
+            "expected": 668,
+            "inventory_sha256": "bb593b084874f3c01acdb58fbd0ee231ed304e7653621606bdce78641b5a89d0",
+            "observed": 668
+          },
+          "controls": {
+            "cases": 2,
+            "lock_mode": null,
+            "lock_sha256": null,
+            "rejections": 2,
+            "results": [
+              {
+                "case": "removeCharacterAt tests Position 0",
+                "name": "corrupted-assertion",
+                "rejected": true
+              },
+              {
+                "case": "removeEmptySpaces tests String with spaces at the beginning",
+                "name": "identity-remove-spaces",
+                "rejected": true
+              }
+            ],
+            "status": "pass"
+          },
+          "driver": {
+            "kernel_executions": 0,
+            "name": "flutter",
+            "worker_spawns": 0,
+            "worker_strategy": null
+          },
+          "engine": "stock",
+          "fixture": {
+            "sha": "ffc6bf479932f2adbfd63dbf1c3bdb2ef53d1ec1"
+          },
+          "kind": "run",
+          "lineage": {
+            "attempt": "1",
+            "run_id": "50591186434",
+            "salt": null,
+            "workflow_sha": "50519a8f77bb6d4b51202b7082e7122a1b9dace6"
+          },
+          "lock": {
+            "mode": "not-applicable",
+            "sha256": null
+          },
+          "repetition": 1,
+          "rules": {
+            "sha": null
+          },
+          "scenario": "clean",
+          "schema": 1,
+          "timings": {
+            "command_seconds": 163.803,
+            "stock_pub_seconds": 10.15,
+            "unit": "seconds",
+            "validated_result_seconds": 163.803
+          },
+          "validated_at_epoch": 1797748410.2562747
+        },
+        "provider_seconds": 224.0,
+        "restore": {
+          "identity": {
+            "fixture_sha": "ffc6bf479932f2adbfd63dbf1c3bdb2ef53d1ec1",
+            "head_sha": "50519a8f77bb6d4b51202b7082e7122a1b9dace6",
+            "run_attempt": "1",
+            "run_id": "50591186434",
+            "sdk_version": "3.50.0"
+          },
+          "payload": {
+            "bytes": 1872210583,
+            "file": "seed.tar.zst",
+            "sha256": "6084bce3a83d367d318dc6f111674f502b72de62c5c856bacbcff0ea06870f1e"
+          },
+          "restore_wall_seconds": 14.479873
+        },
+        "status": "completed",
+        "validated_result_seconds": 214.2562747001648
+      },
+      {
+        "conclusion": "failure",
+        "evidence_error": "job did not succeed",
+        "job_id": 156105331069,
+        "job_ids": [
+          156105331069
+        ],
+        "name": "Test seed / bazel / cold / 1",
+        "provider_seconds": 402.0,
+        "status": "completed"
+      },
+      {
+        "evidence_error": "missing or duplicate job",
+        "job_ids": [],
+        "name": "Test timing / bazel / warm / 1"
+      },
+      {
+        "evidence_error": "missing or duplicate job",
+        "job_ids": [],
+        "name": "Test timing / bazel / test / 1"
+      },
+      {
+        "evidence_error": "missing or duplicate job",
+        "job_ids": [],
+        "name": "Test timing / bazel / lib / 1"
+      }
+    ],
+    "rules_commit": "46c4a73265095105cd5cd025878bd2fc1941e01c",
+    "seed_setup": {
+      "bazel_cold_repeat_1": {
+        "command_seconds": null,
+        "full_job_seconds": null,
+        "validated_result_seconds": null
+      },
+      "stock_artifact_bytes": 1872210583,
+      "stock_artifact_sha256": "6084bce3a83d367d318dc6f111674f502b72de62c5c856bacbcff0ea06870f1e",
+      "stock_full_job_seconds": 124.0,
+      "stock_pack_wall_seconds": 6.697069
+    },
+    "valid": false
+  },
+  "issues": [
+    "APK timing / stock / cold / 0 (156106469794): job did not succeed",
+    "APK timing / stock / warm / 0: missing or duplicate job",
+    "APK timing / bazel / cold / 0 (156106469783): job did not succeed",
+    "APK timing / bazel / warm / 0: missing or duplicate job",
+    "APK timing / bazel / lib / 0: missing or duplicate job",
+    "stock warm APK differs from cold/0",
+    "bazel APK digests differ across cold/warm rows",
+    "Bazel Dart-edit APK digest gate failed",
+    "app commit provenance is missing or inconsistent"
+  ],
+  "repeats": 1,
+  "rows": [
+    {
+      "conclusion": "failure",
+      "evidence_error": "job did not succeed",
+      "job_id": 156106469794,
+      "job_ids": [
+        156106469794
+      ],
+      "name": "APK timing / stock / cold / 0",
+      "provider_seconds": 746.0,
+      "status": "completed"
+    },
+    {
+      "evidence_error": "missing or duplicate job",
+      "job_ids": [],
+      "name": "APK timing / stock / warm / 0"
+    },
+    {
+      "conclusion": "failure",
+      "evidence_error": "job did not succeed",
+      "job_id": 156106469783,
+      "job_ids": [
+        156106469783
+      ],
+      "name": "APK timing / bazel / cold / 0",
+      "provider_seconds": 1206.0,
+      "status": "completed"
+    },
+    {
+      "evidence_error": "missing or duplicate job",
+      "job_ids": [],
+      "name": "APK timing / bazel / warm / 0"
+    },
+    {
+      "evidence_error": "missing or duplicate job",
+      "job_ids": [],
+      "name": "APK timing / bazel / lib / 0"
+    }
+  ],
+  "rules_commit": "46c4a73265095105cd5cd025878bd2fc1941e01c",
+  "run_attempt": 1,
+  "run_id": "50591186434",
+  "runner_class": "ubuntu-24.04 standard public runner",
+  "runner_observations": [
+    {
+      "job": "APK timing / stock / cold / 0",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / stock / warm / 0",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / cold / 0",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / warm / 0",
+      "memory_bytes": null,
+      "vcpus": null
+    },
+    {
+      "job": "APK timing / bazel / lib / 0",
+      "memory_bytes": null,
+      "vcpus": null
+    }
+  ],
+  "seed_cache_proofs": [
+    {
+      "combined_bytes": null,
+      "engine": "stock",
+      "gradle_top_level_directories": []
+    },
+    {
+      "combined_bytes": null,
+      "engine": "bazel",
+      "gradle_top_level_directories": []
+    }
+  ],
+  "suite": "both",
+  "valid": false,
+  "workflow_commit": "50519a8f77bb6d4b51202b7082e7122a1b9dace6"
+}
