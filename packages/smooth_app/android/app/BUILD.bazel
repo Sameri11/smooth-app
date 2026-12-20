@@ -30,9 +30,7 @@ flutter_android_app(
     manifest = ":expanded_manifest",
     manifest_values = {
         "applicationId": "org.openfoodfacts.scanner",
-        # Stock Flutter 3.41.8 apps use minSdk 24; the rules default is the
-        # plugin API floor, 21.
-        "minSdkVersion": "24",
+        "minSdkVersion": "26",
         # Stock Flutter sets this instead of the rules' FlutterApplication default.
         "applicationName": "android.app.Application",
     },
