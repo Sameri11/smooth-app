@@ -27,7 +27,7 @@ ROW_SCENARIOS = {"stock": ("cold", "warm"), "bazel": ("cold", "warm", "lib")}
 COMPARED_ROW = {"stock": {"cold": "cold", "warm": "warm", "edit": "warm"},
                 "bazel": {"cold": "cold", "warm": "warm", "edit": "lib"}}
 SEED_CAPS = {"stock": 8 * 1024**3, "bazel": 3 * 1024**3}
-VERDICT_PAIRS = 3
+VERDICT_PAIRS = 4
 THRESHOLD_SECONDS = 10
 
 
@@ -230,14 +230,18 @@ def digest_gates(arms, pairs, table):
 
 
 def verdict(differences):
-    if len(differences) < VERDICT_PAIRS:
-        return "not enough pairs"
-    middle = median(differences)
-    if all(d < 0 for d in differences) and middle <= -THRESHOLD_SECONDS:
-        return "B faster"
-    if all(d > 0 for d in differences) and middle >= THRESHOLD_SECONDS:
-        return "B slower"
-    return "no clear difference"
+    if len(differences) != VERDICT_PAIRS:
+        return None
+    e1 = (differences[0] + differences[1]) / 2
+    e2 = (differences[2] + differences[3]) / 2
+    balanced = (e1 + e2) / 2
+    order_effect = (sum(differences[1::2]) / 2 - sum(differences[::2]) / 2) / 2
+    if e1 * e2 > 0 and abs(balanced) >= THRESHOLD_SECONDS:
+        label = "B faster" if balanced < 0 else "B slower"
+    else:
+        label = "no clear difference"
+    return {"label": label, "e1_seconds": e1, "e2_seconds": e2,
+            "balanced_b_minus_a_seconds": balanced, "order_effect_seconds": order_effect}
 
 
 def arm_stats(values):
@@ -269,8 +273,10 @@ def comparisons_for(arms, pairs, table, valid):
             "row_seconds_stats": row_wall,
             "b_minus_a_seconds": differences,
             "median_b_minus_a_seconds": median(differences) if differences else None,
+            "order_balanced_verdict": verdict(differences) if valid and complete else None,
             "bazel_critical_path_median_seconds": critical,
-            "verdict": verdict(differences) if valid and complete else "invalid"})
+            "verdict": (verdict(differences)["label"] if valid and complete and len(differences) == VERDICT_PAIRS
+                        else "invalid")})
     return comparisons
 
 
@@ -305,6 +311,9 @@ def collect_apk(arms, pairs):
                     raise ValueError("job did not succeed")
                 proofs = proofs_from_log(gh("api", "--allow-escape-sequences",
                                             f"repos/{REPO}/actions/jobs/{job['id']}/logs").stdout)
+                if job.get("runner_name"):
+                    for proof in proofs.values():
+                        proof.setdefault("body", {}).setdefault("runner", {})["runner_name"] = job["runner_name"]
             except Exception as exc:
                 errors.append(f"{name} ({job['id']}): {exc}")
         pair_rows = []
@@ -361,8 +370,9 @@ def apk_result():
             "workflow_commit": WORKFLOW_SHA, "arms": arms, "pairs": pairs, "n_pairs": len(pairs),
             "smoke": smoke, "valid": valid, "issues": errors,
             "diagnostics": os.environ.get("APK_DIAGNOSTICS") == "true",
-            "verdict_rule": {"pairs": VERDICT_PAIRS, "median_b_minus_a_threshold_seconds": THRESHOLD_SECONDS,
-                             "requires_same_sign": True},
+            "verdict_rule": {"pairs": VERDICT_PAIRS, "balanced_estimates_threshold_seconds": THRESHOLD_SECONDS,
+                             "requires_same_sign": True, "estimates": "e1=(d0+d1)/2;e2=(d2+d3)/2",
+                             "order_effect": "(mean_BA_delta-mean_AB_delta)/2"},
             "runner_class": "ubuntu-24.04 standard public runner", "runners": runners,
             "seed_cache_proofs": seeds, "comparisons": comparisons, "pair_jobs": pair_jobs,
             "cost": {"jobs": len(pair_jobs), "rounded_job_minutes": minutes, "public_compute_usd": 0,
@@ -387,17 +397,19 @@ def v2_summary(result):
     for arm, spec in result["arms"].items():
         lines.append(f"| {arm.upper()} | {spec['engine']} | `{short(spec.get('app_sha'))}` | "
                      f"`{short(spec.get('rules_sha')) if spec['engine'] == 'bazel' else '—'}` |")
-    lines += ["", "| Scenario | A median [range] | B median [range] | B−A per pair (s) | Median B−A (s) | Verdict |",
-              "|---|---:|---:|---|---:|---|"]
+    lines += ["",              "| Scenario | A median [range] | B median [range] | B−A per pair (s) | e1 (s) | e2 (s) | d̂ (s) | ô (s) | Verdict |",
+             "|---|---:|---:|---|---:|---:|---:|---:|---|"]
     for c in result["comparisons"]:
         stats = c["validated_apk_stats"]
         rows_from = c["rows_from"]
         label = c["scenario"] + ("" if rows_from["a"] == rows_from["b"] else
                                  f" (A rows: {rows_from['a']}, B rows: {rows_from['b']})")
-        middle = c["median_b_minus_a_seconds"]
+        balanced = c.get("order_balanced_verdict") or {}
         lines.append(f"| {label} | {stats_text(stats.get('a'))} | {stats_text(stats.get('b'))} | "
                      f"{', '.join(f'{d:+.1f}' for d in c['b_minus_a_seconds']) or '—'} | "
-                     f"{f'{middle:+.1f}' if middle is not None else '—'} | {c['verdict']} |")
+                     f"{balanced.get('e1_seconds', '—')} | {balanced.get('e2_seconds', '—')} | "
+                     f"{balanced.get('balanced_b_minus_a_seconds', '—')} | "
+                     f"{balanced.get('order_effect_seconds', '—')} | {c['verdict']} |")
     lines += ["", "Bazel critical-path medians (s): " + "; ".join(
         f"{c['scenario']} A {c['bazel_critical_path_median_seconds'].get('a') or '—'} / "
         f"B {c['bazel_critical_path_median_seconds'].get('b') or '—'}" for c in result["comparisons"])]
