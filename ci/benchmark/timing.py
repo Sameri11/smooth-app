@@ -48,6 +48,7 @@ APK_BADGING_EXPECTED = {"package": "org.openfoodfacts.scanner", "minSdk": "26",
                         "targetSdk": "36", "compileSdk": "37"}
 SCENARIOS = ("cold", "warm", "lib")
 ENGINES = ("stock", "bazel")
+ARMS = ("a", "b")
 X86_64_MACHINE = 62
 OLD_SHA = "35edd245bf824b5805d0453d0583d60c69b12a49a1468387217f5a902eb5bfd9"
 NEW_SHA = "5e0160f09b1bed2fab4dfa38d5e481f350e3f3024b49836e49ecbb6402825b61"
@@ -394,11 +395,13 @@ def runner_metadata():
     except OSError:
         pass
     try:
-        for line in Path("/proc/cpuinfo").read_text(errors="replace").splitlines():
-            if line.startswith("model name"):
+        lscpu = subprocess.run(["lscpu"], text=True, check=True, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, env={**os.environ, "LC_ALL": "C"}).stdout
+        for line in lscpu.splitlines():
+            if line.startswith("Model name:"):
                 cpu_model = line.split(":", 1)[1].strip()
                 break
-    except OSError:
+    except (OSError, subprocess.CalledProcessError):
         pass
     usage = shutil.disk_usage(ROOT)
     return {"os": platform.platform(), "system": platform.system(), "machine": platform.machine(),
@@ -425,11 +428,24 @@ def requested_bazel_jobs(engine, scenario):
 
 
 def proof_identity(identity):
-    run, attempt, head = (identity[key] for key in ("run_id", "attempt", "head"))
+    run, attempt, head, pair, arm = (
+        identity[key] for key in ("run_id", "attempt", "head", "pair", "arm"))
     if not (re.fullmatch(r"[0-9]+", run) and re.fullmatch(r"[0-9]+", attempt)
-            and re.fullmatch(r"[0-9a-f]{40}", head)):
-        raise RuntimeError("APK proof requires exact run, attempt and commit identity")
-    return f"{run}/{attempt}/{head}"
+            and re.fullmatch(r"[0-9a-f]{40}", head) and pair in range(5) and arm in ARMS):
+        raise RuntimeError("APK proof requires exact run, attempt, commit, pair and arm identity")
+    return f"{run}/{attempt}/{head}/{pair}/{arm}"
+
+
+def seed_key(identity):
+    return (f"apk-pair-{identity.get('run_id')}-{identity.get('attempt')}-{identity.get('head')}-"
+            f"{identity.get('pair')}-{identity.get('arm')}-{identity.get('engine')}-cold")
+
+
+def pair_identity():
+    pair, arm = os.environ.get("APK_PAIR", ""), os.environ.get("APK_ARM", "")
+    if not re.fullmatch(r"[0-4]", pair) or arm not in ARMS:
+        raise RuntimeError("APK rows require APK_PAIR 0-4 and APK_ARM a or b")
+    return int(pair), arm
 
 
 def policy_references(identity, env):
@@ -473,12 +489,15 @@ def cmd_prepare(args):
     if missing_source:
         raise RuntimeError("tracked source missing before build: " + ", ".join(missing_source[:12]))
     json_write(ROOT / "tracked-source-before.json", source_inventory)
-    repeat = int(os.environ.get("APK_REPEAT", "0"))
+    pair, arm = pair_identity()
     app_commit = identity(WS)
+    if app_commit != os.environ.get("APP_SHA"):
+        raise RuntimeError("app checkout differs from the arm's resolved commit")
     identity_row = {"head": head, "workflow_commit": head, "app_commit": app_commit,
                     "run_id": os.environ.get("GITHUB_RUN_ID", ""),
                     "attempt": os.environ.get("GITHUB_RUN_ATTEMPT", ""),
-                    "engine": args.engine, "scenario": args.scenario, "repeat": repeat,
+                    "engine": args.engine, "scenario": args.scenario, "pair": pair, "arm": arm,
+                    "row_id": os.environ.get("APK_ROW_ID", ""),
                     "download_outputs": download_outputs, "bazel_jobs": bazel_jobs,
                     "rules_revision": os.environ.get("RULES_SHA", ""), "library_source_sha256": file_hash(tree / LIB_REL),
                     "flutter": flutter_pin(), "bazel": TOOL_VERSIONS["bazel"]}
@@ -531,11 +550,9 @@ def run_remote_config(state):
     host, project, token = values
     if "://" in host or "/" in host:
         raise RuntimeError("remote cache host must contain no scheme/path")
-    repeat = state["identity"].get("repeat") if state["identity"]["scenario"] == "cold" else 0
-    if repeat not in (0, 1, 2, 3, 4):
-        raise RuntimeError("remote salt requires repeat 0 through 4")
-    identity_values = [str(state["identity"][key]) for key in ("run_id", "attempt", "head")]
-    salt = "/".join(identity_values + [str(repeat)])
+    # Readers share only their own arm's cold uploads from the same pair job.
+    salt = "/".join(str(state["identity"][key])
+                    for key in ("run_id", "attempt", "head", "pair", "arm"))
     rc = ROOT / "remote-cache.bazelrc"
     rc_text = "".join("build " + shlex.quote(x) + "\n" for x in (
         "--remote_cache=grpcs://" + host, "--remote_instance_name=" + project,
@@ -895,7 +912,7 @@ def cmd_run(args):
     clock_path = ROOT / "workflow-clock.json"
     clock = json.loads(clock_path.read_text()) if clock_path.is_file() else {}
     required_start = float(clock.get("job_start_epoch", time.time()))
-    state["repeat"] = int(os.environ.get("APK_REPEAT", "0"))
+    exec_log = ROOT / "logs" / "bazel-execution-log.binpb.zst"
     try:
         if args.engine == "stock":
             mirror_source = SCRIPTS / "ci/benchmark/stock-maven-mirror.init.gradle"
@@ -925,13 +942,16 @@ def cmd_run(args):
             profile_path = ROOT / "logs" / "bazel-profile.json"
             bep.unlink(missing_ok=True)
             profile_path.unlink(missing_ok=True)
+            exec_log.unlink(missing_ok=True)
             repo_cache = repository_cache_path()
             state["repository_cache_before"] = repository_cache_inventory(repo_cache)
+            extra = ["--profile=" + str(profile_path), "--worker_quit_after_build"]
+            if diagnostics_requested():
+                extra.append("--execution_log_compact_file=" + str(exec_log))
             with phase(state, "bazel-debug-apk-build"):
                 build_log = command(
                     state, "bazel-build-apk",
-                    bazel_argv(tree, "build", env, bep=bep,
-                               extra=("--profile=" + str(profile_path), "--worker_quit_after_build")),
+                    bazel_argv(tree, "build", env, bep=bep, extra=extra),
                     tree, env, timeout=3300, sample_resources=True,
                 )
             state["repository_cache_after"] = repository_cache_inventory(repo_cache)
@@ -956,6 +976,7 @@ def cmd_run(args):
         state["required_result_duration_seconds"] = round(
             state["required_result_epoch"] - required_start, 6)
         if args.engine == "bazel":
+            keep_diagnostics(profile_path, exec_log, state)
             state["bazel_profile"] = collect_profile(profile_path)
             state["bazel_critical_path"] = final_critical_path(build_log)
             state["bazel_critical_path"]["components"] = state["bazel_profile"].get(
@@ -1016,6 +1037,8 @@ def cmd_run(args):
             state["network_429_urls"] = build_row.get("network_429_urls", [])
             state["network_429_count"] = build_row.get("network_429_count", 0)
         if args.engine == "bazel" and profile_path is not None and "bazel_profile" not in state:
+            if "diagnostics" not in state:
+                keep_diagnostics(profile_path, exec_log, state)
             state["bazel_profile"] = collect_profile(profile_path)
             state["bazel_critical_path"] = final_critical_path(build_log or "")
             state["bazel_critical_path"]["components"] = state["bazel_profile"].get(
@@ -1062,6 +1085,54 @@ def cmd_run(args):
     return 0 if state["status"] == "passed" else 1
 
 
+def diagnostics_requested():
+    return os.environ.get("APK_DIAGNOSTICS") == "true"
+
+
+def keep_diagnostics(profile_path, exec_log, state):
+    """Keeps the raw trace and execution log for upload once neither holds a credential."""
+    if not diagnostics_requested():
+        return
+    import timing_cache
+    secrets = timing_cache.secret_values() + [
+        os.environ[key].encode() for key in ("BAZEL_CACHE_HOST", "BAZEL_CACHE_PROJECT_ID")
+        if os.environ.get(key)]
+    out = Path(os.environ["RUNNER_TEMP"]) / "apk-diagnostics" / os.environ["APK_ROW_ID"]
+    out.mkdir(parents=True, exist_ok=True)
+    kept = {}
+    if profile_path.is_file():
+        raw = profile_path.read_bytes()
+        if any(secret in raw for secret in secrets):
+            kept["bazel_profile"] = {"status": "credential found"}
+        else:
+            (out / "bazel-profile.json.gz").write_bytes(gzip.compress(raw, mtime=0))
+            kept["bazel_profile"] = {"status": "kept", "raw_bytes": len(raw)}
+    else:
+        kept["bazel_profile"] = {"status": "missing"}
+    if exec_log.is_file():
+        proc = subprocess.Popen(["zstd", "-q", "-d", "-c", str(exec_log)], stdout=subprocess.PIPE)
+        status = "unreadable"
+        try:
+            for _ in timing_cache.guarded(proc.stdout, secrets, exec_log):
+                pass
+            status = "kept"
+        except timing_cache.CacheError:
+            status = "credential found"
+        finally:
+            proc.stdout.close()
+            if proc.wait() and status == "kept":
+                status = "unreadable"
+        if status == "kept":
+            shutil.copyfile(exec_log, out / exec_log.name)
+            kept["execution_log"] = {"status": status, "bytes": exec_log.stat().st_size}
+        else:
+            kept["execution_log"] = {"status": status}
+        exec_log.unlink()
+    else:
+        kept["execution_log"] = {"status": "missing"}
+    state["diagnostics"] = kept
+
+
 def cmd_emit(args):
     try:
         state = state_load()
@@ -1091,6 +1162,9 @@ def cmd_emit(args):
         compact_commands.append(compact)
     state["commands"] = compact_commands
     state["workflow_job_status"] = os.environ.get("APK_TIMING_JOB_STATUS", "")
+    row_id = os.environ.get("APK_ROW_ID", "")
+    if not re.fullmatch(r"[0-4]-[ab]-(cold|warm|lib)", row_id):
+        raise RuntimeError("APK_ROW_ID must name the pair, arm and scenario")
     envelope = {"schema": 1, "kind": "current-debug-apk-timing",
                 "head": state.get("identity", {}).get("head", os.environ.get("GITHUB_SHA", "")),
                 "run_id": state.get("identity", {}).get("run_id", os.environ.get("GITHUB_RUN_ID", "")),
@@ -1102,9 +1176,9 @@ def cmd_emit(args):
         raise RuntimeError("compact timing proof exceeds 256 KiB")
     packed = base64.b64encode(gzip.compress(raw, mtime=0)).decode()
     chunks = [packed[i:i + 1800] for i in range(0, len(packed), 1800)]
-    print("APK_TIMING_META " + json.dumps({"encoding": "gzip+base64", "chunks": len(chunks), "sha256": digest(raw)}, separators=(",", ":")))
+    print(f"APK_TIMING_META {row_id} " + json.dumps({"encoding": "gzip+base64", "chunks": len(chunks), "sha256": digest(raw)}, separators=(",", ":")))
     for i, chunk in enumerate(chunks, 1):
-        print(f"APK_TIMING_CHUNK {i}/{len(chunks)} {chunk}")
+        print(f"APK_TIMING_CHUNK {row_id} {i}/{len(chunks)} {chunk}")
 def cmd_prepare_lock(_args):
     ROOT.mkdir(parents=True, exist_ok=True)
     if dispatch_head() != identity(SCRIPTS):
@@ -1221,14 +1295,14 @@ def cmd_verify(_args):
            or str(op.get("run_attempt")) != str(ident.get("attempt")) or op.get("engine") != ident.get("engine")
            or op.get("scenario") != ident.get("scenario") for op in operations):
         issues.append("cache operation provenance mismatch")
-    cold_key = f"apk-current-{ident.get('run_id')}-{ident.get('attempt')}-{ident.get('head')}-{ident.get('engine')}-cold"
+    cold_key = seed_key(ident)
     if ident.get("scenario") != "cold":
         if clock.get("cache_hit") is not True or clock.get("cache_matched_key") != cold_key or clock.get("cache_expected_key") != cold_key:
             issues.append("exact cache restore hit/provenance missing")
         restored = [op for op in operations if op.get("command") == "restore"]
         if not restored or restored[-1].get("status") != "ok" or restored[-1].get("key") != cold_key:
             issues.append("exact cold cache snapshot was not restored")
-    expected_pack_status = "ok" if ident.get("scenario") == "cold" and int(ident.get("repeat", 0)) == 0 else "skipped"
+    expected_pack_status = "ok" if ident.get("scenario") == "cold" else "skipped"
     packed = [op for op in operations if op.get("command") == "pack"]
     if not packed or packed[-1].get("status") != expected_pack_status:
         issues.append("cache pack status does not match expected publication")

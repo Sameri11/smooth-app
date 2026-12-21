@@ -1,0 +1,278 @@
+name: APK timing row
+description: Resets the runner to fresh-runner state, then times one validated debug APK build for one arm.
+
+inputs:
+  pair: { description: Pair index, required: true }
+  arm: { description: Arm id (a or b), required: true }
+  engine: { description: stock or bazel, required: true }
+  scenario: { description: cold, warm or lib, required: true }
+  app_sha: { description: Arm app commit, required: true }
+  rules_sha: { description: Arm rules commit (Bazel only), required: false, default: '' }
+  module_lock: { description: Prepared module lock (Bazel only), required: false, default: '' }
+  lock_metadata: { description: Prepared module lock metadata (Bazel only), required: false, default: '' }
+  seed_proof: { description: The arm's cold APK proof (Bazel readers only), required: false, default: '' }
+  diagnostics: { description: Keep the raw Bazel trace and compact execution log, required: false, default: 'false' }
+  cache_host: { description: Remote cache host, required: true }
+  cache_project: { description: Remote cache project, required: true }
+  cache_token: { description: Remote cache token, required: true }
+  github_token: { description: Token for seed cache bookkeeping, required: true }
+
+outputs:
+  apk_proof:
+    description: APK digest proof of a Bazel cold row
+    value: ${{ steps.build.outputs.apk_proof }}
+
+runs:
+  using: composite
+  steps:
+    # A fresh runner has none of the previous row's state, processes or SDK installs; the reset is untimed.
+    - name: Reset runner state
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "Disk before reset:"; df -h / "$RUNNER_TEMP"
+        pkill -f 'GradleDaemon|GradleWorkerMain|KotlinCompileDaemon' || true
+        pkill -f 'apk-timing/bazel-output-base' || true
+        sudo rm -rf "$RUNNER_TEMP/flutter" "$RUNNER_TEMP/cache-state" "$RUNNER_TEMP/bazel" \
+          "$RUNNER_TEMP/apk-timing" "$RUNNER_TEMP/apk-timing-cache" "$RUNNER_TEMP/releases_linux.json" \
+          "$GITHUB_WORKSPACE/app"
+        find "$ANDROID_HOME" -mindepth 1 -maxdepth 2 | sort > "$RUNNER_TEMP/apk-pair/android-sdk-now.txt"
+        comm -13 "$RUNNER_TEMP/apk-pair/android-sdk-baseline.txt" "$RUNNER_TEMP/apk-pair/android-sdk-now.txt" \
+          | while IFS= read -r path; do sudo rm -rf "$path"; done
+        echo "Disk after reset:"; df -h / "$RUNNER_TEMP"
+    - name: Start required-result clock and isolate state
+      shell: bash
+      env:
+        ROW_ENGINE: ${{ inputs.engine }}
+        ROW_SCENARIO: ${{ inputs.scenario }}
+        ROW_PAIR: ${{ inputs.pair }}
+        ROW_ARM: ${{ inputs.arm }}
+        ROW_APP_SHA: ${{ inputs.app_sha }}
+        ROW_RULES_SHA: ${{ inputs.rules_sha }}
+        ROW_DIAGNOSTICS: ${{ inputs.diagnostics }}
+      run: |
+        set -euo pipefail
+        mkdir -p "$RUNNER_TEMP/apk-timing/home"
+        python3 - <<'PY'
+        import json, os, pathlib, time
+        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json'
+        p.write_text(json.dumps({'job_start_epoch':time.time()}))
+        PY
+        {
+          echo "ENGINE=$ROW_ENGINE"
+          echo "SCENARIO=$ROW_SCENARIO"
+          echo "APK_PAIR=$ROW_PAIR"
+          echo "APK_ARM=$ROW_ARM"
+          echo "APK_ROW_ID=$ROW_PAIR-$ROW_ARM-$ROW_SCENARIO"
+          echo "APP_SHA=$ROW_APP_SHA"
+          echo "RULES_SHA=$ROW_RULES_SHA"
+          echo "APK_DIAGNOSTICS=$ROW_DIAGNOSTICS"
+          echo "APK_BAZEL_JOBS=128"
+          echo "APK_APP_ROOT=$GITHUB_WORKSPACE/app"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64"
+          echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter"
+          echo "PUB_CACHE=$RUNNER_TEMP/cache-state/pub"
+          echo "BAZELISK_HOME=$RUNNER_TEMP/cache-state/bazelisk"
+          echo "APK_TIMING_DEADLINE_EPOCH=$(( $(date +%s) + 3300 ))"
+          echo "APK_CACHE_KEY=apk-pair-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GITHUB_SHA-$ROW_PAIR-$ROW_ARM-$ROW_ENGINE-cold"
+        } >> "$GITHUB_ENV"
+        echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: ${{ inputs.app_sha }}
+        path: app
+        persist-credentials: false
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      if: inputs.engine == 'bazel'
+      with:
+        repository: Sameri11/rules_flutter
+        ref: ${{ inputs.rules_sha }}
+        path: app/.ci-rules
+        persist-credentials: false
+    - name: Prepare isolated tracked source with shared lock
+      shell: bash
+      env:
+        APK_MODULE_LOCK_B64: ${{ inputs.module_lock }}
+        APK_LOCK_METADATA: ${{ inputs.lock_metadata }}
+        APK_SEED_PROOF: ${{ inputs.seed_proof }}
+      run: python3 benchmark-source/ci/benchmark/timing.py prepare --engine "$ENGINE" --scenario "$SCENARIO"
+    - name: Start seed restore clock
+      if: inputs.scenario != 'cold'
+      shell: bash
+      run: |
+        python3 - <<'PY'
+        import json, os, pathlib, time
+        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json'
+        d=json.loads(p.read_text());d['cache_download_start_epoch']=time.time();p.write_text(json.dumps(d))
+        PY
+    - name: Restore exact arm seed
+      if: inputs.scenario != 'cold'
+      id: seed
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ runner.temp }}/apk-timing-cache
+        key: ${{ env.APK_CACHE_KEY }}
+        fail-on-cache-miss: true
+    - name: Verify and unpack exact arm seed
+      if: inputs.scenario != 'cold'
+      shell: bash
+      env:
+        MATCHED_KEY: ${{ steps.seed.outputs.cache-matched-key }}
+        CACHE_HIT: ${{ steps.seed.outputs.cache-hit }}
+      run: |
+        set -euo pipefail
+        test "$CACHE_HIT" = true
+        test "$MATCHED_KEY" = "$APK_CACHE_KEY"
+        python3 - <<'PY'
+        import json, os, pathlib, time
+        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json'
+        d=json.loads(p.read_text());d.update(cache_download_end_epoch=time.time(),cache_hit=True,cache_matched_key=os.environ['MATCHED_KEY'],cache_expected_key=os.environ['APK_CACHE_KEY']);p.write_text(json.dumps(d))
+        PY
+        python3 benchmark-source/ci/benchmark/timing_cache.py restore --engine "$ENGINE" --scenario "$SCENARIO"
+        rm -rf "$RUNNER_TEMP/apk-timing-cache"
+    - name: Install verified Flutter and Bazelisk
+      if: inputs.scenario == 'cold'
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p "$PUB_CACHE" "$BAZELISK_HOME"
+        flutter_version="$(python3 -c 'import json; print(json.load(open("app/.fvmrc"))["flutter"])')"
+        curl --fail --location --retry 2 --output "$RUNNER_TEMP/releases_linux.json" https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json
+        release="$(jq -er --arg version "$flutter_version" '.releases[] | select(.version == $version and .channel == "stable") | [.archive, .sha256] | @tsv' "$RUNNER_TEMP/releases_linux.json")"
+        IFS=$'\t' read -r archive sha256 <<< "$release"
+        curl --fail --location --retry 2 --output "$RUNNER_TEMP/flutter.tar.xz" "https://storage.googleapis.com/flutter_infra_release/releases/$archive"
+        echo "$sha256  $RUNNER_TEMP/flutter.tar.xz" | sha256sum --check
+        tar -xJf "$RUNNER_TEMP/flutter.tar.xz" -C "$RUNNER_TEMP"
+        rm "$RUNNER_TEMP/flutter.tar.xz"
+        if [[ "$ENGINE" == bazel ]]; then
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/bazel" https://github.com/bazelbuild/bazelisk/releases/download/v1.29.0/bazelisk-linux-amd64
+          echo "5a408715e932c0250d28bd84555f12edbf70117de42f9181691c736eacc4a992  $RUNNER_TEMP/bazel" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/bazel"
+        fi
+    - name: Verify tools and install pinned Android dependencies
+      shell: bash
+      run: |
+        set -euo pipefail
+        export HOME="$RUNNER_TEMP/apk-timing/home"
+        "$FLUTTER_ROOT/bin/flutter" --version
+        "$FLUTTER_ROOT/bin/flutter" precache --android
+        extension="$FLUTTER_ROOT/packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt"
+        ndk="$(python3 -c 'import pathlib,re,sys; print(re.search(r"val ndkVersion: String = \"([^\"]+)\"", pathlib.Path(sys.argv[1]).read_text()).group(1))' "$extension")"
+        api="$(python3 -c 'import pathlib,re,sys; print(re.search(r"val compileSdkVersion: Int = (\d+)", pathlib.Path(sys.argv[1]).read_text()).group(1))' "$extension")"
+        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$api" "platforms;android-37.0" "build-tools;$api.0.0" "ndk;$ndk"
+        { echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk"; echo "APK_TREE_BUILD_TOOLS=$ANDROID_HOME/build-tools/$api.0.0"; echo "APK_TREE_PLATFORM=$ANDROID_HOME/platforms/android-$api"; } >> "$GITHUB_ENV"
+        echo "$FLUTTER_ROOT/bin" >> "$GITHUB_PATH"
+        echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+    - name: Install stock Maven Central mirror
+      if: inputs.engine == 'stock'
+      shell: bash
+      run: |
+        install_dir="$RUNNER_TEMP/apk-timing/home/.gradle/init.d"
+        mkdir -p "$install_dir"
+        install -m 0644 benchmark-source/ci/benchmark/stock-maven-mirror.init.gradle "$install_dir/stock-maven-mirror.init.gradle"
+    - name: Build and validate APK
+      id: build
+      shell: bash
+      env:
+        BAZEL_CACHE_HOST: ${{ inputs.cache_host }}
+        BAZEL_CACHE_PROJECT_ID: ${{ inputs.cache_project }}
+        BAZEL_CACHE_TOKEN_RW: ${{ inputs.cache_token }}
+        APK_SEED_PROOF: ${{ inputs.seed_proof }}
+      run: |
+        root="$RUNNER_TEMP/apk-timing"
+        trap 'rm -f "$root/remote-cache.bazelrc" "$root/logs/bep.json" "$root/logs/bazel-profile.json" "$root/logs/bazel-execution-log.binpb.zst"' EXIT
+        python3 benchmark-source/ci/benchmark/timing.py run --engine "$ENGINE" --scenario "$SCENARIO"
+    - name: Pack bounded arm seed
+      if: always()
+      id: pack
+      shell: bash
+      run: python3 benchmark-source/ci/benchmark/timing_cache.py pack --engine "$ENGINE" --scenario "$SCENARIO"
+    - name: Publish exact arm seed
+      if: steps.pack.outputs.upload == 'true'
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ steps.pack.outputs.path }}
+        key: ${{ steps.pack.outputs.key }}
+    - name: Record and bound seed cache
+      if: always() && inputs.scenario == 'cold' && steps.pack.outputs.upload == 'true'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github_token }}
+        PUBLISHED_KEY: ${{ steps.pack.outputs.key }}
+      run: |
+        set -euo pipefail
+        gh api "repos/$GITHUB_REPOSITORY/actions/caches?per_page=100" > "$RUNNER_TEMP/apk-cache-after.json"
+        python3 - <<'PY'
+        import json,os,pathlib,time
+        listing=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-cache-after.json').read_text())
+        if listing['total_count']>100: raise RuntimeError('Cache listing exceeds one page')
+        rows=[c for c in listing['actions_caches'] if c['key']==os.environ['PUBLISHED_KEY']]
+        if len(rows)!=1: raise RuntimeError('Exact arm seed cache missing or duplicated')
+        row=rows[0];cap=8 if os.environ['ENGINE']=='stock' else 3
+        if row['size_in_bytes']>cap*1024**3: raise RuntimeError('Arm seed cache exceeds cap')
+        total=sum(c['size_in_bytes'] for c in listing['actions_caches'])
+        print(f'Repository cache total after publish: {total} bytes')
+        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json';d=json.loads(p.read_text());d.update(cache_upload_end_epoch=time.time(),published_cache=row,repository_cache_total_bytes=total);p.write_text(json.dumps(d))
+        PY
+    # The seed's last reader retires it at once, keeping the parallel pair jobs under the repository cache limit.
+    - name: Retire consumed arm seed
+      if: always() && ((inputs.engine == 'stock' && inputs.scenario == 'warm') || inputs.scenario == 'lib')
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github_token }}
+      run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/caches?key=$APK_CACHE_KEY" || true
+    - name: Shut down isolated Bazel server
+      if: always() && inputs.engine == 'bazel'
+      shell: bash
+      run: |
+        root="$RUNNER_TEMP/apk-timing"
+        base="$root/bazel-output-base"
+        mkdir -p "$root/logs"
+        if [[ -x "$RUNNER_TEMP/bazel" && -d "$base/server" ]]; then
+          cd "$root/trees/bazel"
+          HOME="$root/home" timeout 30 "$RUNNER_TEMP/bazel" --nosystem_rc --nohome_rc --noworkspace_rc --output_base="$base" shutdown > "$root/logs/bazel-shutdown.log" 2>&1
+        fi
+    - name: Stop Gradle daemons
+      if: always() && inputs.engine == 'stock'
+      shell: bash
+      run: pkill -f 'GradleDaemon|GradleWorkerMain|KotlinCompileDaemon' || true
+    - name: Record row end
+      if: always()
+      shell: bash
+      run: |
+        python3 - <<'PY'
+        import json, os, pathlib, time
+        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json'
+        d=json.loads(p.read_text()) if p.is_file() else {};d['row_end_epoch']=time.time();p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d))
+        PY
+    - name: Record row success
+      if: success()
+      shell: bash
+      run: echo "APK_TIMING_JOB_STATUS=success" >> "$GITHUB_ENV"
+    - name: Record row failure
+      if: '!success()'
+      shell: bash
+      run: echo "APK_TIMING_JOB_STATUS=failure" >> "$GITHUB_ENV"
+    - name: Emit compact evidence without artifacts
+      if: always()
+      shell: bash
+      run: python3 benchmark-source/ci/benchmark/timing.py emit --engine "$ENGINE" --scenario "$SCENARIO"
+    - name: Require valid APK timing evidence
+      if: always()
+      shell: bash
+      run: python3 benchmark-source/ci/benchmark/timing.py verify --engine "$ENGINE" --scenario "$SCENARIO"
+    - name: Upload Bazel logs
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      with:
+        name: bazel-logs-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.pair }}-${{ inputs.arm }}-${{ inputs.scenario }}
+        path: ${{ runner.temp }}/apk-timing/logs/bazel-*.log
+        if-no-files-found: ignore
+    - name: Upload credential-scanned Bazel diagnostics
+      if: always() && inputs.diagnostics == 'true' && inputs.engine == 'bazel'
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      with:
+        name: bazel-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.pair }}-${{ inputs.arm }}-${{ inputs.scenario }}
+        path: ${{ runner.temp }}/apk-diagnostics/${{ inputs.pair }}-${{ inputs.arm }}-${{ inputs.scenario }}
+        retention-days: 30
+        if-no-files-found: warn

@@ -42,7 +42,8 @@ class CacheError(Exception):
 
 def ancestor_identity(engine):
     return ":".join((required_env("GITHUB_SHA"), required_env("GITHUB_RUN_ID"),
-                     required_env("GITHUB_RUN_ATTEMPT"), engine, "cold"))
+                     required_env("GITHUB_RUN_ATTEMPT"), required_env("APK_PAIR"),
+                     required_env("APK_ARM"), engine, "cold"))
 
 def required_env(key):
     value = os.environ.get(key, "")
@@ -128,13 +129,16 @@ class GuardedReader:
         if n < 0: out, self.buf = self.buf, b""; return out
         out, self.buf = self.buf[:n], self.buf[n:]; return out
 
+# Each arm's seed belongs to one pair job, so arms never read each other's seed.
 def key(engine, scenario):
-    return f"apk-current-{required_env('GITHUB_RUN_ID')}-{required_env('GITHUB_RUN_ATTEMPT')}-{required_env('GITHUB_SHA')}-{engine}-cold"
+    return (f"apk-pair-{required_env('GITHUB_RUN_ID')}-{required_env('GITHUB_RUN_ATTEMPT')}-"
+            f"{required_env('GITHUB_SHA')}-{required_env('APK_PAIR')}-{required_env('APK_ARM')}-{engine}-cold")
 
 def identity(engine, scenario):
     return {"schema": 1, "engine": engine, "scenario": scenario,
             "head": required_env("GITHUB_SHA"), "run_id": required_env("GITHUB_RUN_ID"),
             "run_attempt": required_env("GITHUB_RUN_ATTEMPT"),
+            "pair": required_env("APK_PAIR"), "arm": required_env("APK_ARM"),
             "ancestor": "cold" if scenario in ("warm", "lib") else "self"}
 def outputs(upload, cache_path, cache_key):
     text = f"upload={'true' if upload else 'false'}\npath={cache_path}\nkey={cache_key}\n"
@@ -219,8 +223,8 @@ def pack_archive(engine, root_specs, archive, archive_limit):
 
 def pack(engine, scenario, op):
     cachekey = key(engine, scenario)
-    if scenario != "cold" or os.environ.get("APK_REPEAT", "0") != "0":
-        op.update(status="skipped", reason="only cold repeat 0 publishes the engine seed")
+    if scenario != "cold":
+        op.update(status="skipped", reason="only the arm's cold row publishes its seed")
         outputs(False, TRANSPORT, cachekey)
         return
     kind, roots = specs(engine, scenario)
@@ -361,7 +365,7 @@ def restore(engine, scenario, op):
     if not isinstance(comps,list) or len(comps)!=1: raise CacheError("invalid component list")
     c=comps[0]; expected=[r for r,_,_ in roots]
     if (set(meta) != {"schema", "engine", "scenario", "head", "run_id", "run_attempt",
-                      "ancestor", "kind", "cap_bytes", "headroom_bytes", "ancestor_identity",
+                      "pair", "arm", "ancestor", "kind", "cap_bytes", "headroom_bytes", "ancestor_identity",
                       "archive_bytes", "components"}
             or meta.get("kind") != "cold" or c.get("name") != f"{engine}-cold"
             or set(c) != {"name", "file", "base", "roots", "archive_bytes",
