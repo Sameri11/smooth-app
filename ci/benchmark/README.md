@@ -2,11 +2,11 @@
 
 ## Debug APK benchmark
 
-For one frozen Android app revision, is a validated debug APK faster to build with stock Flutter/Gradle or the repository's Bazel rules under cold and warm dependency conditions? Bazel also measures reuse after a Dart edit; stock has no distinct edit run because its warm scenario is a clean build.
+For fixed app and rules revisions, compare stock Flutter/Gradle with Bazel using four matched, same-runner pairs. Each pair runs both arms in alternating order so the verdict is based on within-job APK-time differences, not separate runners.
 
 ## Engines and commands
 
-Each job runs on `ubuntu-24.04`. The stock command is:
+Each pair job runs on `ubuntu-24.04` and executes arm A and B sequentially. The stock command is:
 
 ```text
 flutter build apk --debug --target-platform android-x64 --target lib/entrypoints/android/main_google_play.dart --no-pub
@@ -14,14 +14,15 @@ flutter build apk --debug --target-platform android-x64 --target lib/entrypoints
 
 The Bazel build is `//packages/smooth_app/android/app:smooth_app` with `--nosystem_rc --nohome_rc --noworkspace_rc`, an isolated output base, `--disk_cache=`, the checked-in Maven downloader config, `--repository_cache=<empty per-job directory>`, Flutter/Android repository environment, `--android_platforms=@rules_android//:x86_64`, `--@androidsdk//:api_level=37.0`, Flutter debug mode, `-c fastbuild`, Android manifest permission merge, Java 17 toolchain/runtime, desugar, no color/curses, `--jobs=128`, experimental per-mnemonic metrics, and `--@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc`. The authenticated remote-cache rc enables remote caching, not remote execution. Cold disables cache hits and uploads local results; warm/edit accepts remote hits. The build also uses `--remote_download_outputs=toplevel`, a BEP stream, a profile and `--worker_quit_after_build`, and requires `--lockfile_mode=error`.
 
-The app is checked out at the selected app commit. The workflow scripts are checked out independently from the workflow commit, and the resolved rules commit is recorded. A single preparation job probes the Bazel target using the same `bazel_argv` command flags as the timed build, with remote caching disabled and `--nobuild --lockfile_mode=error`; it uses a scratch output base and repository cache. Only if that fails does it retry with `--lockfile_mode=update`. The job records whether it regenerated the lock, its diff stat and hash, and passes the gzip+base64 lock to rows as a checked job output. Rows apply it and re-fingerprint their prepared tree before the row clock starts. The timed build retains `--lockfile_mode=error`. The checked-in module overlay and baseline lock supply the root Maven mirror installs and no-op make, m4 and pkgconfig foreign tools.
+Each pair job checks out the selected app revision and the workflow scripts at the workflow commit; the resolved rules revision is recorded. Separate preparation jobs probe each Bazel arm and stage its checked lock for the pair job. Each pair runs A and B back-to-back in alternating AB, BA, AB, BA order. Within a pair, each arm runs its cold, warm and edit/lib rows as applicable, then tears down its state before the other arm starts. Output bases, repository caches and local seeds are arm-local; no generated build state carries across arms. The checked-in module overlay and baseline lock supply the root Maven mirror installs and no-op make, m4 and pkgconfig foreign tools.
 The overlay anchors are specific to the default app revision `5ede33f`. A different `app_ref` must preserve those `MODULE.bazel` anchors; its lock is probed and, if needed, regenerated once in the preparation job before the rows start.
 
 ## Scenarios and caches
 
-- **Cold:** fresh runner, no restored seed, and the normal first build. Cold repeat 0 alone writes the seed. Other cold repeats have no seed restore and cannot publish.
-- **Warm:** fresh runner, dependency seed restored, unchanged app source. No project build outputs are restored for either engine.
-- **Bazel Dart edit:** fresh runner restores that same cold/0 seed, changes one Dart library implementation while preserving behavior, then builds and validates the APK.
+- **Cold:** one clean build per arm from fresh paths with no restored local seed.
+- **Warm:** clean source build using that same arm's per-pair dependency seed; project build outputs are not restored locally.
+- **Edit:** Bazel changes one Dart library implementation while preserving behavior and uses that arm's own seed. Stock has no separate edit action, so its warm row is compared with Bazel's edit row.
+- Every `(pair, arm)` has a distinct local seed and remote-cache salt. Cold uploads its own remote actions; that arm's warm/edit rows alone can consume them. Neither local seeds nor remote cache uploads are shared across arms or pairs.
 
 The stock seed contains the Flutter SDK, pub cache, the Gradle user home's `~/.gradle/caches/` and `~/.gradle/wrapper/`, and the debug keystore. Those two directories are what GitHub's Gradle example for `actions/cache`, `actions/setup-java` with `cache: gradle`, and `gradle/actions/setup-gradle` with its basic provider save: downloaded dependencies, transforms, compiled build scripts and wrapper distributions. They are copied whole; other `~/.gradle/` entries such as `daemon/`, `native/` and `init.d/` (where each row installs the benchmark's Maven Central mirror script) are not seeded. Project-local Gradle state is not seeded either: the app's `build/` and `.gradle/` directories are absent, and the SDK seed excludes them for Flutter's included Gradle plugin (`packages/flutter_tools/gradle/{build,.gradle,.kotlin}`); the SDK's `.dart_tool` remains. The app leaves Gradle's local build cache at its default (off), so `caches/` holds no task outputs. The exact top-level inventory is recorded in the cold seed proof. Stock warm is therefore a fresh clean build over dependency caches. The previous baseline restored project build directories; its measurements below are historical and not directly comparable to the new stock warm baseline. The actual stock archive-plus-manifest size is recorded in the proof and report; it varies with dependency-cache contents.
 
@@ -29,27 +30,39 @@ The Bazel seed contains the Flutter SDK, pub cache, Bazelisk and Bazel binary on
 
 Under this clean-build definition stock warm and a Dart edit are the same scenario: stock CI has no incremental source-edit action cache and rebuilds the project from zero. Thus the workflow has stock cold and warm rows only. Its `edit` comparison uses stock warm rows (`stock_rows_from: warm`) against Bazel edit rows; the latter measure Bazel's incremental remote-action reuse.
 
-Seed keys preserve the run/attempt/workflow-commit/engine/cold identity. The remote-cache salt includes run id, run attempt, workflow commit and cold repeat; warm/edit readers use repeat zero. Thus cold repeats cannot reuse one another's remote actions or prior runs, while readers can reuse cold/0 outputs. The remote backend is not purged.
+The seed key and remote-cache salt include run, attempt, pair and arm. Each warm/edit reader restores only the local seed created by its own `(pair, arm)` cold row and uses only that row's salt. The remote backend is not purged.
 
 Both engines use Google's Maven Central mirror. Bazel uses the downloader rewrite config; stock uses a Gradle init script that rewrites Central URLs in place, preserving repository order. The checked-in Bazel overlay also places the Central mirror first in the root installs' repository lists and keeps the baseline module lock; this avoids Central throttling without changing repository order outside those installs. Google and Plugin Portal remain available for their non-Central artifacts. The mirror's local cold Gradle proof took longer than the no-script proof, so that latency is not treated as representative of CI performance.
 
 ## Timing and cost
 
-The required-result clock begins at each row's provider job start and ends after the APK passes package, SDK, debug-signature and native-library validation. It includes row setup, seed restoration, locked pub preparation, build and validation. The lock preparation job is outside the row clocks; no lock probe or other Bazel command runs in the rows outside the timed build. Full-job time runs from row provider job start through completion, including Bazel server shutdown, cleanup and evidence steps, and is therefore comparable to the previous baseline's full-job timing boundaries. The report gives both APK-result and full-job medians.
+The row clock starts at the composite action's row reset and ends after the APK passes package, SDK, debug-signature and native-library validation. It includes per-row setup, seed restoration, locked pub preparation, build and validation, but not the pair job's checkout, lock staging or earlier arm rows. The report gives validated APK medians and ranges per arm; full-job wall time also includes teardown and evidence steps.
 
-The workflow records actual runner vCPU count and RAM in every proof; standard `ubuntu-24.04` public runners are expected to report 4 vCPU / 16 GiB. Public compute has no charge. Cost is a comparison proxy: full-job minutes rounded up separately per job, multiplied by $0.006 per minute for a 2-core runner or $0.012 per minute for a 4-core runner.
+Every row records CPU model, vCPU count, RAM, runner image and runner name. `diagnostics=true` adds Bazel traces and compact execution logs as credential-scanned artifacts. Public compute has no charge. Cost is a comparison proxy: full-job minutes rounded up separately per pair job, multiplied by $0.006 per minute for a 2-core runner or $0.012 per minute for a 4-core runner.
 
 The Bazel proof also records the critical-path total from its final build summary, profile build-phase components, and counts plus summed action-processing durations for key Android/Flutter mnemonics. Remote-cache-check events are excluded. The profile does not provide an explicit cached-versus-executed flag for these action-processing spans, so the mnemonic totals are not claimed as cache misses; local/remote location is recorded only when the trace's strategy field says so, otherwise it is unknown.
 
 ## Validity and verdict
 
-A valid run requires all requested rows, successful proof collection, exact seed restoration for every reader, an empty Bazel repository cache, correctly salted remote-cache rows, bounded seed packs, identical Bazel cold/warm APK digests, identical Bazel edit digests that differ from cold, stock warm equal to cold/0, and the stock signature-only cold-repeat rule. Fresh stock cold jobs create independent debug keystores, so cold APK bytes may differ: cold/1+ must share cold/0's unsigned identity (kernel, size, member count and native inventory) while carrying a different signer. This debug-signature caveat is not an APK parity failure. Invalid runs are recorded with `valid: false` and no verdicts.
+A valid APK verdict requires exactly four completed pairs and successful proof collection, including the per-arm digest gates across all pairs and scenarios, valid lock and seed proofs, empty repository caches, and correctly salted remote-cache use. A one-pair smoke is recorded with `smoke: true` and `valid: false`. Fresh stock cold jobs use independent debug keystores, so cold APK bytes may differ: cold rows must share the expected unsigned identity while carrying distinct signers. Invalid runs have no verdicts.
 
-At n≥3, an engine is faster only when its validated-APK median is at least 10 seconds lower and its slowest row beats the other engine's fastest row. Otherwise the result is “no clear difference.” The edit comparison explicitly pairs stock warm rows with Bazel edit rows. Cross-engine APK hashes are reported, not required to match.
+For each scenario, let Δ = B−A for each pair, d̂ be the mean of four deltas, and let the half-width be `2.353 × sample_sd(Δ) / 2` (paired 90% t interval, 3 df). “B faster” or “B slower” requires the interval to exclude zero and |d̂| ≥ 10 s; otherwise the result is “no clear difference.” e1, e2 and ô (order effect) are descriptive only. Approximate minimum resolvable differences at four pairs are 43 s cold, 10 s warm and 14 s edit. Cross-engine APK hashes are reported, not required to match.
 
 ## Current baseline
 
-Run [`50683052096`](https://github.com/Sameri11/smooth-app/actions/runs/50683052096) (`results/50683052096-1.json` on `benchmark-results`): workflow commit `3331e401c`, app revision `5ede33f`, rules_flutter `fb511dc`, Flutter 3.50.0, public runners, three repeats, `valid: true`. The Dart edit row compares Bazel edit rows against stock warm rows.
+[Four-pair run 50796232943](https://github.com/Sameri11/smooth-app/actions/runs/50796232943) (`results/50796232943-1.json` on `benchmark-results`), `valid: true`. A and B both use app `5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed`; B uses rules `fb511dcc1f906394cbca006179f3363aaf97629a`.
+
+| Scenario | Stock median [range] | Bazel median [range] | d̂ ± half-width | 90% interval | Verdict |
+|---|---:|---:|---:|---:|---|
+| Cold | 558.5 [461.4, 609.4] s | 1084.0 [812.2, 1179.1] s | +492.9 ± 124.7 s | [+368.2, +617.6] s | B slower |
+| Warm | 325.5 [222.9, 355.4] s | 253.9 [179.5, 326.4] s | −53.9 ± 59.3 s | [−113.1, +5.4] s | No clear difference |
+| Edit | 325.5 [222.9, 355.4] s | 253.6 [189.7, 263.6] s | −67.2 ± 31.5 s | [−98.7, −35.7] s | B faster |
+
+The rows ran with 4 vCPUs, image `20261129.29.1`, and CPU models AMD EPYC 7763 / 9V74 and Intel Xeon 6975P-C. Per-row runner names and environment proof are in the JSON result.
+
+## Historical baseline (independent jobs; different method)
+
+Run [`50683052096`](https://github.com/Sameri11/smooth-app/actions/runs/50683052096) (`results/50683052096-1.json` on `benchmark-results`): workflow commit `3331e401c`, app revision `5ede33f`, rules_flutter `fb511dc`, Flutter 3.50.0, public runners, three independent jobs per scenario, `valid: true`. This is a different method (independent jobs; confounded by runner CPU), so these values are historical and not comparable to the paired baseline above. The Dart edit row compares Bazel edit rows against stock warm rows.
 
 | Scenario | Stock validated APK median (range) | Bazel validated APK median (range) | Full-job medians (stock / Bazel) | Bazel critical path median | Result |
 |---|---|---|---|---|---|
@@ -61,15 +74,17 @@ The Bazel APK SHA-256 is `2c3089afd51937c6c50f0f7f6a7febf68c607f0f0fc5e1f7f26687
 
 ### Standalone assets comparison
 
-Same-day Bazel-only runs on rules `fb511dc`, three repeats each, both valid: [tar](https://github.com/Sameri11/smooth-app/actions/runs/50686185469) (`5ede33f`) and [standalone](https://github.com/Sameri11/smooth-app/actions/runs/50686189160) (`5e35dbf`).
+[Paired four-pair run 50805848273](https://github.com/Sameri11/smooth-app/actions/runs/50805848273): A is tar at app `5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed`; B is standalone at app `5e35dbff03ad34402ea538653f4a3b34358499f5`; both use rules `fb511dcc1f906394cbca006179f3363aaf97629a`.
 
-| Scenario | Tar median (range) | Standalone median (range) | Interpretation |
-|---|---|---|---|
-| Cold | 891.4 s [824.1, 946.0] | 1158.1 s [1149.3, 1161.7] | Confounded by runner CPU |
-| Warm | 260.0 s [223.9, 262.6] | 272.8 s [254.5, 276.9] | No clear difference |
-| Dart edit | 285.2 s [228.0, 308.0] | 212.2 s [209.4, 222.6] | Numerically faster for standalone; confounded by runner CPU |
+| Scenario | d̂ ± half-width | 90% interval | Verdict |
+|---|---:|---:|---|
+| Cold | −21.5 ± 22.0 s | [−43.5, +0.4] s | No clear difference |
+| Warm | −9.0 ± 11.6 s | [−20.6, +2.6] s | No clear difference |
+| Dart edit | −3.8 ± 3.4 s | [−7.2, −0.3] s | No clear difference |
 
-The cold and reader rows ran in separate jobs on different public runners. In particular, the standalone cold sample used different CPU models from the tar sample. The edit samples also had different CPU mixes, so the range-based result does not establish a causal improvement from the asset layout.
+The earlier unpaired comparison was confounded by runner CPU; in particular its edit gap (285 vs 212 s) is not evidence of an asset-layout effect.
+
+
 
 ## Historical baseline (previous app)
 
@@ -101,11 +116,11 @@ Those 9 stock jobs used 59 rounded minutes and 9 Bazel jobs used 87; the 4-core 
 
 ## Limits
 
-The sample is small (normally n=3). The remote-cache backend is shared, despite per-run/repeat salts; network and hosted-runner variance remain. The local Gradle mirror proof showed higher elapsed time than its uncontrolled no-mirror comparison; it verifies repository routing and correctness, not representative mirror latency. Warm cache sizes and contents differ by design between engines. The app, Flutter/Android toolchain and resolved rules revisions are recorded so results remain scoped to their exact inputs.
+The sample is small (four matched pairs). The remote-cache backend is shared, despite per-pair/per-arm salts; network and hosted-runner variance remain. The local Gradle mirror proof showed higher elapsed time than its uncontrolled no-mirror comparison; it verifies repository routing and correctness, not representative mirror latency. Warm cache sizes and contents differ by design between engines. The app, Flutter/Android toolchain and resolved rules revisions are recorded so results remain scoped to their exact inputs.
 
 ## Host unit-test benchmark
 
-The host suite uses a separate frozen Smooth fixture (`0e1484478b62b527d26a83a52d6898504443dbb6`) with Flutter 3.47.3, Bazel 9.2.0, eight packages, 23 test files, and 246 cases. Coverage is off for both engines. `app_ref` selects the APK app only; `rules_ref` applies to both Bazel suites. A rules revision that does not run the worker on the pinned SDK fails the host gate rather than timing a silent compiler fallback.
+The host suite uses a separate frozen Smooth fixture (`0e1484478b62b527d26a83a52d6898504443dbb6`) with Flutter 3.47.3, Bazel 9.2.0, eight packages, 23 test files, and 246 cases. Coverage is off for both engines. APK `a_app_ref` and arm rule refs select the APK inputs; the host suite uses `b_rules_ref`. A rules revision that does not run the worker on the pinned SDK fails the host gate rather than timing a silent compiler fallback.
 
 | Reported row | Fresh-runner workload |
 |---|---|
@@ -122,6 +137,6 @@ The report separates test command time, time from provider job start to a valida
 
 ## Running and reading results
 
-On `develop`, use **Actions → Stock vs Bazel benchmark → Run workflow**. Choose `suite` (`apk`, `test`, or `both`; default `both`), `engines` for the APK suite (`both` or `bazel`; default `both`), `rules_ref` (default `main`), `app_ref` (APK only; default `5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed`), and `repeats` (1–5; default 3). The first job resolves `rules_ref` to a single commit. The summary reports each requested suite's validity, verdicts, row timings, and seed costs. APK reports also retain hashes and the lock-refresh evidence. The complete record is committed as `results/<run-id>-<attempt>.json` on `benchmark-results`. Runs with fewer than three repeats report times but no speed verdict; Bazel-only runs report no cross-engine verdict.
+On `develop`, use **Actions → Stock vs Bazel benchmark → Run workflow**. Choose `suite` (`apk`, `test`, or `both`), then for APK set `a_engine`, `a_app_ref`, `a_rules_ref`, `b_engine`, `b_app_ref`, and `b_rules_ref`. `pairs` is 1 for a non-valid smoke or 4 for a verdict; `diagnostics` optionally uploads credential-scanned traces and compact logs. The default APK comparison is stock versus Bazel at the same app revision. For a rules speed claim, set A to Bazel at `main` and B to Bazel at the candidate rules revision, keeping the app revision the same.
 
-Dispatch a new run to repeat a comparison. A partial rerun mixes attempts, but dependency artifacts and remote seeds are attempt-specific; the report will reject incomplete or mixed evidence.
+The summary records validity, per-arm APK medians and ranges, per-pair deltas, verdict intervals, row timings, runner proof and seed costs. The complete record is committed as `results/<run-id>-<attempt>.json` on `benchmark-results`. A partial or failed attempt is invalid; redispatch rather than mixing attempts.
