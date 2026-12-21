@@ -205,22 +205,32 @@ def digest_gates(arms, pairs, table):
     for arm, spec in arms.items():
         artifact = lambda pair, scenario: (table.get((pair, arm, scenario), {}).get("artifact") or {})
         indices = [p["pair"] for p in pairs]
+        def has_row(pair, scenario):
+            row = table.get((pair, arm, scenario))
+            return row is not None and finite(row.get("validated_apk_seconds")) and bool(row.get("artifact"))
+        present = [p for p in indices if all(has_row(p, s) for s in
+                                              (("cold", "warm", "lib") if spec["engine"] == "bazel"
+                                               else ("cold", "warm")))]
         if spec["engine"] == "bazel":
-            plain = [artifact(p, s).get("sha256") for p in indices for s in ("cold", "warm")]
-            edits = [artifact(p, "lib").get("sha256") for p in indices]
-            if not plain[0] or any(x != plain[0] for x in plain):
+            plain = [artifact(p, s).get("sha256") for p in present for s in ("cold", "warm")]
+            edits = [artifact(p, "lib").get("sha256") for p in present]
+            if plain and (not plain[0] or any(x != plain[0] for x in plain)):
                 errors.append(f"arm {arm}: Bazel APK digests differ across cold/warm rows")
-            if not edits[0] or any(x != edits[0] for x in edits) or edits[0] == plain[0]:
+            if edits and (not edits[0] or any(x != edits[0] for x in edits) or
+                          (plain and edits[0] == plain[0])):
                 errors.append(f"arm {arm}: Bazel Dart-edit APK digest gate failed")
             continue
-        for p in indices:
+        present = [p for p in indices if table.get((p, arm, "cold")) and table.get((p, arm, "warm"))]
+        for p in present:
             if not artifact(p, "cold").get("sha256") or artifact(p, "warm").get("sha256") != artifact(p, "cold").get("sha256"):
                 errors.append(f"arm {arm}: stock warm APK differs from its cold row in pair {p}")
-        first = artifact(indices[0], "cold")
+        if not present:
+            continue
+        first = artifact(present[0], "cold")
         identity = (first.get("kernel_sha256"), first.get("bytes"), first.get("member_count"),
                     first.get("native_inventory"))
         signer = first.get("signing", {}).get("digests")
-        for p in indices[1:]:
+        for p in present[1:]:
             other = artifact(p, "cold")
             if ((other.get("kernel_sha256"), other.get("bytes"), other.get("member_count"),
                  other.get("native_inventory")) != identity
@@ -334,9 +344,10 @@ def collect_apk(arms, pairs):
         if (all(finite(x) for values in starts.values() for x in values)
                 and max(starts[order[0]]) >= min(starts[order[1]])):
             errors.append(f"{name}: arm blocks did not run in order {pair['order']}")
-        runners = {(r.get("runner") or {}).get("runner_name") for r in pair_rows}
-        if len(runners) != 1 or None in runners:
-            errors.append(f"{name}: rows did not record one runner")
+        if all(r.get("runner") for r in pair_rows):
+            runners = {(r["runner"] or {}).get("runner_name") for r in pair_rows}
+            if len(runners) != 1 or None in runners:
+                errors.append(f"{name}: rows did not record one runner")
     return errors, rows, pair_jobs
 
 

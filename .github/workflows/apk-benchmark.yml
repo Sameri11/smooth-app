@@ -242,7 +242,7 @@ jobs:
           if-no-files-found: ignore
 
   pair:
-    name: APK pair ${{ matrix.pair }} / ${{ matrix.pair == 1 && 'BA' || 'AB' }}
+    name: APK pair ${{ matrix.pair }} / ${{ (matrix.pair == 1 || matrix.pair == 3) && 'BA' || 'AB' }}
     needs: [resolve-arms, prepare-lock]
     if: >-
       !cancelled() && github.repository == 'Sameri11/smooth-app' && (inputs.suite || 'both') != 'test'
