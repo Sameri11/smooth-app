@@ -165,7 +165,6 @@ In addition to the core role of the community, we also had the support from seve
 </details>
 <br>
 
-
 ## Contributors
 
 <a href="https://github.com/openfoodfacts/smooth-app/graphs/contributors">
