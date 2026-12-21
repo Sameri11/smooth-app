@@ -1,0 +1,46 @@
+{
+  "arms": {
+    "a": {
+      "app_sha": "",
+      "engine": "",
+      "rules_sha": ""
+    },
+    "b": {
+      "app_sha": "",
+      "engine": "",
+      "rules_sha": ""
+    }
+  },
+  "comparisons": [],
+  "cost": {
+    "2_core_proxy_usd": 0.0,
+    "4_core_proxy_usd": 0.0,
+    "jobs": 0,
+    "public_compute_usd": 0,
+    "rounded_job_minutes": 0
+  },
+  "diagnostics": false,
+  "issues": [
+    "no pair definitions available",
+    "smoke run: 0 pair(s), verdicts need 3"
+  ],
+  "mode": "paired",
+  "n_pairs": 0,
+  "pair_jobs": [],
+  "pairs": [],
+  "rows": [],
+  "run_attempt": 1,
+  "run_id": "50743696269",
+  "runner_class": "ubuntu-24.04 standard public runner",
+  "runners": [],
+  "schema_version": 2,
+  "seed_cache_proofs": [],
+  "smoke": true,
+  "valid": false,
+  "verdict_rule": {
+    "median_b_minus_a_threshold_seconds": 10,
+    "pairs": 3,
+    "requires_same_sign": true
+  },
+  "workflow_commit": "ca67f3e6960aa0e95952fd900d36b5216feb71fc"
+}
