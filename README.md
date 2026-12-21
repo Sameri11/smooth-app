@@ -165,6 +165,19 @@ In addition to the core role of the community, we also had the support from seve
 </details>
 <br>
 
+## APK performance benchmark
+
+The `Stock vs Bazel benchmark` workflow compares matched A/B builds on the same runner.
+It runs four pairs in alternating AB, BA, AB, BA order; each pair's difference is Δ = B−A.
+For each scenario, the report shows the mean difference d̂ and its paired 90% t-interval,
+calculated as d̂ ± 2.353 × sample standard deviation / 2. It reports “B faster” or “B slower”
+only when the interval excludes zero and |d̂| is at least 10 seconds; otherwise it reports
+“no clear difference.” The e1/e2 estimates and order effect are descriptive only. A one-pair
+smoke run is not valid benchmark evidence.
+
+At four pairs, the approximate minimum resolvable differences are 43 seconds for cold,
+10 seconds for warm, and 14 seconds for edit.
+
 ## Contributors
 
 <a href="https://github.com/openfoodfacts/smooth-app/graphs/contributors">

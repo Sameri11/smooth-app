@@ -242,16 +242,21 @@ def digest_gates(arms, pairs, table):
 def verdict(differences):
     if len(differences) != VERDICT_PAIRS:
         return None
+    mean = sum(differences) / VERDICT_PAIRS
+    sample_sd = math.sqrt(sum((delta - mean) ** 2 for delta in differences) / (VERDICT_PAIRS - 1))
+    half_width = 2.353 * sample_sd / 2
+    lower, upper = mean - half_width, mean + half_width
     e1 = (differences[0] + differences[1]) / 2
     e2 = (differences[2] + differences[3]) / 2
-    balanced = (e1 + e2) / 2
     order_effect = (sum(differences[1::2]) / 2 - sum(differences[::2]) / 2) / 2
-    if e1 * e2 > 0 and abs(balanced) >= THRESHOLD_SECONDS:
-        label = "B faster" if balanced < 0 else "B slower"
+    excludes_zero = lower > 0 or upper < 0
+    if excludes_zero and abs(mean) >= THRESHOLD_SECONDS:
+        label = "B faster" if mean < 0 else "B slower"
     else:
         label = "no clear difference"
     return {"label": label, "e1_seconds": e1, "e2_seconds": e2,
-            "balanced_b_minus_a_seconds": balanced, "order_effect_seconds": order_effect}
+            "balanced_b_minus_a_seconds": mean, "half_width_seconds": half_width,
+            "interval_seconds": [lower, upper], "order_effect_seconds": order_effect}
 
 
 def arm_stats(values):
@@ -381,8 +386,8 @@ def apk_result():
             "workflow_commit": WORKFLOW_SHA, "arms": arms, "pairs": pairs, "n_pairs": len(pairs),
             "smoke": smoke, "valid": valid, "issues": errors,
             "diagnostics": os.environ.get("APK_DIAGNOSTICS") == "true",
-            "verdict_rule": {"pairs": VERDICT_PAIRS, "balanced_estimates_threshold_seconds": THRESHOLD_SECONDS,
-                             "requires_same_sign": True, "estimates": "e1=(d0+d1)/2;e2=(d2+d3)/2",
+            "verdict_rule": {"pairs": VERDICT_PAIRS, "threshold_seconds": THRESHOLD_SECONDS,
+                             "interval": "paired 90% t interval: mean +/- 2.353*sample_sd/2",
                              "order_effect": "(mean_BA_delta-mean_AB_delta)/2"},
             "runner_class": "ubuntu-24.04 standard public runner", "runners": runners,
             "seed_cache_proofs": seeds, "comparisons": comparisons, "pair_jobs": pair_jobs,
@@ -408,18 +413,22 @@ def v2_summary(result):
     for arm, spec in result["arms"].items():
         lines.append(f"| {arm.upper()} | {spec['engine']} | `{short(spec.get('app_sha'))}` | "
                      f"`{short(spec.get('rules_sha')) if spec['engine'] == 'bazel' else '—'}` |")
-    lines += ["",              "| Scenario | A median [range] | B median [range] | B−A per pair (s) | e1 (s) | e2 (s) | d̂ (s) | ô (s) | Verdict |",
-             "|---|---:|---:|---|---:|---:|---:|---:|---|"]
+    lines += ["",              "| Scenario | A median [range] | B median [range] | B−A per pair (s) | e1 (s) | e2 (s) | d̂ ± half-width (s) | 90% interval (s) | ô (s) | Verdict |",
+             "|---|---:|---:|---|---:|---:|---:|---:|---:|---|"]
     for c in result["comparisons"]:
         stats = c["validated_apk_stats"]
         rows_from = c["rows_from"]
         label = c["scenario"] + ("" if rows_from["a"] == rows_from["b"] else
                                  f" (A rows: {rows_from['a']}, B rows: {rows_from['b']})")
         balanced = c.get("order_balanced_verdict") or {}
+        interval = balanced.get("interval_seconds")
+        interval_text = (f"[{interval[0]:+.1f}, {interval[1]:+.1f}]" if interval else "—")
+        estimate_text = (f"{balanced['balanced_b_minus_a_seconds']:+.1f} ± "
+                         f"{balanced['half_width_seconds']:.1f}" if interval else "—")
         lines.append(f"| {label} | {stats_text(stats.get('a'))} | {stats_text(stats.get('b'))} | "
                      f"{', '.join(f'{d:+.1f}' for d in c['b_minus_a_seconds']) or '—'} | "
                      f"{balanced.get('e1_seconds', '—')} | {balanced.get('e2_seconds', '—')} | "
-                     f"{balanced.get('balanced_b_minus_a_seconds', '—')} | "
+                     f"{estimate_text} | {interval_text} | "
                      f"{balanced.get('order_effect_seconds', '—')} | {c['verdict']} |")
     lines += ["", "Bazel critical-path medians (s): " + "; ".join(
         f"{c['scenario']} A {c['bazel_critical_path_median_seconds'].get('a') or '—'} / "
