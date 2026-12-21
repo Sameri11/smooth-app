@@ -1,0 +1,296 @@
+{
+  "arms": {
+    "a": {
+      "app_sha": "5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed",
+      "engine": "bazel",
+      "rules_sha": "fb511dcc1f906394cbca006179f3363aaf97629a"
+    },
+    "b": {
+      "app_sha": "5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed",
+      "engine": "bazel",
+      "rules_sha": "fb511dcc1f906394cbca006179f3363aaf97629a"
+    }
+  },
+  "comparisons": [
+    {
+      "b_minus_a_seconds": [],
+      "bazel_critical_path_median_seconds": {
+        "a": null,
+        "b": null
+      },
+      "median_b_minus_a_seconds": null,
+      "n_pairs": 0,
+      "orders": [
+        "AB"
+      ],
+      "row_seconds_stats": {
+        "a": null,
+        "b": null
+      },
+      "rows_from": {
+        "a": "cold",
+        "b": "cold"
+      },
+      "scenario": "cold",
+      "validated_apk_seconds": {
+        "a": [
+          null
+        ],
+        "b": [
+          null
+        ]
+      },
+      "validated_apk_stats": {
+        "a": null,
+        "b": null
+      },
+      "verdict": "invalid"
+    },
+    {
+      "b_minus_a_seconds": [],
+      "bazel_critical_path_median_seconds": {
+        "a": null,
+        "b": null
+      },
+      "median_b_minus_a_seconds": null,
+      "n_pairs": 0,
+      "orders": [
+        "AB"
+      ],
+      "row_seconds_stats": {
+        "a": null,
+        "b": null
+      },
+      "rows_from": {
+        "a": "warm",
+        "b": "warm"
+      },
+      "scenario": "warm",
+      "validated_apk_seconds": {
+        "a": [
+          null
+        ],
+        "b": [
+          null
+        ]
+      },
+      "validated_apk_stats": {
+        "a": null,
+        "b": null
+      },
+      "verdict": "invalid"
+    },
+    {
+      "b_minus_a_seconds": [],
+      "bazel_critical_path_median_seconds": {
+        "a": null,
+        "b": null
+      },
+      "median_b_minus_a_seconds": null,
+      "n_pairs": 0,
+      "orders": [
+        "AB"
+      ],
+      "row_seconds_stats": {
+        "a": null,
+        "b": null
+      },
+      "rows_from": {
+        "a": "lib",
+        "b": "lib"
+      },
+      "scenario": "edit",
+      "validated_apk_seconds": {
+        "a": [
+          null
+        ],
+        "b": [
+          null
+        ]
+      },
+      "validated_apk_stats": {
+        "a": null,
+        "b": null
+      },
+      "verdict": "invalid"
+    }
+  ],
+  "cost": {
+    "2_core_proxy_usd": 0.108,
+    "4_core_proxy_usd": 0.216,
+    "jobs": 1,
+    "public_compute_usd": 0,
+    "rounded_job_minutes": 18
+  },
+  "diagnostics": false,
+  "issues": [
+    "APK pair 0 / AB (156587023360): job did not succeed",
+    "APK pair 0 / AB / a / cold: row proof missing",
+    "APK pair 0 / AB / a / warm: row proof missing",
+    "APK pair 0 / AB / a / lib: row proof missing",
+    "APK pair 0 / AB / b / cold: row proof missing",
+    "APK pair 0 / AB / b / warm: row proof missing",
+    "APK pair 0 / AB / b / lib: row proof missing",
+    "APK pair 0 / AB: rows did not record one runner",
+    "arm a: Bazel APK digests differ across cold/warm rows",
+    "arm a: Bazel Dart-edit APK digest gate failed",
+    "arm b: Bazel APK digests differ across cold/warm rows",
+    "arm b: Bazel Dart-edit APK digest gate failed",
+    "smoke run: 1 pair(s), verdicts need 3"
+  ],
+  "mode": "paired",
+  "n_pairs": 1,
+  "pair_jobs": [
+    {
+      "conclusion": "failure",
+      "job_id": 156587023360,
+      "job_ids": [
+        156587023360
+      ],
+      "name": "APK pair 0 / AB",
+      "order": "AB",
+      "pair": 0,
+      "provider_seconds": 1036.0
+    }
+  ],
+  "pairs": [
+    {
+      "first": "a",
+      "order": "AB",
+      "pair": 0,
+      "second": "b"
+    }
+  ],
+  "rows": [
+    {
+      "arm": "a",
+      "evidence_error": "row proof missing",
+      "name": "APK pair 0 / AB / a / cold",
+      "order": "AB",
+      "pair": 0,
+      "row_id": "0-a-cold",
+      "scenario": "cold"
+    },
+    {
+      "arm": "a",
+      "evidence_error": "row proof missing",
+      "name": "APK pair 0 / AB / a / warm",
+      "order": "AB",
+      "pair": 0,
+      "row_id": "0-a-warm",
+      "scenario": "warm"
+    },
+    {
+      "arm": "a",
+      "evidence_error": "row proof missing",
+      "name": "APK pair 0 / AB / a / lib",
+      "order": "AB",
+      "pair": 0,
+      "row_id": "0-a-lib",
+      "scenario": "lib"
+    },
+    {
+      "arm": "b",
+      "evidence_error": "row proof missing",
+      "name": "APK pair 0 / AB / b / cold",
+      "order": "AB",
+      "pair": 0,
+      "row_id": "0-b-cold",
+      "scenario": "cold"
+    },
+    {
+      "arm": "b",
+      "evidence_error": "row proof missing",
+      "name": "APK pair 0 / AB / b / warm",
+      "order": "AB",
+      "pair": 0,
+      "row_id": "0-b-warm",
+      "scenario": "warm"
+    },
+    {
+      "arm": "b",
+      "evidence_error": "row proof missing",
+      "name": "APK pair 0 / AB / b / lib",
+      "order": "AB",
+      "pair": 0,
+      "row_id": "0-b-lib",
+      "scenario": "lib"
+    }
+  ],
+  "run_attempt": 1,
+  "run_id": "50744002615",
+  "runner_class": "ubuntu-24.04 standard public runner",
+  "runners": [
+    {
+      "cpu_model": null,
+      "image_version": null,
+      "memory_bytes": null,
+      "row": "0-a-cold",
+      "runner_name": null,
+      "vcpus": null
+    },
+    {
+      "cpu_model": null,
+      "image_version": null,
+      "memory_bytes": null,
+      "row": "0-a-warm",
+      "runner_name": null,
+      "vcpus": null
+    },
+    {
+      "cpu_model": null,
+      "image_version": null,
+      "memory_bytes": null,
+      "row": "0-a-lib",
+      "runner_name": null,
+      "vcpus": null
+    },
+    {
+      "cpu_model": null,
+      "image_version": null,
+      "memory_bytes": null,
+      "row": "0-b-cold",
+      "runner_name": null,
+      "vcpus": null
+    },
+    {
+      "cpu_model": null,
+      "image_version": null,
+      "memory_bytes": null,
+      "row": "0-b-warm",
+      "runner_name": null,
+      "vcpus": null
+    },
+    {
+      "cpu_model": null,
+      "image_version": null,
+      "memory_bytes": null,
+      "row": "0-b-lib",
+      "runner_name": null,
+      "vcpus": null
+    }
+  ],
+  "schema_version": 2,
+  "seed_cache_proofs": [
+    {
+      "arm": "a",
+      "combined_bytes": null,
+      "engine": null,
+      "pair": 0
+    },
+    {
+      "arm": "b",
+      "combined_bytes": null,
+      "engine": null,
+      "pair": 0
+    }
+  ],
+  "smoke": true,
+  "valid": false,
+  "verdict_rule": {
+    "median_b_minus_a_threshold_seconds": 10,
+    "pairs": 3,
+    "requires_same_sign": true
+  },
+  "workflow_commit": "ca67f3e6960aa0e95952fd900d36b5216feb71fc"
+}
