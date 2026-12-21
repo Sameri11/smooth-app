@@ -427,7 +427,7 @@ jobs:
 
   host-stock:
     name: Test timing / stock / clean / ${{ matrix.repeat }}
-    needs: [resolve-rules, host-dependency-seed]
+    needs: [resolve-arms, host-dependency-seed]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -448,7 +448,7 @@ jobs:
   host-bazel-seed:
     name: Test seed / bazel / cold / ${{ matrix.repeat }}
     if: github.repository == 'Sameri11/smooth-app' && (inputs.suite || 'both') != 'apk'
-    needs: resolve-rules
+    needs: resolve-arms
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -472,7 +472,7 @@ jobs:
 
   host-bazel:
     name: Test timing / bazel / ${{ matrix.scenario }} / ${{ matrix.repeat }}
-    needs: [resolve-rules, host-bazel-seed]
+    needs: [resolve-arms, host-bazel-seed]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
