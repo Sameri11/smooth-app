@@ -406,6 +406,7 @@ def runner_metadata():
     usage = shutil.disk_usage(ROOT)
     return {"os": platform.platform(), "system": platform.system(), "machine": platform.machine(),
             "cpu_count": os.cpu_count(), "cpu_model": cpu_model, "memory_bytes": memory,
+            "runner_name": os.environ.get("APK_RUNNER_NAME"),
             "run_image_os": os.environ.get("ImageOS"), "run_image_version": os.environ.get("ImageVersion"),
             "disk_total_bytes": usage.total, "disk_free_bytes_at_prepare": usage.free}
 
