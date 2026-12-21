@@ -1309,10 +1309,12 @@ def cmd_verify(_args):
     if expected_pack_status == "ok" and packed:
         expected_key = cold_key
         if packed[-1].get("key") != expected_key:
-            issues.append("cache publication key mismatch")
-        published = clock.get("published_cache")
-        if not published or published.get("key") != expected_key:
-            issues.append("published cache record missing or incorrect")
+            issues.append("local seed key mismatch")
+        import timing_cache
+        combined_bytes = packed[-1].get("combined_bytes")
+        if (not isinstance(combined_bytes, int) or isinstance(combined_bytes, bool)
+                or combined_bytes > timing_cache.CAPS[f"{ident['engine']}-cold"]):
+            issues.append("local seed is missing or exceeds its engine cap")
     if issues:
         print(json.dumps({"status": "failed", "issues": issues}))
         return 1
