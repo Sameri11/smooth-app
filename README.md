@@ -165,39 +165,6 @@ In addition to the core role of the community, we also had the support from seve
 </details>
 <br>
 
-## APK performance benchmark
-
-The `Stock vs Bazel benchmark` workflow compares matched A/B builds on the same runner.
-Each pair builds both arms back-to-back; four pairs run in AB, BA, AB, BA order. For each
-scenario, Δ = B−A per pair and the report shows d̂, the mean of the four deltas, with its
-paired 90% t-interval: d̂ ± 2.353 × sample standard deviation / 2. It reports “B faster” or
-“B slower” only when the interval excludes zero and |d̂| is at least 10 seconds; otherwise
-it reports “no clear difference.” The e1/e2 estimates and order effect are descriptive.
-A one-pair smoke run is not valid benchmark evidence. At four pairs, approximate minimum
-resolvable differences are 43 seconds for cold, 10 seconds for warm, and 14 seconds for edit.
-
-Dispatch inputs select the suite (`apk`, `test` or `both`), each arm's engine (`stock` or
-`bazel`), app ref and rules ref, pair count (1 smoke or 4 verdict), and optional diagnostics.
-The default comparison is stock vs Bazel at the same app ref, with the rules revision specified
-for arm B. Each arm reports its APK median and range. Every row records CPU model, vCPU count,
-RAM, runner image and runner name. `diagnostics=true` enables credential-scanned Bazel traces
-and compact execution logs.
-
-### Current baseline: stock vs Bazel
-
-[Four-pair run 50796232943](https://github.com/Sameri11/smooth-app/actions/runs/50796232943);
-A and B use app `5ede33f2` and rules `fb511dcc1f906394cbca006179f3363aaf97629a`.
-These paired-build measurements supersede the independent-job baseline, which is historical
-because it used a different method. APK seconds:
-
-| Scenario | Stock median [range] | Bazel median [range] | d̂ ± half-width (90% CI) | Verdict |
-|---|---:|---:|---:|---|
-| Cold | 558.5 [461.4, 609.4] | 1084.0 [812.2, 1179.1] | +492.9 ± 124.7 | B slower |
-| Warm | 325.5 [222.9, 355.4] | 253.9 [179.5, 326.4] | −53.9 ± 59.3 | No clear difference |
-| Edit | 325.5 [222.9, 355.4] | 253.6 [189.7, 263.6] | −67.2 ± 31.5 | B faster |
-
-The rows ran with 4 vCPUs, image `20261129.29.1`, and CPU models AMD EPYC 7763 / 9V74
-and Intel Xeon 6975P-C. Runner identities and per-row environment details are in the report.
 
 ## Contributors
 
