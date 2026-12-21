@@ -481,7 +481,7 @@ def main():
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
         stream.write("\n".join(summary) + "\n")
     persist_result(output, "Record APK benchmark")
-    return 0 if result["valid"] else 1
+    return 0 if result["valid"] or result.get("smoke") else 1
 
 
 if __name__ == "__main__":

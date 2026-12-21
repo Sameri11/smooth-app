@@ -52,6 +52,7 @@ runs:
         ROW_APP_SHA: ${{ inputs.app_sha }}
         ROW_RULES_SHA: ${{ inputs.rules_sha }}
         ROW_DIAGNOSTICS: ${{ inputs.diagnostics }}
+        RUNNER_NAME: ${{ runner.name }}
       run: |
         set -euo pipefail
         mkdir -p "$RUNNER_TEMP/apk-timing/home"
@@ -72,6 +73,7 @@ runs:
           echo "APP_SHA=$ROW_APP_SHA"
           echo "RULES_SHA=$ROW_RULES_SHA"
           echo "APK_DIAGNOSTICS=$ROW_DIAGNOSTICS"
+          echo "RUNNER_NAME=$RUNNER_NAME"
           echo "APK_BAZEL_JOBS=128"
           echo "APK_APP_ROOT=$GITHUB_WORKSPACE/app"
           echo "JAVA_HOME=$JAVA_HOME_17_X64"
