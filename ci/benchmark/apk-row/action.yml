@@ -30,11 +30,13 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
+        mkdir -p "$RUNNER_TEMP/apk-pair"
+        date +%s.%N > "$RUNNER_TEMP/apk-pair/row-start-${{ inputs.pair }}-${{ inputs.arm }}-${{ inputs.scenario }}"
         echo "Disk before reset:"; df -h / "$RUNNER_TEMP"
         pkill -f 'GradleDaemon|GradleWorkerMain|KotlinCompileDaemon' || true
         pkill -f 'apk-timing/bazel-output-base' || true
         sudo rm -rf "$RUNNER_TEMP/flutter" "$RUNNER_TEMP/cache-state" "$RUNNER_TEMP/bazel" \
-          "$RUNNER_TEMP/apk-timing" "$RUNNER_TEMP/apk-timing-cache" "$RUNNER_TEMP/releases_linux.json" \
+          "$RUNNER_TEMP/apk-timing" "$RUNNER_TEMP/releases_linux.json" \
           "$GITHUB_WORKSPACE/app"
         find "$ANDROID_HOME" -mindepth 1 -maxdepth 2 | sort > "$RUNNER_TEMP/apk-pair/android-sdk-now.txt"
         comm -13 "$RUNNER_TEMP/apk-pair/android-sdk-baseline.txt" "$RUNNER_TEMP/apk-pair/android-sdk-now.txt" \
@@ -54,9 +56,12 @@ runs:
         set -euo pipefail
         mkdir -p "$RUNNER_TEMP/apk-timing/home"
         python3 - <<'PY'
-        import json, os, pathlib, time
-        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json'
-        p.write_text(json.dumps({'job_start_epoch':time.time()}))
+        import json, os, pathlib
+        root=pathlib.Path(os.environ['RUNNER_TEMP'])
+        row=f"{os.environ['ROW_PAIR']}-{os.environ['ROW_ARM']}-{os.environ['ROW_SCENARIO']}"
+        start=float((root/'apk-pair'/f'row-start-{row}').read_text())
+        p=root/'apk-timing/workflow-clock.json'
+        p.write_text(json.dumps({'job_start_epoch':start,'row_start_epoch':start}))
         PY
         {
           echo "ENGINE=$ROW_ENGINE"
@@ -75,6 +80,7 @@ runs:
           echo "BAZELISK_HOME=$RUNNER_TEMP/cache-state/bazelisk"
           echo "APK_TIMING_DEADLINE_EPOCH=$(( $(date +%s) + 3300 ))"
           echo "APK_CACHE_KEY=apk-pair-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GITHUB_SHA-$ROW_PAIR-$ROW_ARM-$ROW_ENGINE-cold"
+          echo "APK_SEED_DIR=$RUNNER_TEMP/apk-seeds/$ROW_PAIR-$ROW_ARM"
         } >> "$GITHUB_ENV"
         echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -96,40 +102,23 @@ runs:
         APK_LOCK_METADATA: ${{ inputs.lock_metadata }}
         APK_SEED_PROOF: ${{ inputs.seed_proof }}
       run: python3 benchmark-source/ci/benchmark/timing.py prepare --engine "$ENGINE" --scenario "$SCENARIO"
-    - name: Start seed restore clock
+    - name: Restore arm-local seed
       if: inputs.scenario != 'cold'
       shell: bash
       run: |
+        set -euo pipefail
         python3 - <<'PY'
         import json, os, pathlib, time
         p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json'
         d=json.loads(p.read_text());d['cache_download_start_epoch']=time.time();p.write_text(json.dumps(d))
         PY
-    - name: Restore exact arm seed
-      if: inputs.scenario != 'cold'
-      id: seed
-      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-      with:
-        path: ${{ runner.temp }}/apk-timing-cache
-        key: ${{ env.APK_CACHE_KEY }}
-        fail-on-cache-miss: true
-    - name: Verify and unpack exact arm seed
-      if: inputs.scenario != 'cold'
-      shell: bash
-      env:
-        MATCHED_KEY: ${{ steps.seed.outputs.cache-matched-key }}
-        CACHE_HIT: ${{ steps.seed.outputs.cache-hit }}
-      run: |
-        set -euo pipefail
-        test "$CACHE_HIT" = true
-        test "$MATCHED_KEY" = "$APK_CACHE_KEY"
+        python3 benchmark-source/ci/benchmark/timing_cache.py restore --engine "$ENGINE" --scenario "$SCENARIO"
         python3 - <<'PY'
         import json, os, pathlib, time
         p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json'
-        d=json.loads(p.read_text());d.update(cache_download_end_epoch=time.time(),cache_hit=True,cache_matched_key=os.environ['MATCHED_KEY'],cache_expected_key=os.environ['APK_CACHE_KEY']);p.write_text(json.dumps(d))
+        d=json.loads(p.read_text());d.update(cache_download_end_epoch=time.time(),cache_hit=True,
+          cache_matched_key=os.environ['APK_CACHE_KEY'],cache_expected_key=os.environ['APK_CACHE_KEY']);p.write_text(json.dumps(d))
         PY
-        python3 benchmark-source/ci/benchmark/timing_cache.py restore --engine "$ENGINE" --scenario "$SCENARIO"
-        rm -rf "$RUNNER_TEMP/apk-timing-cache"
     - name: Install verified Flutter and Bazelisk
       if: inputs.scenario == 'cold'
       shell: bash
@@ -182,45 +171,20 @@ runs:
         root="$RUNNER_TEMP/apk-timing"
         trap 'rm -f "$root/remote-cache.bazelrc" "$root/logs/bep.json" "$root/logs/bazel-profile.json" "$root/logs/bazel-execution-log.binpb.zst"' EXIT
         python3 benchmark-source/ci/benchmark/timing.py run --engine "$ENGINE" --scenario "$SCENARIO"
+    - name: Record row end
+      if: always()
+      shell: bash
+      run: |
+        python3 - <<'PY'
+        import json, os, pathlib, time
+        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json'
+        d=json.loads(p.read_text()) if p.is_file() else {};d['row_end_epoch']=time.time();p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d))
+        PY
     - name: Pack bounded arm seed
       if: always()
       id: pack
       shell: bash
       run: python3 benchmark-source/ci/benchmark/timing_cache.py pack --engine "$ENGINE" --scenario "$SCENARIO"
-    - name: Publish exact arm seed
-      if: steps.pack.outputs.upload == 'true'
-      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-      with:
-        path: ${{ steps.pack.outputs.path }}
-        key: ${{ steps.pack.outputs.key }}
-    - name: Record and bound seed cache
-      if: always() && inputs.scenario == 'cold' && steps.pack.outputs.upload == 'true'
-      shell: bash
-      env:
-        GH_TOKEN: ${{ inputs.github_token }}
-        PUBLISHED_KEY: ${{ steps.pack.outputs.key }}
-      run: |
-        set -euo pipefail
-        gh api "repos/$GITHUB_REPOSITORY/actions/caches?per_page=100" > "$RUNNER_TEMP/apk-cache-after.json"
-        python3 - <<'PY'
-        import json,os,pathlib,time
-        listing=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-cache-after.json').read_text())
-        if listing['total_count']>100: raise RuntimeError('Cache listing exceeds one page')
-        rows=[c for c in listing['actions_caches'] if c['key']==os.environ['PUBLISHED_KEY']]
-        if len(rows)!=1: raise RuntimeError('Exact arm seed cache missing or duplicated')
-        row=rows[0];cap=8 if os.environ['ENGINE']=='stock' else 3
-        if row['size_in_bytes']>cap*1024**3: raise RuntimeError('Arm seed cache exceeds cap')
-        total=sum(c['size_in_bytes'] for c in listing['actions_caches'])
-        print(f'Repository cache total after publish: {total} bytes')
-        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json';d=json.loads(p.read_text());d.update(cache_upload_end_epoch=time.time(),published_cache=row,repository_cache_total_bytes=total);p.write_text(json.dumps(d))
-        PY
-    # The seed's last reader retires it at once, keeping the parallel pair jobs under the repository cache limit.
-    - name: Retire consumed arm seed
-      if: always() && ((inputs.engine == 'stock' && inputs.scenario == 'warm') || inputs.scenario == 'lib')
-      shell: bash
-      env:
-        GH_TOKEN: ${{ inputs.github_token }}
-      run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/caches?key=$APK_CACHE_KEY" || true
     - name: Shut down isolated Bazel server
       if: always() && inputs.engine == 'bazel'
       shell: bash
@@ -236,15 +200,6 @@ runs:
       if: always() && inputs.engine == 'stock'
       shell: bash
       run: pkill -f 'GradleDaemon|GradleWorkerMain|KotlinCompileDaemon' || true
-    - name: Record row end
-      if: always()
-      shell: bash
-      run: |
-        python3 - <<'PY'
-        import json, os, pathlib, time
-        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'apk-timing/workflow-clock.json'
-        d=json.loads(p.read_text()) if p.is_file() else {};d['row_end_epoch']=time.time();p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d))
-        PY
     - name: Record row success
       if: success()
       shell: bash

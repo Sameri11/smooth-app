@@ -4,7 +4,9 @@ import argparse, hashlib, io, json, os, shutil, stat, subprocess, sys, tarfile, 
 from pathlib import Path, PurePosixPath
 
 RUNNER = Path(os.environ.get("RUNNER_TEMP", "."))
-ROOT, TRANSPORT = RUNNER / "apk-timing", RUNNER / "apk-timing-cache"
+ROOT = RUNNER / "apk-timing"
+TRANSPORT = Path(os.environ.get("APK_SEED_DIR", RUNNER / "apk-seeds" / (
+    os.environ.get("APK_PAIR", "") + "-" + os.environ.get("APK_ARM", ""))))
 WORKTREE = Path(os.environ.get("APK_APP_ROOT", Path(__file__).resolve().parents[2]))
 GIB, HEADROOM = 1 << 30, 64 << 20
 CAPS = {"stock-cold": 8 * GIB, "bazel-cold": 3 * GIB}

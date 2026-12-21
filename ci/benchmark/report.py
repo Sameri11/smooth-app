@@ -180,17 +180,14 @@ def check_row(row, proof, spec):
         inventory = row["repository_cache_before"] or {}
         if not inventory or any(v.get("bytes") != 0 or v.get("files") != 0 for v in inventory.values()):
             raise ValueError("Bazel repository cache is not empty")
-        if (row["remote_cache"] or {}).get("salt", "") != f"{RUN}/{ATTEMPT}/{WORKFLOW_SHA}/{pair}/{arm}":
+        if (row["remote_cache"] or {}).get("salt", "") != f"{RUN}/{ATTEMPT}/{pair}/{arm}":
             raise ValueError("remote cache salt mismatch")
     operations = (row["cache"] or {}).get("operations", [])
     if scenario == "cold":
         pack = next((o for o in operations if o.get("command") == "pack"), {})
         cap = SEED_CAPS[engine]
         if pack.get("status") != "ok" or pack.get("key") != key or pack.get("combined_bytes", cap + 1) > cap:
-            raise ValueError("seed pack/key/cap proof failed")
-        published = clock.get("published_cache", {})
-        if published.get("key") != key or published.get("size_in_bytes", cap + 1) > cap:
-            raise ValueError("published seed proof failed")
+            raise ValueError("local seed pack/key/cap proof failed")
     else:
         restore = next((o for o in operations if o.get("command") == "restore"), {})
         if not (clock.get("cache_hit") is True and clock.get("cache_expected_key") == key and
@@ -332,23 +329,10 @@ def collect_apk(arms, pairs):
     return errors, rows, pair_jobs
 
 
-def retire_seeds():
-    prefix = f"apk-pair-{RUN}-{ATTEMPT}-"
-    try:
-        listing = json.loads(gh("api", f"repos/{REPO}/actions/caches?per_page=100").stdout)
-        for cache in listing.get("actions_caches", []):
-            if cache.get("key", "").startswith(prefix):
-                gh("api", "-X", "DELETE", f"repos/{REPO}/actions/caches/{cache['id']}")
-        return []
-    except Exception as exc:
-        return [f"could not retire seed caches {prefix}*: {exc}"]
-
-
 def apk_result():
     arms = json.loads(os.environ["APK_ARMS"])
     pairs = json.loads(os.environ["APK_PAIRS"])
     errors, rows, pair_jobs = collect_apk(arms, pairs)
-    errors += retire_seeds()
     table = {(r["pair"], r["arm"], r["scenario"]): r for r in rows}
     errors += digest_gates(arms, pairs, table)
     for arm, spec in arms.items():

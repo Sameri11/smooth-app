@@ -552,7 +552,7 @@ def run_remote_config(state):
         raise RuntimeError("remote cache host must contain no scheme/path")
     # Readers share only their own arm's cold uploads from the same pair job.
     salt = "/".join(str(state["identity"][key])
-                    for key in ("run_id", "attempt", "head", "pair", "arm"))
+                    for key in ("run_id", "attempt", "pair", "arm"))
     rc = ROOT / "remote-cache.bazelrc"
     rc_text = "".join("build " + shlex.quote(x) + "\n" for x in (
         "--remote_cache=grpcs://" + host, "--remote_instance_name=" + project,
@@ -1077,7 +1077,7 @@ def cmd_run(args):
                 state["required_result_duration_seconds"] = round(
                     state["required_result_epoch"] - required_start, 6)
         save(state)
-    if mode and state["status"] == "passed":
+    if args.scenario == "cold" and state["status"] == "passed":
         with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
             output.write(f"apk_proof={proof_identity(ident)}/{args.scenario}/{state['artifact']['sha256']}\n")
     print(json.dumps({"status": state["status"], "failure": state.get("failure"),
