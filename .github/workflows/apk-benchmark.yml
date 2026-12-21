@@ -82,10 +82,31 @@ jobs:
       pairs_json: ${{ steps.resolve.outputs.pairs_json }}
       lock_arms: ${{ steps.resolve.outputs.lock_arms }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.a_app_ref || '5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed' }}
+          path: resolve-app-a
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.b_app_ref || '5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed' }}
+          path: resolve-app-b
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Sameri11/rules_flutter
+          ref: ${{ inputs.a_rules_ref || 'main' }}
+          path: resolve-rules-a
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Sameri11/rules_flutter
+          ref: ${{ inputs.b_rules_ref || 'main' }}
+          path: resolve-rules-b
+          persist-credentials: false
       - id: resolve
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
           A_ENGINE: ${{ inputs.a_engine || 'stock' }}
           A_APP_REF: ${{ inputs.a_app_ref || '5ede33f204e9788c3aebe1bc77f39cfe1c3ee6ed' }}
           A_RULES_REF: ${{ inputs.a_rules_ref || 'main' }}
@@ -97,10 +118,9 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import os, subprocess
-          def sha(repo, ref):
-              return subprocess.run(["gh", "api", "--method", "GET", f"repos/{repo}/commits",
-                                     "-f", f"sha={ref}", "-f", "per_page=1", "--jq", ".[0].sha"],
-                                    check=True, text=True, stdout=subprocess.PIPE).stdout.strip()
+          def revision(path):
+              return subprocess.run(["git", "-C", path, "rev-parse", "HEAD"], check=True,
+                                    text=True, stdout=subprocess.PIPE).stdout.strip()
           values = {}
           for arm in ("a", "b"):
               prefix = arm.upper()
@@ -108,9 +128,8 @@ jobs:
               if engine not in ("stock", "bazel"):
                   raise SystemExit(f"unknown engine for arm {arm}: {engine}")
               values[prefix + "_ENGINE"] = engine
-              values[prefix + "_APP_SHA"] = sha(os.environ["GITHUB_REPOSITORY"], os.environ[prefix + "_APP_REF"])
-              rules_ref = os.environ[prefix + "_RULES_REF"]
-              rules_sha = sha("Sameri11/rules_flutter", rules_ref)
+              values[prefix + "_APP_SHA"] = revision("resolve-app-" + arm)
+              rules_sha = revision("resolve-rules-" + arm)
               values[prefix + "_RULES_SHA"] = rules_sha if engine == "bazel" else ""
               if arm == "b":
                   values["HOST_RULES_SHA"] = rules_sha
@@ -504,6 +523,6 @@ jobs:
           RULES_SHA: ${{ needs.resolve-arms.outputs.host_rules_sha }}
           BENCHMARK_SUITE: ${{ inputs.suite || 'both' }}
           APK_ARMS: '{"a":{"engine":"${{ needs.resolve-arms.outputs.a_engine }}","app_sha":"${{ needs.resolve-arms.outputs.a_app_sha }}","rules_sha":"${{ needs.resolve-arms.outputs.a_rules_sha }}"},"b":{"engine":"${{ needs.resolve-arms.outputs.b_engine }}","app_sha":"${{ needs.resolve-arms.outputs.b_app_sha }}","rules_sha":"${{ needs.resolve-arms.outputs.b_rules_sha }}"}}'
-          APK_PAIRS: ${{ needs.resolve-arms.outputs.pairs_json }}
+          APK_PAIRS: ${{ needs.resolve-arms.outputs.pairs_json || '[]' }}
           APK_DIAGNOSTICS: ${{ inputs.diagnostics && 'true' || 'false' }}
         run: python3 ci/benchmark/report.py

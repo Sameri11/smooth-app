@@ -200,6 +200,8 @@ def check_row(row, proof, spec):
 
 def digest_gates(arms, pairs, table):
     errors = []
+    if not pairs:
+        return ["no pair definitions available"]
     for arm, spec in arms.items():
         artifact = lambda pair, scenario: (table.get((pair, arm, scenario), {}).get("artifact") or {})
         indices = [p["pair"] for p in pairs]
@@ -340,7 +342,7 @@ def apk_result():
                  if r["arm"] == arm and r.get("lock_diff")}
         if spec["engine"] == "bazel" and len(locks) > 1:
             errors.append(f"arm {arm}: lock refresh proof differs across rows")
-    comparisons = comparisons_for(arms, pairs, table, not errors)
+    comparisons = comparisons_for(arms, pairs, table, not errors) if pairs else []
     smoke = len(pairs) < VERDICT_PAIRS
     if smoke:
         errors.append(f"smoke run: {len(pairs)} pair(s), verdicts need {VERDICT_PAIRS}")
