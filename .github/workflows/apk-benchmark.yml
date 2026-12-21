@@ -293,6 +293,7 @@ jobs:
         with:
           pair: ${{ matrix.pair }}
           arm: ${{ steps.order.outputs.first }}
+          scenario: cold
           engine: ${{ steps.order.outputs.first == 'a' && needs.resolve-arms.outputs.a_engine || needs.resolve-arms.outputs.b_engine }}
           app_sha: ${{ steps.order.outputs.first == 'a' && needs.resolve-arms.outputs.a_app_sha || needs.resolve-arms.outputs.b_app_sha }}
           rules_sha: ${{ steps.order.outputs.first == 'a' && needs.resolve-arms.outputs.a_rules_sha || needs.resolve-arms.outputs.b_rules_sha }}
