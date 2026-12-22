@@ -312,13 +312,13 @@
     "@@rules_android+//rules/android_sdk_repository:rule.bzl%android_sdk_repository_extension": {
       "general": {
         "bzlTransitiveDigest": "qHbR00gVzVzkxX+PRtv4UGcUFMtBz7TK9CNYUWH8nIE=",
-        "usagesDigest": "rtFLTU6e69D4x6ZE6/T2lr3UapNqkh/tEjtcJb9gyD0=",
+        "usagesDigest": "7pzAtnIToZNk2TJi44BFGoNc1eFuNgfSVBkQ7fyfk1Q=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "androidsdk": {
             "repoRuleId": "@@rules_android+//rules/android_sdk_repository:rule.bzl%_android_sdk_repository",
             "attributes": {
-              "api_level": 36,
+              "api_level": 0,
               "build_tools_version": "36.0.0",
               "path": ""
             }
@@ -358,7 +358,7 @@
     },
     "@@sameri11_rules_flutter_android+//flutter:extensions.bzl%android_ndk": {
       "general": {
-        "bzlTransitiveDigest": "NS16aBoAM0iS/Shs6RMFCdcqpACVoFEsiT3VA385x2U=",
+        "bzlTransitiveDigest": "cHbpCLg1OLFUQzWTzI1o2UJJaUCJdUKRT/d7TjksEJw=",
         "usagesDigest": "wmOlIrae4dydjrRI7efGDgsFUbhjNkndzinNAFk4Cuo=",
         "recordedInputs": [
           "REPO_MAPPING:sameri11_rules_flutter_android+,platforms platforms",
@@ -379,8 +379,8 @@
     },
     "@@sameri11_rules_flutter_android+//flutter:extensions.bzl%flutter_plugins_ext": {
       "general": {
-        "bzlTransitiveDigest": "NS16aBoAM0iS/Shs6RMFCdcqpACVoFEsiT3VA385x2U=",
-        "usagesDigest": "/Wd2CIOrgSnCKDEsNDJuhyC9FFgMlH/5pr+Q2XLn1wI=",
+        "bzlTransitiveDigest": "cHbpCLg1OLFUQzWTzI1o2UJJaUCJdUKRT/d7TjksEJw=",
+        "usagesDigest": "tzOLR0r8sEQ7uP3Og66M1BxX36/yMJAw3N9xDJdxOFM=",
         "recordedInputs": [
           "REPO_MAPPING:,flutter_maven rules_jvm_external++maven+flutter_maven",
           "REPO_MAPPING:,pub_smooth_app sameri11_rules_flutter_core++pub+pub_smooth_app",
@@ -395,6 +395,7 @@
             "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:plugins.bzl%flutter_plugins",
             "attributes": {
               "abis": [
+                "arm64-v8a",
                 "x86_64"
               ],
               "embedding_debug": "@@sameri11_rules_flutter_android+//flutter:embedding_jar_debug",
@@ -407,15 +408,15 @@
                 "androidx.lifecycle:lifecycle-runtime-android:2.8.7",
                 "androidx.lifecycle:lifecycle-viewmodel-android:2.8.7",
                 "androidx.navigationevent:navigationevent-android:1.0.2",
-                "androidx.datastore:datastore-android:1.1.7",
-                "androidx.datastore:datastore-core-android:1.1.7",
+                "androidx.datastore:datastore-android:1.2.1",
+                "androidx.datastore:datastore-core-android:1.2.1",
                 "androidx.emoji2:emoji2:1.3.0",
                 "androidx.lifecycle:lifecycle-viewmodel:2.8.7",
                 "androidx.savedstate:savedstate:1.2.1",
                 "androidx.activity:activity-ktx:1.12.4",
                 "androidx.collection:collection-ktx:1.4.2",
                 "androidx.core:core-ktx:1.18.0",
-                "androidx.datastore:datastore-preferences-core-android:1.1.7",
+                "androidx.datastore:datastore-preferences-core-android:1.2.1",
                 "androidx.emoji2:emoji2-views-helper:1.3.0",
                 "androidx.fragment:fragment-ktx:1.7.1",
                 "androidx.lifecycle:lifecycle-common:2.8.7",
@@ -435,7 +436,7 @@
                 "androidx.tracing:tracing-android:1.3.0",
                 "androidx.tracing:tracing-ktx:1.3.0",
                 "commons-io:commons-io:2.20.0",
-                "io.sentry:sentry-spotlight:8.49.0",
+                "io.sentry:sentry-spotlight:8.66.0",
                 "org.jetbrains.kotlin:kotlin-stdlib:2.2.20",
                 "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0",
                 "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
@@ -446,16 +447,19 @@
               "maven_repo": "'@@rules_jvm_external++maven+flutter_maven'",
               "overrides": {
                 "flutter_secure_storage": "[\"androidx.collection:collection-jvm:1.4.2\"]",
-                "shared_preferences_android": "[\"androidx.datastore:datastore-preferences-android:1.1.7\"]",
+                "shared_preferences_android": "[\"androidx.datastore:datastore-preferences-android:1.2.1\"]",
                 "integration_test": "[\"androidx.test:runner:1.2.0\",\"androidx.test:rules:1.2.0\",\"androidx.test:monitor:1.2.0\",\"androidx.test.espresso:espresso-core:3.2.0\",\"androidx.test.espresso:espresso-idling-resource:3.2.0\",\"net.sf.kxml:kxml2:2.3.0\"]"
               },
               "consumer_rules": {},
+              "compile_sdks": {},
               "build_config_fields": {},
               "recipes": {
                 "jni": "{\"bzl\":\"@@//bazel/flutter:jni.bzl\",\"macro\":\"jni_recipe\",\"root\":true}",
+                "flutter_zxing": "{\"bzl\":\"@@//bazel/flutter:flutter_zxing.bzl\",\"macro\":\"flutter_zxing_recipe\",\"root\":true}",
                 "flutter_custom_tabs_android": "{\"bzl\":\"@@//bazel/flutter:custom_tabs.bzl\",\"macro\":\"flutter_custom_tabs_android_recipe\",\"root\":true}",
                 "rive_native": "{\"bzl\":\"@@//bazel/flutter:rive_native.bzl\",\"macro\":\"rive_native_recipe\",\"root\":true}",
                 "sqlite3": "{\"bzl\":\"@@//bazel/flutter:sqlite3.bzl\",\"macro\":\"sqlite3_recipe\",\"root\":true}",
+                "objective_c": "{\"bzl\":\"@@//bazel/flutter:objective_c.bzl\",\"macro\":\"objective_c_recipe\",\"root\":true}",
                 "mobile_scanner": "{\"bzl\":\"@@//bazel/flutter:smooth_app_fixes.bzl\",\"macro\":\"mobile_scanner_recipe\",\"root\":true}",
                 "sqflite_android": "{\"bzl\":\"@@//bazel/flutter:smooth_app_fixes.bzl\",\"macro\":\"sqflite_android_recipe\",\"root\":true}",
                 "shared_preferences_android": "{\"bzl\":\"@@//bazel/flutter:smooth_app_fixes.bzl\",\"macro\":\"shared_preferences_android_recipe\",\"root\":true}"
@@ -468,76 +472,20 @@
         }
       }
     },
-    "@@sameri11_rules_flutter_android+//flutter/private:embedding_repo.bzl%flutter_android_embedding": {
-      "general": {
-        "bzlTransitiveDigest": "1rUycB7XyOhDdVVL+3WGQn0chQV5pDYB+oR++p5zzKA=",
-        "usagesDigest": "VDubd1CC/3EsTr4xz8tz3uu65g6E5r8qQxmJ5I7keKE=",
-        "recordedInputs": [
-          "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_sdk sameri11_rules_flutter_core++flutter+flutter_sdk",
-          "REPO_MAPPING:sameri11_rules_flutter_android+,platforms platforms",
-          "REPO_MAPPING:sameri11_rules_flutter_android+,rules_flutter_core sameri11_rules_flutter_core+"
-        ],
-        "generatedRepoSpecs": {
-          "flutter_embedding_release": {
-            "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:embedding_repo.bzl%flutter_embedding_jar",
-            "attributes": {
-              "mode": "release"
-            }
-          },
-          "flutter_embedding_debug": {
-            "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:embedding_repo.bzl%flutter_embedding_jar",
-            "attributes": {
-              "mode": "debug"
-            }
-          },
-          "flutter_engine_arm64_v8a_release": {
-            "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:embedding_repo.bzl%flutter_android_engine_jar",
-            "attributes": {
-              "artifact": "arm64_v8a_release"
-            }
-          },
-          "flutter_engine_arm64_v8a_debug": {
-            "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:embedding_repo.bzl%flutter_android_engine_jar",
-            "attributes": {
-              "artifact": "arm64_v8a_debug"
-            }
-          },
-          "flutter_engine_x86_64_release": {
-            "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:embedding_repo.bzl%flutter_android_engine_jar",
-            "attributes": {
-              "artifact": "x86_64_release"
-            }
-          },
-          "flutter_engine_x86_64_debug": {
-            "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:embedding_repo.bzl%flutter_android_engine_jar",
-            "attributes": {
-              "artifact": "x86_64_debug"
-            }
-          },
-          "flutter_engine_armeabi_v7a_release": {
-            "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:embedding_repo.bzl%flutter_android_engine_jar",
-            "attributes": {
-              "artifact": "armeabi_v7a_release"
-            }
-          },
-          "flutter_engine_armeabi_v7a_debug": {
-            "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:embedding_repo.bzl%flutter_android_engine_jar",
-            "attributes": {
-              "artifact": "armeabi_v7a_debug"
-            }
-          }
-        }
-      }
-    },
     "@@sameri11_rules_flutter_android+//flutter/private:target_toolchain_repo.bzl%flutter_android_toolchains": {
       "general": {
-        "bzlTransitiveDigest": "qLNqwJd+HIxwhKWP/Y5+OzPbh0rMlz/HFaIdkadHxuM=",
+        "bzlTransitiveDigest": "j1s7WPJmeaovpVcclr/rjup7nzSUzIaOvRvuHybNeVk=",
         "usagesDigest": "2WhXsIhHLINViYFxmWfqIy1rlYxnWFK11LB9vSRc2M0=",
         "recordedInputs": [
-          "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_sdk sameri11_rules_flutter_core++flutter+flutter_sdk",
           "REPO_MAPPING:sameri11_rules_flutter_android+,platforms platforms",
+          "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_android_android_gen_android_arm64_release_macos_arm64 sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_arm64_release_macos_arm64",
+          "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_android_android_gen_android_arm64_release_linux_x64 sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_arm64_release_linux_x64",
           "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_gen_snapshot_arm64_v8a sameri11_rules_flutter_android++flutter_android_toolchains+flutter_gen_snapshot_arm64_v8a",
+          "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_android_android_gen_android_x64_release_macos_arm64 sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_x64_release_macos_arm64",
+          "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_android_android_gen_android_x64_release_linux_x64 sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_x64_release_linux_x64",
           "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_gen_snapshot_x86_64 sameri11_rules_flutter_android++flutter_android_toolchains+flutter_gen_snapshot_x86_64",
+          "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_android_android_gen_android_arm_release_macos_arm64 sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_arm_release_macos_arm64",
+          "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_android_android_gen_android_arm_release_linux_x64 sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_arm_release_linux_x64",
           "REPO_MAPPING:sameri11_rules_flutter_android+,flutter_gen_snapshot_armeabi_v7a sameri11_rules_flutter_android++flutter_android_toolchains+flutter_gen_snapshot_armeabi_v7a",
           "REPO_MAPPING:sameri11_rules_flutter_android+,rules_flutter_core sameri11_rules_flutter_core+"
         ],
@@ -545,19 +493,25 @@
           "flutter_gen_snapshot_arm64_v8a": {
             "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:gen_snapshot_repo.bzl%flutter_gen_snapshot",
             "attributes": {
-              "engine_dir": "android-arm64-release"
+              "engine_dir": "android-arm64-release",
+              "macos_artifact": "@@sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_arm64_release_macos_arm64//:files",
+              "linux_artifact": "@@sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_arm64_release_linux_x64//:files"
             }
           },
           "flutter_gen_snapshot_x86_64": {
             "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:gen_snapshot_repo.bzl%flutter_gen_snapshot",
             "attributes": {
-              "engine_dir": "android-x64-release"
+              "engine_dir": "android-x64-release",
+              "macos_artifact": "@@sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_x64_release_macos_arm64//:files",
+              "linux_artifact": "@@sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_x64_release_linux_x64//:files"
             }
           },
           "flutter_gen_snapshot_armeabi_v7a": {
             "repoRuleId": "@@sameri11_rules_flutter_android+//flutter/private:gen_snapshot_repo.bzl%flutter_gen_snapshot",
             "attributes": {
-              "engine_dir": "android-arm-release"
+              "engine_dir": "android-arm-release",
+              "macos_artifact": "@@sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_arm_release_macos_arm64//:files",
+              "linux_artifact": "@@sameri11_rules_flutter_core++flutter+flutter_android_android_gen_android_arm_release_linux_x64//:files"
             }
           },
           "flutter_android_target_toolchains": {
@@ -581,25 +535,6 @@
               },
               "toolchain_type": "'@@sameri11_rules_flutter_core+//flutter:target_toolchain_type'"
             }
-          }
-        }
-      }
-    },
-    "@@sameri11_rules_flutter_core+//flutter:extensions.bzl%flutter": {
-      "general": {
-        "bzlTransitiveDigest": "gWAiOpMTK++R2Q86lailqhG80Xu+JcNdxYVcA1NfwHA=",
-        "usagesDigest": "pX4qo7kqt4Xr29eWWYR0J1nfF9kwNg2z4iBrwFoo3N8=",
-        "recordedInputs": [],
-        "generatedRepoSpecs": {
-          "flutter_sdk": {
-            "repoRuleId": "@@sameri11_rules_flutter_core+//flutter/private:repo.bzl%flutter_sdk",
-            "attributes": {
-              "version": "3.41.8"
-            }
-          },
-          "flutter_tools_packages": {
-            "repoRuleId": "@@sameri11_rules_flutter_core+//flutter/private:repo.bzl%flutter_tools_packages",
-            "attributes": {}
           }
         }
       }
@@ -946,6 +881,241 @@
           "go1.25.0.windows-arm64.zip",
           "27bab004c72b3d7bd05a69b6ec0fc54a309b4b78cc569dd963d8b3ec28bfdb8c"
         ]
+      }
+    },
+    "@@sameri11_rules_flutter_core+//flutter:extensions.bzl%flutter": {
+      "3.50.0": {
+        "dart_sdk_version": "3.14.0",
+        "engine_artifacts": {
+          "flutter_android_android_gen_android_arm64_release_linux_x64": {
+            "path": "android-arm64-release/linux-x64.zip",
+            "sha256": "6efd83aef3479093cbb76ad8973fe8c7d87070089588a1b506491682b4152828",
+            "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/android-arm64-release/linux-x64.zip"
+          },
+          "flutter_android_android_gen_android_arm64_release_macos_arm64": {
+            "path": "android-arm64-release/darwin-x64.zip",
+            "sha256": "ceac280a4db0f0adee577332e6bcbd2670a39d3bcfa73c2944b93f0d6f737790",
+            "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/android-arm64-release/darwin-x64.zip"
+          },
+          "flutter_android_android_gen_android_arm_release_linux_x64": {
+            "path": "android-arm-release/linux-x64.zip",
+            "sha256": "e71f02d85b2bed3a683de39975bff6be5c6f0514f95ad3cbf2775b0e1016bba5",
+            "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/android-arm-release/linux-x64.zip"
+          },
+          "flutter_android_android_gen_android_arm_release_macos_arm64": {
+            "path": "android-arm-release/darwin-x64.zip",
+            "sha256": "5d08253795e370e757920c8a87c47ec701be6f048bdc4ee8843d75830ff58f26",
+            "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/android-arm-release/darwin-x64.zip"
+          },
+          "flutter_android_android_gen_android_x64_release_linux_x64": {
+            "path": "android-x64-release/linux-x64.zip",
+            "sha256": "b1fa47655b393c6e42a4cfabe632308e709eab107b287467d969315b1f5c21ba",
+            "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/android-x64-release/linux-x64.zip"
+          },
+          "flutter_android_android_gen_android_x64_release_macos_arm64": {
+            "path": "android-x64-release/darwin-x64.zip",
+            "sha256": "9b5b28f01e5d5e5eece3da9324698f0d322deccf9c93999e18d87dca6a66a61c",
+            "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/android-x64-release/darwin-x64.zip"
+          },
+          "flutter_android_embedding_debug": {
+            "extract": false,
+            "sha256": "5b637e405f85f9bcd5b6315d13669c232c8da2ab94cec9b1b460e3fac4f42443",
+            "storage_path": "download.flutter.io/io/flutter/flutter_embedding_debug/1.0.0-{engine_content_hash}/flutter_embedding_debug-1.0.0-{engine_content_hash}.jar",
+            "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/flutter_embedding_debug/1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/flutter_embedding_debug-1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a.jar"
+          },
+          "flutter_android_embedding_release": {
+            "extract": false,
+            "sha256": "d4adc0809ba15f0588643d1c086eca69b1a2eb68e9f11db7bf37f46678772a32",
+            "storage_path": "download.flutter.io/io/flutter/flutter_embedding_release/1.0.0-{engine_content_hash}/flutter_embedding_release-1.0.0-{engine_content_hash}.jar",
+            "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/flutter_embedding_release/1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/flutter_embedding_release-1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a.jar"
+          },
+          "flutter_android_engine_arm64_v8a_debug": {
+            "extract": true,
+            "sha256": "c0a47240bb373ecd70a78f58bee843c340e1344857d0dda0d8fd6ae5455499ac",
+            "storage_path": "download.flutter.io/io/flutter/arm64_v8a_debug/1.0.0-{engine_content_hash}/arm64_v8a_debug-1.0.0-{engine_content_hash}.jar",
+            "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/arm64_v8a_debug/1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/arm64_v8a_debug-1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a.jar"
+          },
+          "flutter_android_engine_arm64_v8a_release": {
+            "extract": true,
+            "sha256": "1d9e5109ae4bafb5e77d2e848a8038b26c8517a76437b603b4442bdf48077e30",
+            "storage_path": "download.flutter.io/io/flutter/arm64_v8a_release/1.0.0-{engine_content_hash}/arm64_v8a_release-1.0.0-{engine_content_hash}.jar",
+            "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/arm64_v8a_release/1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/arm64_v8a_release-1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a.jar"
+          },
+          "flutter_android_engine_armeabi_v7a_debug": {
+            "extract": true,
+            "sha256": "2097c013b1bea73a94c2964bf000b32637ad4e055ec091c14f4325a6e08f8a4f",
+            "storage_path": "download.flutter.io/io/flutter/armeabi_v7a_debug/1.0.0-{engine_content_hash}/armeabi_v7a_debug-1.0.0-{engine_content_hash}.jar",
+            "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/armeabi_v7a_debug/1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/armeabi_v7a_debug-1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a.jar"
+          },
+          "flutter_android_engine_armeabi_v7a_release": {
+            "extract": true,
+            "sha256": "fa71de9a257525a062b1bdb22b526afd3c83bc4eb133421bbea2bd99b3dc1cdf",
+            "storage_path": "download.flutter.io/io/flutter/armeabi_v7a_release/1.0.0-{engine_content_hash}/armeabi_v7a_release-1.0.0-{engine_content_hash}.jar",
+            "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/armeabi_v7a_release/1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/armeabi_v7a_release-1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a.jar"
+          },
+          "flutter_android_engine_x86_64_debug": {
+            "extract": true,
+            "sha256": "449db5fac8aec9e3b1c966f9a3c1591718262a8177d67ab7fafdf8bdb6fdba26",
+            "storage_path": "download.flutter.io/io/flutter/x86_64_debug/1.0.0-{engine_content_hash}/x86_64_debug-1.0.0-{engine_content_hash}.jar",
+            "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/x86_64_debug/1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/x86_64_debug-1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a.jar"
+          },
+          "flutter_android_engine_x86_64_release": {
+            "extract": true,
+            "sha256": "7016400818fa154376ad690850f05255f33053ff71e7d03051224c01092b23b4",
+            "storage_path": "download.flutter.io/io/flutter/x86_64_release/1.0.0-{engine_content_hash}/x86_64_release-1.0.0-{engine_content_hash}.jar",
+            "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/x86_64_release/1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/x86_64_release-1.0.0-bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a.jar"
+          }
+        },
+        "engine_content_hash": "bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a",
+        "engine_revision": "371f77202a73e8dff57a8b3bff75bca55c090aee",
+        "flutter_tools_lock_sha256": "e26b3d83951e2e11ca2bf760976dd32f9070ec7e3f7ddb3d84d8f44377abeb0f",
+        "framework_commit": "ab2912035e160d9cad6306df307576da6128ebdb",
+        "gradle_wrapper_version": "flutter_infra_release/gradle-wrapper/fd5c1f2c013565a3bea56ada6df9d2b8e96d56aa/gradle-wrapper.tgz",
+        "hosts": {
+          "linux-x64": {
+            "dart-sdk": {
+              "sha256": "8644b988218ef1ba4f4219bc31fbdc433f784637227fe945101e2613dbb61dc5",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/dart-sdk-linux-x64.zip"
+            },
+            "engine_stamp": {
+              "sha256": "65147da5848cc44b3c8de729efb3f1fb42cfb661d975a755fafe4050cb0f3736",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/engine_stamp.json"
+            },
+            "flutter_gpu": {
+              "sha256": "5b03a30e60a457819f5d5952719fe96126e8ad7420bfec3e1f69f844486e66f9",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/flutter_gpu.zip"
+            },
+            "flutter_patched_sdk": {
+              "sha256": "3f3e33bf33e576502fa91abf44223abd4842844fa279b96c6fbf3c3c5845929a",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/flutter_patched_sdk.zip"
+            },
+            "flutter_patched_sdk_product": {
+              "sha256": "d4c30b2a6e75925d544674e51fc4dd68ea157bc37b7bcc856754b6dee9df6d2d",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/flutter_patched_sdk_product.zip"
+            },
+            "framework_source": {
+              "sha256": "ca100a195afe8cb7215cc4036300f6818c6669483e94540a19c563ab77cfb9c3",
+              "url": "https://github.com/flutter/flutter/archive/ab2912035e160d9cad6306df307576da6128ebdb.tar.gz"
+            },
+            "gradle_wrapper": {
+              "sha256": "31e9428baf1a2b2f485f1110c5899f852649b33d46a2e9b07f9d17752d50190a",
+              "url": "https://storage.googleapis.com/flutter_infra_release/gradle-wrapper/fd5c1f2c013565a3bea56ada6df9d2b8e96d56aa/gradle-wrapper.tgz"
+            },
+            "host_artifacts": {
+              "sha256": "dedab17bd82a0ce4c7b7a9c94694b0f3ab3d04c02f99c60a37dd2f3982085527",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/linux-x64/artifacts.zip"
+            },
+            "ios_usb_ios-deploy": {
+              "sha256": "bdf617ac854a8db4902ef44d780688e98ef18ffc4d06db41af02f085c328c089",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/ios-deploy/7a29ab0b6d611f2bf5de4b6f929a82a091866307/ios-deploy.zip"
+            },
+            "ios_usb_libimobiledevice": {
+              "sha256": "366410275af4d7f68defcb98a3997c83863f3e31c0345490ce62159f92260b47",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/libimobiledevice/0bf0f9e941c85d06ce4b5909d7a61b3a4f2a6a05/libimobiledevice.zip"
+            },
+            "ios_usb_libimobiledeviceglue": {
+              "sha256": "04d4fdea8ca09135ab27cc638adff0ee2693e61d72901a92ef71023f2f55dba6",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/libimobiledeviceglue/050ff3bf8fdab6ce53a2ddc6ae49b11b1c02a168/libimobiledeviceglue.zip"
+            },
+            "ios_usb_libplist": {
+              "sha256": "fd4909cfa7ea4367732fe745ff9c794ed42c9f1bd4042a1e6ec4c9bcf08e2861",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/libplist/cf5897a71ea412ea2aeb1e2f6b5ea74d4fabfd8c/libplist.zip"
+            },
+            "ios_usb_libusbmuxd": {
+              "sha256": "0a1d11f950f8b140cbbd365768039028648018dcbe095f4eb6ba0366f3f0d605",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/libusbmuxd/19d6bec393c9f9b31ccb090059f59268da32e281/libusbmuxd.zip"
+            },
+            "ios_usb_openssl": {
+              "sha256": "f760b25a2c72b4244bd3c1ea90e866239fa3376eff3c23fe1e70504bd4615719",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/openssl/22dbb176deef7d9a80f5c94f57a4b518ea935f50/openssl.zip"
+            },
+            "material_fonts": {
+              "sha256": "e56fa8e9bb4589fde964be3de451f3e5b251e4a1eafb1dc98d94add034dd5a86",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/fonts/3012db47f3130e62f7cc0beabff968a33cbec8d8/fonts.zip"
+            },
+            "sky_engine": {
+              "sha256": "02cc795dd6e8c7add0bf92c77210392f6e4c8788bc17cb5c7f8c652a56a8b461",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/sky_engine.zip"
+            }
+          },
+          "macos-arm64": {
+            "dart-sdk": {
+              "sha256": "d96bf733da6ede46f003524b593a2143c7e1cbb5052eab10ffbe789888e09a1c",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/dart-sdk-darwin-arm64.zip"
+            },
+            "engine_stamp": {
+              "sha256": "65147da5848cc44b3c8de729efb3f1fb42cfb661d975a755fafe4050cb0f3736",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/engine_stamp.json"
+            },
+            "flutter_gpu": {
+              "sha256": "5b03a30e60a457819f5d5952719fe96126e8ad7420bfec3e1f69f844486e66f9",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/flutter_gpu.zip"
+            },
+            "flutter_patched_sdk": {
+              "sha256": "3f3e33bf33e576502fa91abf44223abd4842844fa279b96c6fbf3c3c5845929a",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/flutter_patched_sdk.zip"
+            },
+            "flutter_patched_sdk_product": {
+              "sha256": "d4c30b2a6e75925d544674e51fc4dd68ea157bc37b7bcc856754b6dee9df6d2d",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/flutter_patched_sdk_product.zip"
+            },
+            "framework_source": {
+              "sha256": "ca100a195afe8cb7215cc4036300f6818c6669483e94540a19c563ab77cfb9c3",
+              "url": "https://github.com/flutter/flutter/archive/ab2912035e160d9cad6306df307576da6128ebdb.tar.gz"
+            },
+            "gradle_wrapper": {
+              "sha256": "31e9428baf1a2b2f485f1110c5899f852649b33d46a2e9b07f9d17752d50190a",
+              "url": "https://storage.googleapis.com/flutter_infra_release/gradle-wrapper/fd5c1f2c013565a3bea56ada6df9d2b8e96d56aa/gradle-wrapper.tgz"
+            },
+            "host_artifacts": {
+              "sha256": "3673d22fa475423bb4da9b5d845ec44d9a683ae6ff876c1875f8b21360416f72",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/darwin-arm64/artifacts.zip"
+            },
+            "ios_usb_ios-deploy": {
+              "sha256": "bdf617ac854a8db4902ef44d780688e98ef18ffc4d06db41af02f085c328c089",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/ios-deploy/7a29ab0b6d611f2bf5de4b6f929a82a091866307/ios-deploy.zip"
+            },
+            "ios_usb_libimobiledevice": {
+              "sha256": "366410275af4d7f68defcb98a3997c83863f3e31c0345490ce62159f92260b47",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/libimobiledevice/0bf0f9e941c85d06ce4b5909d7a61b3a4f2a6a05/libimobiledevice.zip"
+            },
+            "ios_usb_libimobiledeviceglue": {
+              "sha256": "04d4fdea8ca09135ab27cc638adff0ee2693e61d72901a92ef71023f2f55dba6",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/libimobiledeviceglue/050ff3bf8fdab6ce53a2ddc6ae49b11b1c02a168/libimobiledeviceglue.zip"
+            },
+            "ios_usb_libplist": {
+              "sha256": "fd4909cfa7ea4367732fe745ff9c794ed42c9f1bd4042a1e6ec4c9bcf08e2861",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/libplist/cf5897a71ea412ea2aeb1e2f6b5ea74d4fabfd8c/libplist.zip"
+            },
+            "ios_usb_libusbmuxd": {
+              "sha256": "0a1d11f950f8b140cbbd365768039028648018dcbe095f4eb6ba0366f3f0d605",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/libusbmuxd/19d6bec393c9f9b31ccb090059f59268da32e281/libusbmuxd.zip"
+            },
+            "ios_usb_openssl": {
+              "sha256": "f760b25a2c72b4244bd3c1ea90e866239fa3376eff3c23fe1e70504bd4615719",
+              "url": "https://storage.googleapis.com/flutter_infra_release/ios-usb-dependencies/arm64_x86_64/openssl/22dbb176deef7d9a80f5c94f57a4b518ea935f50/openssl.zip"
+            },
+            "material_fonts": {
+              "sha256": "e56fa8e9bb4589fde964be3de451f3e5b251e4a1eafb1dc98d94add034dd5a86",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/fonts/3012db47f3130e62f7cc0beabff968a33cbec8d8/fonts.zip"
+            },
+            "sky_engine": {
+              "sha256": "02cc795dd6e8c7add0bf92c77210392f6e4c8788bc17cb5c7f8c652a56a8b461",
+              "url": "https://storage.googleapis.com/flutter_infra_release/flutter/bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a/sky_engine.zip"
+            }
+          }
+        },
+        "ios_usb_versions": {
+          "ios-deploy": "7a29ab0b6d611f2bf5de4b6f929a82a091866307",
+          "libimobiledevice": "0bf0f9e941c85d06ce4b5909d7a61b3a4f2a6a05",
+          "libimobiledeviceglue": "050ff3bf8fdab6ce53a2ddc6ae49b11b1c02a168",
+          "libplist": "cf5897a71ea412ea2aeb1e2f6b5ea74d4fabfd8c",
+          "libusbmuxd": "19d6bec393c9f9b31ccb090059f59268da32e281",
+          "openssl": "22dbb176deef7d9a80f5c94f57a4b518ea935f50"
+        },
+        "material_fonts_version": "flutter_infra_release/flutter/fonts/3012db47f3130e62f7cc0beabff968a33cbec8d8/fonts.zip",
+        "schema": 2,
+        "version": "3.50.0"
       }
     }
   },
