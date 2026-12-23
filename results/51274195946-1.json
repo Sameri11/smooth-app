@@ -1,0 +1,1347 @@
+{
+  "comparisons": [
+    {
+      "command_median_seconds": 117.798,
+      "engine": "stock",
+      "full_job_median_seconds": 184.0,
+      "n": 3,
+      "rows_seconds": [
+        235.47814989089966,
+        167.89742350578308,
+        180.33349442481995
+      ],
+      "scenario": "clean",
+      "validated_result_median_seconds": 180.33349442481995
+    },
+    {
+      "command_median_seconds": 424.331,
+      "engine": "bazel",
+      "full_job_median_seconds": 558.0,
+      "n": 3,
+      "rows_seconds": [
+        520.765460729599,
+        544.5787355899811,
+        500.3001410961151
+      ],
+      "scenario": "cold",
+      "validated_result_median_seconds": 520.765460729599
+    },
+    {
+      "command_median_seconds": 97.34,
+      "engine": "bazel",
+      "full_job_median_seconds": 206.0,
+      "n": 3,
+      "rows_seconds": [
+        195.3338804244995,
+        161.40929746627808,
+        296.9462459087372
+      ],
+      "scenario": "warm",
+      "validated_result_median_seconds": 195.3338804244995
+    },
+    {
+      "command_median_seconds": 134.727,
+      "engine": "bazel",
+      "full_job_median_seconds": 253.0,
+      "n": 3,
+      "rows_seconds": [
+        230.33641386032104,
+        225.1343755722046,
+        307.6062741279602
+      ],
+      "scenario": "test",
+      "validated_result_median_seconds": 230.33641386032104
+    },
+    {
+      "command_median_seconds": 145.469,
+      "engine": "bazel",
+      "full_job_median_seconds": 261.0,
+      "n": 3,
+      "rows_seconds": [
+        236.5236644744873,
+        332.6130864620209,
+        209.81049799919128
+      ],
+      "scenario": "lib",
+      "validated_result_median_seconds": 236.5236644744873
+    },
+    {
+      "bazel_median_seconds": 195.3338804244995,
+      "bazel_rows_from": "warm",
+      "comparison": "warm",
+      "n": 3,
+      "stock_median_seconds": 180.33349442481995,
+      "stock_rows_from": "clean",
+      "verdict": "no significant difference"
+    },
+    {
+      "bazel_median_seconds": 230.33641386032104,
+      "bazel_rows_from": "test",
+      "comparison": "test",
+      "n": 3,
+      "stock_median_seconds": 180.33349442481995,
+      "stock_rows_from": "clean",
+      "verdict": "no significant difference"
+    },
+    {
+      "bazel_median_seconds": 236.5236644744873,
+      "bazel_rows_from": "lib",
+      "comparison": "lib",
+      "n": 3,
+      "stock_median_seconds": 180.33349442481995,
+      "stock_rows_from": "clean",
+      "verdict": "no significant difference"
+    }
+  ],
+  "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+  "issues": [],
+  "repeats": 3,
+  "rows": [
+    {
+      "conclusion": "success",
+      "job_id": 158386052535,
+      "job_ids": [
+        158386052535
+      ],
+      "name": "Test dependency seed",
+      "prepare_stock": {
+        "engine": "stock",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "prepare-stock",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": null,
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "not-applicable",
+          "sha256": null
+        },
+        "repetition": 1,
+        "rules": {
+          "sha": null
+        },
+        "scenario": "clean",
+        "schema": 1,
+        "seed": {
+          "package_config_sha256": "e729fe98790e2b25eccab1eef894da9f7b7f9773615015341e5646efd7021300",
+          "pub_cache_entries": 42858,
+          "pub_cache_path": "/home/runner/work/_temp/cache-state/pub",
+          "sdk_revision": "e8113bf45620cbeb8aff64947ee4c93e16adb4cf"
+        }
+      },
+      "provider_seconds": 144.0,
+      "seed": {
+        "identity": {
+          "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+          "head_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a",
+          "run_attempt": "1",
+          "run_id": "51274195946",
+          "sdk_version": "3.47.3"
+        },
+        "pack_wall_seconds": 8.405268,
+        "payload": {
+          "bytes": 1921926922,
+          "file": "seed.tar.zst",
+          "sha256": "063a5f61ff89f855c850bfd194f9ade272a6c349c1b157cefb96f45ac994b153"
+        },
+        "schema": 1
+      },
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158387416248,
+      "job_ids": [
+        158387416248
+      ],
+      "name": "Test timing / stock / clean / 1",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": null,
+          "seed_kind": "stock-dependency",
+          "seed_sha256": "063a5f61ff89f855c850bfd194f9ade272a6c349c1b157cefb96f45ac994b153",
+          "test_result_hits": 0,
+          "test_result_misses": 0
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 2,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 2,
+          "results": [
+            {
+              "case": "removeCharacterAt tests Position 0",
+              "name": "corrupted-assertion",
+              "rejected": true
+            },
+            {
+              "case": "removeEmptySpaces tests String with spaces at the beginning",
+              "name": "identity-remove-spaces",
+              "rejected": true
+            }
+          ],
+          "status": "pass"
+        },
+        "driver": {
+          "kernel_executions": 0,
+          "name": "flutter",
+          "worker_spawns": 0,
+          "worker_strategy": null
+        },
+        "engine": "stock",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": null,
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "not-applicable",
+          "sha256": null
+        },
+        "repetition": 1,
+        "rules": {
+          "sha": null
+        },
+        "scenario": "clean",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 117.798,
+          "stock_pub_seconds": 13.058,
+          "unit": "seconds",
+          "validated_result_seconds": 117.798
+        },
+        "validated_at_epoch": 1798010582.47815
+      },
+      "provider_seconds": 248.0,
+      "restore": {
+        "identity": {
+          "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+          "head_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a",
+          "run_attempt": "1",
+          "run_id": "51274195946",
+          "sdk_version": "3.47.3"
+        },
+        "payload": {
+          "bytes": 1921926922,
+          "file": "seed.tar.zst",
+          "sha256": "063a5f61ff89f855c850bfd194f9ade272a6c349c1b157cefb96f45ac994b153"
+        },
+        "restore_wall_seconds": 20.214128
+      },
+      "status": "completed",
+      "validated_result_seconds": 235.47814989089966
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158387416203,
+      "job_ids": [
+        158387416203
+      ],
+      "name": "Test timing / stock / clean / 2",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": null,
+          "seed_kind": "stock-dependency",
+          "seed_sha256": "063a5f61ff89f855c850bfd194f9ade272a6c349c1b157cefb96f45ac994b153",
+          "test_result_hits": 0,
+          "test_result_misses": 0
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 0,
+          "name": "flutter",
+          "worker_spawns": 0,
+          "worker_strategy": null
+        },
+        "engine": "stock",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": null,
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "not-applicable",
+          "sha256": null
+        },
+        "repetition": 2,
+        "rules": {
+          "sha": null
+        },
+        "scenario": "clean",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 97.212,
+          "stock_pub_seconds": 11.303,
+          "unit": "seconds",
+          "validated_result_seconds": 97.212
+        },
+        "validated_at_epoch": 1798010513.8974235
+      },
+      "provider_seconds": 173.0,
+      "restore": {
+        "identity": {
+          "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+          "head_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a",
+          "run_attempt": "1",
+          "run_id": "51274195946",
+          "sdk_version": "3.47.3"
+        },
+        "payload": {
+          "bytes": 1921926922,
+          "file": "seed.tar.zst",
+          "sha256": "063a5f61ff89f855c850bfd194f9ade272a6c349c1b157cefb96f45ac994b153"
+        },
+        "restore_wall_seconds": 18.957799
+      },
+      "status": "completed",
+      "validated_result_seconds": 167.89742350578308
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158387416125,
+      "job_ids": [
+        158387416125
+      ],
+      "name": "Test timing / stock / clean / 3",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": null,
+          "seed_kind": "stock-dependency",
+          "seed_sha256": "063a5f61ff89f855c850bfd194f9ade272a6c349c1b157cefb96f45ac994b153",
+          "test_result_hits": 0,
+          "test_result_misses": 0
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 0,
+          "name": "flutter",
+          "worker_spawns": 0,
+          "worker_strategy": null
+        },
+        "engine": "stock",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": null,
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "not-applicable",
+          "sha256": null
+        },
+        "repetition": 3,
+        "rules": {
+          "sha": null
+        },
+        "scenario": "clean",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 118.452,
+          "stock_pub_seconds": 13.703,
+          "unit": "seconds",
+          "validated_result_seconds": 118.452
+        },
+        "validated_at_epoch": 1798010526.3334944
+      },
+      "provider_seconds": 184.0,
+      "restore": {
+        "identity": {
+          "fixture_sha": "0e1484478b62b527d26a83a52d6898504443dbb6",
+          "head_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a",
+          "run_attempt": "1",
+          "run_id": "51274195946",
+          "sdk_version": "3.47.3"
+        },
+        "payload": {
+          "bytes": 1921926922,
+          "file": "seed.tar.zst",
+          "sha256": "063a5f61ff89f855c850bfd194f9ade272a6c349c1b157cefb96f45ac994b153"
+        },
+        "restore_wall_seconds": 20.40811
+      },
+      "status": "completed",
+      "validated_result_seconds": 180.33349442481995
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158386052725,
+      "job_ids": [
+        158386052725
+      ],
+      "name": "Test seed / bazel / cold / 1",
+      "proof": {
+        "cache": {
+          "mode": "seed",
+          "read_only": false,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 1,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/1",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "0da97d10a7f4a5abffc59b3707de3973c1e0ac00b0a808ef4056f7761730456d",
+          "test_result_hits": 0,
+          "test_result_misses": 23
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 2,
+          "lock_mode": "error",
+          "lock_sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a",
+          "rejections": 2,
+          "results": [
+            {
+              "case": "removeCharacterAt tests Position 0",
+              "name": "corrupted-assertion",
+              "rejected": true
+            },
+            {
+              "case": "removeEmptySpaces tests String with spaces at the beginning",
+              "name": "identity-remove-spaces",
+              "rejected": true
+            }
+          ],
+          "status": "pass"
+        },
+        "driver": {
+          "kernel_executions": 23,
+          "name": "default",
+          "worker_spawns": 23,
+          "worker_strategy": "default"
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/1",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 1,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "cold",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 424.331,
+          "stock_pub_seconds": 26.645,
+          "unit": "seconds",
+          "validated_result_seconds": 424.331
+        },
+        "validated_at_epoch": 1798010719.7654607
+      },
+      "provider_seconds": 562.0,
+      "status": "completed",
+      "validated_result_seconds": 520.765460729599
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158386052583,
+      "job_ids": [
+        158386052583
+      ],
+      "name": "Test seed / bazel / cold / 2",
+      "proof": {
+        "cache": {
+          "mode": "seed",
+          "read_only": false,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 2,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/2",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "4ecc407d3811cf7efe988c7188e8245821d26d38af5b8736446cc82243317408",
+          "test_result_hits": 0,
+          "test_result_misses": 23
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 23,
+          "name": "default",
+          "worker_spawns": 23,
+          "worker_strategy": "default"
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/2",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 2,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "cold",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 448.454,
+          "stock_pub_seconds": 30.339,
+          "unit": "seconds",
+          "validated_result_seconds": 448.454
+        },
+        "validated_at_epoch": 1798010743.5787356
+      },
+      "provider_seconds": 558.0,
+      "status": "completed",
+      "validated_result_seconds": 544.5787355899811
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158386052584,
+      "job_ids": [
+        158386052584
+      ],
+      "name": "Test seed / bazel / cold / 3",
+      "proof": {
+        "cache": {
+          "mode": "seed",
+          "read_only": false,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 3,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/3",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "43dce8c69ee2bffa9ad66b3858b1a60b129cc6edd3f2fc26434465930d9317c4",
+          "test_result_hits": 0,
+          "test_result_misses": 23
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 23,
+          "name": "default",
+          "worker_spawns": 23,
+          "worker_strategy": "default"
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/3",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 3,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "cold",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 413.404,
+          "stock_pub_seconds": 25.672,
+          "unit": "seconds",
+          "validated_result_seconds": 413.404
+        },
+        "validated_at_epoch": 1798010699.300141
+      },
+      "provider_seconds": 521.0,
+      "status": "completed",
+      "validated_result_seconds": 500.3001410961151
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158391329535,
+      "job_ids": [
+        158391329535
+      ],
+      "name": "Test timing / bazel / warm / 1",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 1,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/1",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "0da97d10a7f4a5abffc59b3707de3973c1e0ac00b0a808ef4056f7761730456d",
+          "test_result_hits": 23,
+          "test_result_misses": 0
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 0,
+          "name": "default",
+          "worker_spawns": 0,
+          "worker_strategy": null
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/1",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 1,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "warm",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 97.34,
+          "stock_pub_seconds": 30.358,
+          "unit": "seconds",
+          "validated_result_seconds": 97.34
+        },
+        "validated_at_epoch": 1798010959.3338804
+      },
+      "provider_seconds": 206.0,
+      "status": "completed",
+      "validated_result_seconds": 195.3338804244995
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158391329861,
+      "job_ids": [
+        158391329861
+      ],
+      "name": "Test timing / bazel / warm / 2",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 2,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/2",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "4ecc407d3811cf7efe988c7188e8245821d26d38af5b8736446cc82243317408",
+          "test_result_hits": 23,
+          "test_result_misses": 0
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 0,
+          "name": "default",
+          "worker_spawns": 0,
+          "worker_strategy": null
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/2",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 2,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "warm",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 81.372,
+          "stock_pub_seconds": 18.62,
+          "unit": "seconds",
+          "validated_result_seconds": 81.372
+        },
+        "validated_at_epoch": 1798010924.4092975
+      },
+      "provider_seconds": 167.0,
+      "status": "completed",
+      "validated_result_seconds": 161.40929746627808
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158391329601,
+      "job_ids": [
+        158391329601
+      ],
+      "name": "Test timing / bazel / warm / 3",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 3,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/3",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "43dce8c69ee2bffa9ad66b3858b1a60b129cc6edd3f2fc26434465930d9317c4",
+          "test_result_hits": 23,
+          "test_result_misses": 0
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 0,
+          "name": "default",
+          "worker_spawns": 0,
+          "worker_strategy": null
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/3",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 3,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "warm",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 193.504,
+          "stock_pub_seconds": 28.973,
+          "unit": "seconds",
+          "validated_result_seconds": 193.504
+        },
+        "validated_at_epoch": 1798011059.946246
+      },
+      "provider_seconds": 314.0,
+      "status": "completed",
+      "validated_result_seconds": 296.9462459087372
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158391329695,
+      "job_ids": [
+        158391329695
+      ],
+      "name": "Test timing / bazel / test / 1",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 1,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/1",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "0da97d10a7f4a5abffc59b3707de3973c1e0ac00b0a808ef4056f7761730456d",
+          "test_result_hits": 22,
+          "test_result_misses": 1
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "88a4e945e49827f95182431b1adcb329e4a9e176bfffa3a17a8839b94dc38195",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 16,
+          "name": "default",
+          "worker_spawns": 16,
+          "worker_strategy": "default"
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/1",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 1,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "test",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 121.848,
+          "stock_pub_seconds": 37.985,
+          "unit": "seconds",
+          "validated_result_seconds": 121.848
+        },
+        "validated_at_epoch": 1798010994.3364139
+      },
+      "provider_seconds": 244.0,
+      "status": "completed",
+      "validated_result_seconds": 230.33641386032104
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158391329549,
+      "job_ids": [
+        158391329549
+      ],
+      "name": "Test timing / bazel / test / 2",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 2,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/2",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "4ecc407d3811cf7efe988c7188e8245821d26d38af5b8736446cc82243317408",
+          "test_result_hits": 22,
+          "test_result_misses": 1
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "88a4e945e49827f95182431b1adcb329e4a9e176bfffa3a17a8839b94dc38195",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 16,
+          "name": "default",
+          "worker_spawns": 16,
+          "worker_strategy": "default"
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/2",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 2,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "test",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 134.727,
+          "stock_pub_seconds": 28.225,
+          "unit": "seconds",
+          "validated_result_seconds": 134.727
+        },
+        "validated_at_epoch": 1798010989.1343756
+      },
+      "provider_seconds": 253.0,
+      "status": "completed",
+      "validated_result_seconds": 225.1343755722046
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158391329585,
+      "job_ids": [
+        158391329585
+      ],
+      "name": "Test timing / bazel / test / 3",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 3,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/3",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "43dce8c69ee2bffa9ad66b3858b1a60b129cc6edd3f2fc26434465930d9317c4",
+          "test_result_hits": 22,
+          "test_result_misses": 1
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "88a4e945e49827f95182431b1adcb329e4a9e176bfffa3a17a8839b94dc38195",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 16,
+          "name": "default",
+          "worker_spawns": 16,
+          "worker_strategy": "default"
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/3",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 3,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "test",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 212.938,
+          "stock_pub_seconds": 29.521,
+          "unit": "seconds",
+          "validated_result_seconds": 212.938
+        },
+        "validated_at_epoch": 1798011070.6062741
+      },
+      "provider_seconds": 320.0,
+      "status": "completed",
+      "validated_result_seconds": 307.6062741279602
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158391329547,
+      "job_ids": [
+        158391329547
+      ],
+      "name": "Test timing / bazel / lib / 1",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 1,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/1",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "0da97d10a7f4a5abffc59b3707de3973c1e0ac00b0a808ef4056f7761730456d",
+          "test_result_hits": 7,
+          "test_result_misses": 16
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 16,
+          "name": "default",
+          "worker_spawns": 16,
+          "worker_strategy": "default"
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/1",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 1,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "lib",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 145.469,
+          "stock_pub_seconds": 26.321,
+          "unit": "seconds",
+          "validated_result_seconds": 145.469
+        },
+        "validated_at_epoch": 1798011001.5236645
+      },
+      "provider_seconds": 261.0,
+      "status": "completed",
+      "validated_result_seconds": 236.5236644744873
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158391329676,
+      "job_ids": [
+        158391329676
+      ],
+      "name": "Test timing / bazel / lib / 2",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 2,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/2",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "4ecc407d3811cf7efe988c7188e8245821d26d38af5b8736446cc82243317408",
+          "test_result_hits": 7,
+          "test_result_misses": 16
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 16,
+          "name": "default",
+          "worker_spawns": 16,
+          "worker_strategy": "default"
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/2",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 2,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "lib",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 247.4,
+          "stock_pub_seconds": 28.492,
+          "unit": "seconds",
+          "validated_result_seconds": 247.4
+        },
+        "validated_at_epoch": 1798011096.6130865
+      },
+      "provider_seconds": 355.0,
+      "status": "completed",
+      "validated_result_seconds": 332.6130864620209
+    },
+    {
+      "conclusion": "success",
+      "job_id": 158391329663,
+      "job_ids": [
+        158391329663
+      ],
+      "name": "Test timing / bazel / lib / 3",
+      "proof": {
+        "cache": {
+          "mode": "read",
+          "read_only": true,
+          "seed_identity": {
+            "attempt": "1",
+            "repetition": 3,
+            "run_id": "51274195946",
+            "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/3",
+            "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+          },
+          "seed_kind": "bazel-test",
+          "seed_sha256": "43dce8c69ee2bffa9ad66b3858b1a60b129cc6edd3f2fc26434465930d9317c4",
+          "test_result_hits": 7,
+          "test_result_misses": 16
+        },
+        "cases": {
+          "expected": 246,
+          "inventory_sha256": "6474e0e20dcb121f263be7291604e97a724b05a0afe39e9bcfced835ed627c40",
+          "observed": 246
+        },
+        "controls": {
+          "cases": 0,
+          "lock_mode": null,
+          "lock_sha256": null,
+          "rejections": 0,
+          "results": [],
+          "status": "not-run"
+        },
+        "driver": {
+          "kernel_executions": 16,
+          "name": "default",
+          "worker_spawns": 16,
+          "worker_strategy": "default"
+        },
+        "engine": "bazel",
+        "fixture": {
+          "sha": "0e1484478b62b527d26a83a52d6898504443dbb6"
+        },
+        "kind": "run",
+        "lineage": {
+          "attempt": "1",
+          "run_id": "51274195946",
+          "salt": "host-test/51274195946/1/ba394b23cb6fc37ca72367f5229f13ba6311a19a/3",
+          "workflow_sha": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+        },
+        "lock": {
+          "mode": "update",
+          "sha256": "7c22a12ec8d22d620eca63de34915c4f0f0280903020a5639ec4604df2b6842a"
+        },
+        "repetition": 3,
+        "rules": {
+          "sha": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467"
+        },
+        "scenario": "lib",
+        "schema": 1,
+        "timings": {
+          "command_seconds": 128.756,
+          "stock_pub_seconds": 23.989,
+          "unit": "seconds",
+          "validated_result_seconds": 128.756
+        },
+        "validated_at_epoch": 1798010973.810498
+      },
+      "provider_seconds": 232.0,
+      "status": "completed",
+      "validated_result_seconds": 209.81049799919128
+    }
+  ],
+  "rules_commit": "8d97029b4d7e01bfff3e89ac12668efe1c0a5467",
+  "run_attempt": 1,
+  "run_id": "51274195946",
+  "seed_setup": {
+    "bazel_cold_repeat_1": {
+      "command_seconds": 424.331,
+      "full_job_seconds": 562.0,
+      "validated_result_seconds": 520.765460729599
+    },
+    "stock_artifact_bytes": 1921926922,
+    "stock_artifact_sha256": "063a5f61ff89f855c850bfd194f9ade272a6c349c1b157cefb96f45ac994b153",
+    "stock_full_job_seconds": 144.0,
+    "stock_pack_wall_seconds": 8.405268
+  },
+  "suite": "test",
+  "valid": true,
+  "workflow_commit": "ba394b23cb6fc37ca72367f5229f13ba6311a19a"
+}
