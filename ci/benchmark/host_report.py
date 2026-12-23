@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Collect and validate stock/Bazel host unit-test benchmark evidence."""
+import base64
 import datetime
 import hashlib
 import json
@@ -8,6 +9,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HOST_INPUTS = json.loads((Path(__file__).parent / "host" / "inputs.json").read_text())
@@ -29,6 +31,30 @@ def gh(*args):
     if result.returncode:
         raise RuntimeError(result.stderr.strip() or "gh command failed")
     return result.stdout
+
+
+def persist_result(output, subject):
+    """Write one benchmark record to the existing results branch."""
+    branch = "benchmark-results"
+    with tempfile.TemporaryDirectory(prefix="benchmark-results-") as directory:
+        path = Path(directory)
+        subprocess.run(["git", "init", "-q", "-b", branch], cwd=path, check=True)
+        subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=path, check=True)
+        subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], cwd=path, check=True)
+        remote = subprocess.run(["gh", "api", f"repos/{REPO}/git/ref/heads/{branch}"], stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL, env={**os.environ, "GH_TOKEN": TOKEN})
+        if remote.returncode == 0:
+            subprocess.run(["git", "remote", "add", "origin", f"https://github.com/{REPO}.git"], cwd=path, check=True)
+            subprocess.run(["git", "fetch", "--depth=1", "origin", branch], cwd=path, check=True)
+            subprocess.run(["git", "checkout", "-B", branch, "FETCH_HEAD"], cwd=path, check=True)
+        target = path / "results" / f"{RUN}-{ATTEMPT}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(output)
+        subprocess.run(["git", "add", str(target.relative_to(path))], cwd=path, check=True)
+        subprocess.run(["git", "commit", "-m", f"{subject} {RUN}-{ATTEMPT}"], cwd=path, check=True)
+        push_env = {**os.environ, "GIT_ASKPASS": "echo", "GIT_TERMINAL_PROMPT": "0"}
+        subprocess.run(["git", "-c", f"http.https://github.com/.extraheader=AUTHORIZATION: basic {base64.b64encode(('x-access-token:'+TOKEN).encode()).decode()}",
+                        "push", "https://github.com/" + REPO + ".git", branch], cwd=path, env=push_env, check=True)
 
 
 def finite(value):
@@ -464,7 +490,6 @@ def main():
     output = json.dumps(result, indent=2, sort_keys=True) + "\n"
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
         stream.write("\n".join(summary_lines(result)) + "\n")
-    from report import persist_result
     persist_result(output, "Record host test benchmark")
     print(output)
     return 0 if result["valid"] else 1
